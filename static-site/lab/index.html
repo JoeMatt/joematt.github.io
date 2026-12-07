@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage layout lab</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #06070b; color: #e4e6ea; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  h1, h2 { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+  h1 { font-size: 1.6rem; } h1 span { color: #00e599; }
+  h2 { font-size: 1.1rem; margin-top: 2.5rem; color: #00e599; }
+  a { color: #00c2ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0; }
+  th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #ffffff14; vertical-align: top; }
+  th { font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; color: #8c919a; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
+  td.n { font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+  img { width: 100%; border-radius: 8px; border: 1px solid #ffffff14; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .card { background: #11141a; border: 1px solid #ffffff10; border-radius: 10px; padding: 1rem 1.2rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .card p, .card li { color: #b5b9c0; font-size: 0.9rem; }
+  .card ul { padding-left: 1.1rem; margin: .4rem 0; }
+  .pick { border-color: #00e59966; }
+  code { font-size: .85em; color: #f0a030; }
+</style>
+</head>
+<body>
+<main>
+<h1><span>~/lab $</span> homepage layouts</h1>
+<p>Three prototypes for showing the homepage without 40 screens of scrolling. Each page is the live <code>index.html</code> plus a small stylesheet and script that rearrange the existing sections, so content stays current: run <code>python3 scripts/lab-layouts.py</code> after editing the homepage. All three keep every section id, so nav links, <code>#faq-…</code> permalinks and ⌘K search open the right tab or drawer.</p>
+<p><a href="/">Live</a> · <a href="layout-a.html">A · Tabbed hub</a> · <a href="layout-b.html">B · Rail + condensed</a> · <a href="layout-c.html">C · Resume-first</a></p>
+
+<h2>Numbers</h2>
+<table>
+  <tr><th></th><th>Page height, desktop 1440</th><th>Page height, phone 390</th><th>Interactive resume</th></tr>
+  <tr><td>Live</td><td class="n">29,002 px · ~32 screens</td><td class="n">53,737 px · ~64 screens</td><td class="n">27,678 px down, last section</td></tr>
+  <tr><td>A · Tabs</td><td class="n">5,634 px (Hire tab open)</td><td class="n">9,160 px</td><td class="n">one click, tab visible at ~730 px</td></tr>
+  <tr><td>B · Rail</td><td class="n">18,343 px</td><td class="n">32,665 px</td><td class="n">1,544 px (second section)</td></tr>
+  <tr><td>C · Resume-first</td><td class="n">2,975 px (drawers closed)</td><td class="n">5,560 px</td><td class="n">205 px, above the fold</td></tr>
+</table>
+
+<h2>First screen, desktop</h2>
+<p>Top left to bottom right: live, A, B, C.</p>
+<img src="compare-desktop.jpg" alt="First screen of the live page and layouts A, B and C at 1440 by 900">
+<h2>First screen, phone</h2>
+<img src="compare-mobile.jpg" alt="First screen of the live page and layouts A, B and C at 390 by 844">
+
+<h2>Trade-offs</h2>
+<div class="cards">
+  <div class="card">
+    <h3>A · Tabbed hub</h3>
+    <p>Compact hero, then a sticky bar: Hire me · Work · Projects · Press · Resume.app. Each tab holds two to four of today's sections.</p>
+    <ul>
+      <li>+ Each audience gets a lane, which matches how traffic arrives.</li>
+      <li>+ Shortest change to the page's mental model: same sections, grouped.</li>
+      <li>− The case studies, the strongest proof, sit one click away.</li>
+      <li>− The default tab still opens on the long About story.</li>
+      <li>− Tabs hide content from Ctrl-F and from people who just scroll.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>B · Rail + condensed</h3>
+    <p>One page, reordered (resume second, case studies after projects), with a scroll-spy rail. Long text folds behind "more": project copy clamps to three lines, case studies show headline and metric only, four recent roles, three press items per group, the About lead only.</p>
+    <ul>
+      <li>+ Lowest risk; each fold can ship on its own.</li>
+      <li>+ The rail tells people where they are and how much is left.</li>
+      <li>− Only 37% shorter. Screenshots and cards, not text, take the height.</li>
+      <li>− Still scrolls 20 screens on desktop and 39 on a phone.</li>
+    </ul>
+  </div>
+  <div class="card pick">
+    <h3>C · Resume-first dashboard (pick)</h3>
+    <p>The terminal resume shares the hero with the CTAs. An at-a-glance grid comes next, built from the real content: case-study metrics, project chips, company logos, press logos, a quote, the hire card. Every section follows as a one-line drawer.</p>
+    <ul>
+      <li>+ The whole site fits in about three desktop screens, and the resume is above the fold.</li>
+      <li>+ Recruiters see metrics and logos without clicking. Leads see the hire card. Players see projects.</li>
+      <li>+ All copy stays in the DOM, so search engines and ⌘K still find it.</li>
+      <li>− The biggest change of the three. The photo shrinks to an avatar.</li>
+      <li>− Closed drawers can feel like a directory more than a story.</li>
+      <li>− The video sits in the first screen. It now loads with <code>preload="none"</code> and a poster, and plays once the page goes idle.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Recommendation</h2>
+<p>Start from C. On a phone it cuts the page from 64 screens to under 7. It answers "takes forever to get to the resume" directly. The glance grid does the triage that A's tabs would. Inside the drawers, reuse B's folds: a case study opens to headline and metric with "read more". From A, keep only the idea that the hero links ("Read the case studies") open the matching drawer. Phones still need one more step in any version: the hero alone runs past the first screen there. Trimming the hero CTAs on small screens is a separate fix.</p>
+<p>Before porting: the Pages workflow publishes all of <code>static-site/</code>, so these lab pages go public at <code>/lab/</code> once merged. They carry <code>noindex</code> and no analytics, but delete the folder after the pick if they shouldn't stay up.</p>
+</main>
+</body>
+</html>

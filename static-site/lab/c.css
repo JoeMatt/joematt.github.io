@@ -1,0 +1,107 @@
+/* Layout C: resume-first dashboard */
+.hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; }
+.hero h1 { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.hero h1 .hero-photo {
+    width: 84px; height: 84px; border-radius: 18px; animation: none; opacity: 1; transform: none;
+    order: -1; flex: none;
+}
+.hero h1 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lab-hero-demo { min-width: 0; }
+.lab-hero-demo .demo-window { margin: 0; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px var(--border-glow); }
+.lab-hero-demo .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; object-fit: cover; background: #000; }
+.lab-hero-demo .demo-install { margin-top: 0.75rem; text-align: left; }
+.lab-hero-demo .demo-install p { font-size: 0.75rem; margin-bottom: 0.35rem; color: var(--text-muted); }
+.lab-hero-demo .demo-cmd { font-size: 0.68rem; overflow-x: auto; white-space: nowrap; }
+.lab-hero-demo::before {
+    content: 'Interactive resume · native Swift + ncurses';
+    display: block; margin-bottom: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-amber);
+}
+
+/* Glance grid */
+.lab-glance { padding-top: 2rem; padding-bottom: 2rem; }
+.lab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.lab-card {
+    display: flex; flex-direction: column; gap: 0.8rem; min-width: 0;
+    padding: 1.25rem; border-radius: 14px; text-decoration: none; color: inherit;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    transition: border-color .2s, transform .2s, background .2s;
+}
+.lab-card:hover { border-color: var(--border-glow); background: var(--bg-card-hover); transform: translateY(-2px); }
+.lab-card.wide { grid-column: span 3; }
+.lab-card.tall { grid-row: span 2; }
+.lab-card-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-green); }
+.lab-card-cta { margin-top: auto; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+.lab-card:hover .lab-card-cta { color: var(--accent-green); }
+.lab-card-sub { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+.lab-card-big { font-size: 1.05rem; line-height: 1.5; color: var(--text-primary); margin: 0; }
+.lab-card.hire { background: linear-gradient(135deg, rgba(0,229,153,0.09), rgba(0,194,255,0.05)); border-color: var(--border-glow); }
+
+.lab-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.lab-metrics div { display: flex; flex-direction: column; gap: 0.15rem; }
+.lab-metrics b { font-family: var(--font-mono); font-size: 1.6rem; color: var(--text-primary); }
+.lab-metrics span { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.35; }
+.lab-metrics i { font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+
+.lab-stats { display: grid; gap: 1rem; }
+.lab-stats b { display: block; font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-green); }
+.lab-stats span { font-size: 0.8rem; color: var(--text-secondary); }
+
+.lab-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.lab-chips span {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.35rem; border-radius: 999px;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 0.82rem;
+}
+.lab-chips i { width: 22px; height: 22px; border-radius: 6px; overflow: hidden; display: inline-grid; place-items: center; }
+.lab-chips i img, .lab-chips i svg { width: 100%; height: 100%; object-fit: cover; }
+
+.lab-logos { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.lab-logos .co-logo { height: 22px !important; width: auto; max-width: 84px; object-fit: contain; }
+.lab-logos .co-mono { display: inline-grid; place-items: center; width: 26px; height: 26px; font-size: 0.6rem; }
+.lab-logos.round img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #fff1; }
+.lab-card blockquote { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); font-style: italic; }
+
+/* Drawers */
+.lab-drawers { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem 6rem; }
+.lab-drawers-title { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 400; color: var(--text-secondary); margin: 0 0 0.75rem; }
+.lab-drawers-title span { color: var(--accent-green); }
+.lab-drawer { border-top: 1px solid var(--border-subtle); }
+.lab-drawer:last-child { border-bottom: 1px solid var(--border-subtle); }
+.lab-drawer > summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 11rem 1fr auto; align-items: center; gap: 1rem;
+    padding: 1rem 0.5rem;
+}
+.lab-drawer > summary::-webkit-details-marker { display: none; }
+.lab-drawer > summary:hover { background: rgba(255,255,255,0.02); }
+.lab-dr-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-green); }
+.lab-dr-title { font-size: 1.05rem; color: var(--text-primary); }
+.lab-dr-toggle { font-family: var(--font-mono); color: var(--text-muted); transition: transform .2s; }
+.lab-drawer[open] .lab-dr-toggle { transform: rotate(45deg); color: var(--accent-green); }
+.lab-drawer > section { padding: 1rem 0 3rem; }
+.lab-drawer > section > .reveal:first-child .section-label,
+.lab-drawer > section > .reveal:first-child .section-title,
+.lab-drawer > section > .section-label,
+.lab-drawer > section > .section-title { display: none; }
+section[id] { scroll-margin-top: calc(var(--nav-h, 64px) + 80px); }
+
+@media (max-width: 1000px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .lab-grid { grid-template-columns: 1fr 1fr; }
+    .lab-card.wide { grid-column: span 2; }
+    .lab-card.tall { grid-row: auto; }
+    .lab-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .lab-grid { grid-template-columns: 1fr; }
+    .lab-card.wide { grid-column: auto; }
+    .lab-metrics { grid-template-columns: 1fr 1fr; }
+    .lab-drawer > summary { grid-template-columns: 1fr auto; }
+    .lab-dr-label { grid-column: 1 / -1; }
+    .lab-drawers { padding: 1rem 1.25rem 5rem; }
+}
+
+/* The hero shares its width with the terminal, so the name steps down. */
+.hero h1 { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; }
+.hero h1 .accent { display: block; width: 100%; }
+.hero h1 br { display: none; }
