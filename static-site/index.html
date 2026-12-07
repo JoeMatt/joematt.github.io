@@ -2539,8 +2539,21 @@
         @media (max-width: 900px) {
             .hero h1 { justify-content: center; }
         }
+        /* Phones: name, then the terminal resume, then the CTAs. The tagline
+           and social links step aside (the footer carries the links). */
         @media (max-width: 600px) {
-            .hero { padding-top: 5.5rem; }
+            .hero { padding-top: 5.5rem; padding-bottom: 1.5rem; }
+            .hero-content { gap: 1.25rem; }
+            .hero-text { display: contents; }
+            .hero-badge { margin-bottom: 0; font-size: 0.65rem; }
+            .hero h1 { margin-bottom: 0; font-size: 2.4rem; gap: 0.9rem; }
+            .hero h1 .hero-photo { width: 60px; height: 60px; border-radius: 14px; }
+            .hero-subtitle { margin: -0.5rem 0 0; font-size: 1rem; }
+            .hero-tagline, .hero-socials, .hero-demo .demo-install { display: none; }
+            .hero-demo { order: 1; }
+            .hero-cta-stack { order: 2; }
+            .hero-demo-label { font-size: 0.6rem; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .hero-demo .demo-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .glance-grid { grid-template-columns: 1fr; }
             .glance-card.wide { grid-column: auto; }
             .glance-metrics { grid-template-columns: 1fr 1fr; }
