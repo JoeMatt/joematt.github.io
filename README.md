@@ -1,6 +1,6 @@
 
-[![Pages deploy](https://github.com/JoeMatt/joematt.github.io/workflows/Deploy%20to%20GitHub%20Pages/badge.svg)](https://github.com/JoeMatt/joematt.github.io/blob/master/.github/workflows/pages.yml)
-[![Site Audit](https://github.com/JoeMatt/joematt.github.io/workflows/Site%20Audit/badge.svg)](https://github.com/JoeMatt/joematt.github.io/blob/master/.github/workflows/site-audit.yml)
+[![Pages deploy](https://github.com/JoeMatt/joematt.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/JoeMatt/joematt.github.io/actions/workflows/pages.yml)
+[![Site Audit](https://github.com/JoeMatt/joematt.github.io/actions/workflows/site-audit.yml/badge.svg)](https://github.com/JoeMatt/joematt.github.io/actions/workflows/site-audit.yml)
 [![License](https://img.shields.io/github/license/JoeMatt/joematt.github.io)](LICENSE.md)
 [![Discussions](https://img.shields.io/badge/GitHub-Discussions-57606a?logo=github)](https://github.com/JoeMatt/joematt.github.io/discussions)
 
