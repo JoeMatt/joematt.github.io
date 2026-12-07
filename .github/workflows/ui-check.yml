@@ -1,0 +1,34 @@
+name: UI Check pilot
+run-name: UI Check pilot · PR ${{ github.event.pull_request.number }}
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.scss'
+      - '**.js'
+      - '**.jsx'
+      - '**.ts'
+      - '**.tsx'
+      - '**.vue'
+      - '**.svelte'
+      - '**.astro'
+      - '!**/*.min.*'
+      - '.github/workflows/ui-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ui-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      # Review the findings after 10 distinct web UI PRs. Workflow-only
+      # changes validate the setup and are excluded from the trial count.
+      - uses: uxkin/ui-check@1dba74ee6a8e63611f99539470c37667ace1a149
+        with:
+          fail-on: never
