@@ -9,6 +9,7 @@ Storage & drivers:
   - {name: Drobo DriverKit, repo: JoeMatt/drobo-driverkit, website: /drobo-driverkit/, tags: [macOS, Thunderbolt]}
   - {name: USBSmart, repo: JoeMatt/usbsmart, website: /usbsmart/, tags: [macOS, SMART, USB]}
   - {name: DriveManager, repo: JoeMatt/DriveManager, website: /DriveManager/, tags: [macOS]}
+  - {name: DriveLink, repo: JoeMatt/drivelink, description: Swift package for discovering and pairing Macs on the local network for remote storage management., tags: [macOS, remote access, Bonjour, pairing, DriveManager, USBSmart, Drobo]}
 Apps & servers:
   - {name: SideStore, repo: SideStore/SideStore, website: "https://sidestore.io", tags: [admin, sideloading]}
   - {name: Emulator Content Server, repo: Provenance-Emu/emulator-content-server, website: "https://provenance-emu.com/emulator-content-server/", tags: [self-hosted, ROM library]}
