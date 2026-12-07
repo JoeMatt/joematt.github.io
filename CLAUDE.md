@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Part of `personal-os`
 
-This repo is a satellite of [`personal-os`](file:///Users/jmattiello/Workspace/personal-os) at `~/Workspace/personal-os`. A fresh agent session here should read `personal-os/AGENTS.md` first for shared conventions:
+This repo is a satellite of `personal-os` at `~/Workspace/personal-os`. A fresh agent session here should read `personal-os/AGENTS.md` first for shared conventions:
 
 - **`VOICE.md`** — voice rules. **Mandatory** for blog posts. There's also a `VOICE.md` at the root of this repo that mirrors the central one — keep them in sync; the central copy in `personal-os` is the source of truth.
 - **`decisions/`** — cross-repo MADR-numbered ADRs.
@@ -16,22 +16,14 @@ Don't edit `personal-os/raw/` from a satellite — that's the central drop-zone,
 
 ## Project Overview
 
-Hugo source for **joemattiello.dev** — Joe's personal blog and portfolio. Static site, deployed to GitHub Pages.
-
-## Build commands
-
-```bash
-hugo server                      # local dev at http://localhost:1313/
-hugo server --buildDrafts        # include draft posts
-hugo --minify                    # production build (output to static-site/)
-make                             # see Makefile for the full build pipeline
-```
+The live portfolio and blog are maintained in `static-site/`. Run `make preview` for a local copy. The Pages workflow refreshes the project directory and publishes this tree to `gh-pages`.
 
 ## Architecture
 
-- **Hugo**: theme chain configured in `config.yaml`. Theme submodules live under `themes/`.
-- **Build output**: `static-site/`. This is what GitHub Pages serves.
-- **Content sources**: blog posts at `static-site/blog/<slug>/index.html` are authored **directly as HTML**, not Hugo Markdown — this is the authoritative location for editing existing posts (e.g. `static-site/blog/virtual-jaguar-v2-2-0/index.html`). Other content under `content/` is standard Hugo Markdown.
+- Blog posts live in `static-site/blog/<slug>/index.html`. Edit the HTML directly.
+- Featured project groups live in `data/project-directory.yml`. Run `ruby scripts/project-directory.rb` to refresh the directory.
+- The Hugo project uses `content/`, `layouts/` and the theme submodules in `themes/`. Run `make serve` for its development server.
+
 - **OG images**: 1200x630 cards live under `static-site/blog/<slug>/`; `og:image` and `twitter:image` both reference the same file.
 - **Cloudflare**: `cloudflare-transform-rules.json` and `MIGRATION.md` document the Mozilla Observatory C → A migration path that's pending.
 
