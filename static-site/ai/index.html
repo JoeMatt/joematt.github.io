@@ -532,13 +532,13 @@ footer.page a:hover { color: var(--accent-green); }
     <div class="container">
         <div class="hero-tag"><span class="pulse"></span> AI Engineering Practice</div>
         <h1 class="title">AI in production, <span class="accent">not in slideware.</span></h1>
-        <p class="lede">A consolidated index of how Joseph Mattiello uses, builds, and ships AI tooling — with links to actual code, actual workflows, and actual outcomes. Updated as new work ships.</p>
+        <p class="lede">The code behind my AI tools, the workflows that run them, and what they shipped.</p>
     </div>
 </header>
 
 <main class="container">
 
-    <!-- Section 1 — Multi-Agent CI Orchestration -->
+    <!-- Section 1: Multi-Agent CI Orchestration -->
     <section class="block">
         <div class="section-label">01 · Production multi-agent CI</div>
         <h2 class="section-title">Multi-agent CI orchestration <span class="accent">across the Provenance org</span></h2>
@@ -546,7 +546,7 @@ footer.page a:hover { color: var(--accent-green); }
             <div class="headline-num-value">3</div>
             <div>
                 <div class="headline-num-label">Autonomous agents in production</div>
-                <div class="headline-num-text"><strong>Claude</strong> (Sonnet + Opus, auto-routed by static diff analysis), <strong>Cursor Agent</strong>, and <strong>Kimi Code</strong> — three heterogeneous agents sharing one dispatch vocabulary, routed by branch, label, and PR signal across the Provenance organization.</div>
+                <div class="headline-num-text"><strong>Claude</strong> (Sonnet + Opus, auto-routed by static diff analysis), <strong>Cursor Agent</strong>, and <strong>Kimi Code</strong>. These agents share one dispatch vocabulary, routed by branch, label, and PR signal across the Provenance organization.</div>
             </div>
         </div>
         <p class="section-lede">Each PR fans out to the right model for the change: thread-safety patterns route to Opus, everything else stays on Sonnet. Cursor and Kimi listen on the same dispatch surface, so swapping the underlying model is a one-line change. The case study has the architecture; the workflow files have the proof.</p>
@@ -579,30 +579,30 @@ footer.page a:hover { color: var(--accent-green); }
         <p style="margin-top:1.25rem;font-size:0.95rem"><a href="/#impact">→ Read the full case study on the main site</a></p>
     </section>
 
-    <!-- Section 2 — 240p Test Suite -->
+    <!-- Section 2: 240p Test Suite -->
     <section class="block">
         <div class="section-label">02 · Bare-metal AI development</div>
-        <h2 class="section-title">240p Test Suite — <span class="accent">AI as primary author</span> on a platform with no training data</h2>
+        <h2 class="section-title">240p Test Suite · <span class="accent">AI as primary author</span> on a platform with no training data</h2>
         <div class="headline-num">
             <div class="headline-num-value pink">36 / 10</div>
             <div>
                 <div class="headline-num-label">PRs in days · ~84% AI co-authored</div>
-                <div class="headline-num-text">Port of Artemio Urbina's 240p Test Suite to <strong>Atari Jaguar</strong> — bare-metal m68k + RISC, a platform with effectively zero LLM training data. Built end-to-end with <strong>Claude Code</strong> as primary author and <strong>Copilot + Qodo</strong> as adversarial reviewers. 12 tagged releases including PAL/NTSC region switching and 7 hardware probes (93C46 EEPROM, Jaguar CD/Butch, JagLink, TOM registers).</div>
+                <div class="headline-num-text">Port of Artemio Urbina's 240p Test Suite to <strong>Atari Jaguar</strong>, a bare-metal m68k + RISC platform with effectively zero LLM training data. Built end-to-end with <strong>Claude Code</strong> as primary author and <strong>Copilot + Qodo</strong> as adversarial reviewers. 12 tagged releases including PAL/NTSC region switching and 7 hardware probes (93C46 EEPROM, Jaguar CD/Butch, JagLink, TOM registers).</div>
             </div>
         </div>
-        <p class="section-lede">If the agent pattern only worked on well-trodden stacks, this project would have failed. Instead it shipped — proof that orchestrated AI development generalizes when you put the right scaffolding around it (a libretro smoke-test CI, a Docker SDK image, and adversarial review).</p>
+        <p class="section-lede">If the agent pattern only worked on well-trodden stacks, this project would have failed. We shipped it using a libretro smoke test in CI, a Docker SDK image, and adversarial review.</p>
         <div class="wf-list">
             <div class="wf-item">
                 <div class="wf-name"><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite" target="_blank" rel="noopener">atari_jaguar_240p_test_suite</a></div>
-                <div class="wf-desc">Repository — 12 releases, v0.6.4 → v1.3.1</div>
+                <div class="wf-desc">Repository · 12 releases, v0.6.4 → v1.3.1</div>
             </div>
             <div class="wf-item">
-                <div class="wf-name"><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27" target="_blank" rel="noopener">PR #27 — PAL pass</a></div>
+                <div class="wf-name"><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27" target="_blank" rel="noopener">PR #27 · PAL pass</a></div>
                 <div class="wf-desc">Full PAL/NTSC region-switching support</div>
             </div>
             <div class="wf-item">
                 <div class="wf-name"><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">build.yml</a></div>
-                <div class="wf-desc">libretro-based smoke-test CI — boots every PR's ROM, uploads framebuffer artifact</div>
+                <div class="wf-desc">libretro-based smoke-test CI boots every PR's ROM, uploads framebuffer artifact</div>
             </div>
             <div class="wf-item">
                 <div class="wf-name"><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/sdk-image.yml" target="_blank" rel="noopener">sdk-image.yml</a></div>
@@ -611,24 +611,24 @@ footer.page a:hover { color: var(--accent-green); }
         </div>
     </section>
 
-    <!-- Section 3 — Wayfair -->
+    <!-- Section 3: Wayfair -->
     <section class="block">
         <div class="section-label">03 · Applied at scale internally</div>
         <h2 class="section-title">AI tooling at <span class="accent">Wayfair</span></h2>
-        <p class="section-lede">App Infrastructure is the platform team that the rest of mobile builds on top of. AI tooling here means leverage for 60+ engineers, not novelty for one.</p>
+        <p class="section-lede">App Infrastructure is the platform team that the rest of mobile builds on top of. More than 60 mobile engineers use that platform.</p>
         <div class="bullet-card">
             <ul>
-                <li><strong>Custom MCP servers</strong> wrapping internal tooling — auth-aware, audit-logged, rate-limited.</li>
+                <li><strong>Custom MCP servers</strong> wrapping internal tooling with authentication, audit logs and rate limits.</li>
                 <li><strong>Claude skills + plugins</strong> automating engineering workflows for the platform team (code review, scaffolding, refactor recipes).</li>
-                <li><strong>n8n workflows</strong> integrating Jira + GitHub for cross-team automation — issue triage, PR routing, release coordination.</li>
-                <li><strong>Datadog RUM instrumentation</strong> for performance work — bootup tracing, SwiftUI hot-path identification, MP4 caching strategy that shipped ~$2M/year in bandwidth savings.</li>
-                <li><strong>Supports 60+ mobile engineers</strong> on the App Infrastructure team — the audience is the rest of mobile, not just one product.</li>
+                <li><strong>n8n workflows</strong> integrating Jira + GitHub for cross-team automation including issue triage, PR routing, release coordination.</li>
+                <li><strong>Datadog RUM instrumentation</strong> for performance work including bootup tracing, SwiftUI hot-path identification, MP4 caching strategy that shipped ~$2M/year in bandwidth savings.</li>
+                <li><strong>Supports 60+ mobile engineers</strong> on the App Infrastructure team across product groups.</li>
             </ul>
-            <p class="note">Enterprise work, no public links — referenced here as applied-at-scale-internally proof. Specifics under NDA.</p>
+            <p class="note">These internal tools are covered by an NDA.</p>
         </div>
     </section>
 
-    <!-- Section 4 — Architecture patterns -->
+    <!-- Section 4: Architecture patterns -->
     <section class="block">
         <div class="section-label">04 · Patterns I keep using</div>
         <h2 class="section-title">The architecture <span class="accent">I keep reaching for</span></h2>
@@ -636,16 +636,16 @@ footer.page a:hover { color: var(--accent-green); }
         <div class="bullet-card">
             <ul>
                 <li><strong>Reviewer-model auto-selection by static diff analysis.</strong> <code>grep</code> for thread-safety / concurrency patterns in the diff to route between Sonnet (default) and Opus (deep-reasoning). Cheap, deterministic, observable.</li>
-                <li><strong>Shared dispatch vocabulary across heterogeneous agents.</strong> One set of action verbs — <code>implement_issue</code>, <code>fix_ai_review</code>, <code>fix_rebase_conflict</code>, <code>ai_approved</code> — that Claude, Cursor, and Kimi all speak. Swap the model, keep the orchestration.</li>
-                <li><strong>Anthropic-API-compatible model fallback.</strong> Kimi Code via <code>ANTHROPIC_BASE_URL</code> override — the same agent runtime, a different upstream. Useful for cost ceilings, regional availability, and red-team comparisons.</li>
+                <li><strong>Shared dispatch vocabulary across heterogeneous agents.</strong> All three agents accept the same action verbs, including <code>implement_issue</code>, <code>fix_ai_review</code>, <code>fix_rebase_conflict</code>, <code>ai_approved</code>. Swap the model, keep the orchestration.</li>
+                <li><strong>Anthropic-API-compatible model fallback.</strong> Kimi Code via <code>ANTHROPIC_BASE_URL</code> override keeps the agent runtime and changes the upstream. Useful for cost ceilings, regional availability, and red-team comparisons.</li>
                 <li><strong>Scheduled poller bypass for GitHub bot-actor approval gates.</strong> GitHub won't let bot reviews count toward branch protection; a cron-driven poller re-projects bot signal as a status check the gate respects.</li>
                 <li><strong>Bounded review-cycle limits.</strong> Max 3 AI ↔ AI review cycles before a human is paged. Prevents runaway loops; makes "the agents are arguing" a measurable event.</li>
-                <li><strong>Diff-aware partial work.</strong> Translate only the strings that changed in this PR, not the whole localization file. Same for refactors, doc updates, test scaffolding — operate on the diff, not the universe.</li>
+                <li><strong>Diff-aware partial work.</strong> Translate only the strings that changed in this PR, not the whole localization file. Same for refactors, doc updates, test scaffolding. Keep the work scoped to the diff.</li>
             </ul>
         </div>
     </section>
 
-    <!-- Section 5 — Stack -->
+    <!-- Section 5: Stack -->
     <section class="block">
         <div class="section-label">05 · Stack overview</div>
         <h2 class="section-title">What's <span class="accent">in the toolbox</span></h2>
@@ -688,22 +688,22 @@ footer.page a:hover { color: var(--accent-green); }
         </div>
     </section>
 
-    <!-- Section 6 — Philosophy -->
+    <!-- Section 6: Philosophy -->
     <section class="block">
         <div class="section-label">06 · How I think about it</div>
         <h2 class="section-title">How I think about <span class="accent">AI engineering leadership</span></h2>
         <div class="philo">
-            <p><strong>Production engineering experience matters more than ML research credentials for shipping AI systems in 2026.</strong> The hardest part of an LLM system in production isn't the model — it's making it reliable. Retries, idempotency, audit logs, rate limits, cost ceilings, graceful degradation, eval CI, observability that lets you reproduce a regression a week later. Those are SRE problems wearing an LLM hat. The teams that nail them ship; the teams that don't write blog posts about why their PoC was great in October.</p>
-            <p><strong>AI agents are workers, not magic.</strong> The orchestration matters more than which agent. A mediocre model on a great pipeline beats a great model on a mediocre one — every single time. Build the pipeline first: the dispatch vocabulary, the bounded review cycles, the human-escalation hooks, the diff-aware scope. Then plug in whichever model has the best price/quality this quarter, and keep the swap easy.</p>
+            <p><strong>Production engineering experience matters more than ML research credentials for shipping AI systems in 2026.</strong> The hardest part of an LLM system in production is keeping it reliable. Retries, idempotency, audit logs, rate limits, cost ceilings, graceful degradation, eval CI, observability that lets you reproduce a regression a week later. Those are SRE problems wearing an LLM hat. The teams that nail them ship; the teams that don't write blog posts about why their PoC was great in October.</p>
+            <p><strong>AI agents are workers, not magic.</strong> The orchestration matters more than which agent. A mediocre model on a great pipeline beats a great model on a mediocre one. Build the pipeline first: the dispatch vocabulary, the bounded review cycles, the human-escalation hooks, the diff-aware scope. Then plug in whichever model has the best price/quality this quarter, and keep the swap easy.</p>
             <p><strong>The right metric for AI tooling is "how much time does it save the engineer who'd otherwise do this manually."</strong> Not benchmarks, not leaderboards, not vibes. If a workflow saves 15 minutes per PR across 60 engineers, that's the ROI conversation. If it saves 30 seconds and adds a flaky failure mode, kill it. Measure the human cycle, not the model output.</p>
-            <p><strong>Treat eval like CI.</strong> If you can't reproduce a regression on demand, <em>you don't have evals — you have demos.</em> Eval datasets get versioned, regressions block merges, and "the model felt worse this week" becomes a deterministic line on a graph instead of a Slack thread. This is the part most teams skip and the part that decides whether the system survives its first model upgrade.</p>
+            <p><strong>Treat eval like CI.</strong> If you can't reproduce a regression on demand, <em>your demo still needs a regression test.</em> Eval datasets get versioned, regressions block merges, and "the model felt worse this week" becomes a deterministic line on a graph instead of a Slack thread. This is the part most teams skip and the part that decides whether the system survives its first model upgrade.</p>
         </div>
     </section>
 
     <!-- Bottom CTA -->
     <section class="bottom-cta">
         <h3>Want to talk about shipping AI in production?</h3>
-        <p>Whether it's a fixed-fee audit, an AI-platform leadership conversation, or just a senior outside read on a thorny architecture call — reach out.</p>
+        <p>Whether it's a fixed-fee audit, an AI-platform leadership conversation, or just a senior outside read on a thorny architecture call, reach out.</p>
         <div class="cta-row">
             <a href="/consulting/" class="cta-primary">Mobile AI Launch Readiness Audit →</a>
             <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener" class="cta-secondary">LinkedIn for hiring</a>

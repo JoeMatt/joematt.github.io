@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<title>Site Status — Joseph Mattiello</title>
+<title>Site Status | Joseph Mattiello</title>
 <meta name="description" content="Live operational status for joemattiello.dev — Lighthouse, security headers, link check, and open-source impact metrics. Audited on every deploy.">
 <link rel="canonical" href="https://joemattiello.dev/status/">
 <link rel="icon" href="/favicon.ico">
@@ -491,7 +491,7 @@ footer.page a { color: var(--text-secondary); }
 }
 </style>
 
-<!-- Analytics scaffolding — uncomment + fill in IDs after signup
+<!-- Analytics scaffolding: uncomment + fill in IDs after signup
 <script defer data-domain="joemattiello.dev" src="https://plausible.io/js/script.js"></script>
 -->
 </head>
@@ -512,7 +512,7 @@ footer.page a { color: var(--text-secondary); }
     <div class="container">
         <div class="section-label">Operational Status</div>
         <h1 class="title">Site status &amp; impact</h1>
-        <p class="lede">Live audit of joemattiello.dev — Lighthouse, security headers, SSL/TLS, and link check — re-run on every deploy. Plus open-source impact metrics across maintained repos. If something breaks, this page surfaces it before you do.</p>
+        <p class="lede">Each deploy runs Lighthouse and checks links, security headers and TLS. Plus open-source impact metrics across maintained repos. If something breaks, this page surfaces it before you do.</p>
     </div>
 </header>
 
@@ -553,7 +553,7 @@ footer.page a { color: var(--text-secondary); }
     <!-- Open Source Impact -->
     <section class="block">
         <h2 class="block-title">Open-source impact</h2>
-        <p class="block-desc">Live counts pulled from the GitHub API across maintained repos — Provenance, virtualjaguar-libretro, Hero, RxRealm, XMLCoder, 240p Test Suite, and others. Updated on every status audit.</p>
+        <p class="block-desc">Live counts pulled from the GitHub API across maintained repos including Provenance, virtualjaguar-libretro, Hero, RxRealm, XMLCoder, 240p Test Suite, and others. Updated on every status audit.</p>
         <div class="impact-grid" id="impact-grid">
             <div class="impact-card"><div class="impact-value" id="m-stars">–</div><div class="impact-label">Stars across maintained repos</div></div>
             <div class="impact-card"><div class="impact-value pink" id="m-prs">–</div><div class="impact-label">PRs merged (lifetime)</div></div>
@@ -567,7 +567,7 @@ footer.page a { color: var(--text-secondary); }
     <!-- AI Pipeline -->
     <section class="block">
         <h2 class="block-title">AI pipeline</h2>
-        <p class="block-desc">Multi-agent CI ecosystem across the Provenance org. Three autonomous agents — Claude, Cursor, Kimi — share a dispatch vocabulary and route by branch / label. See the <a href="/#impact">case study</a> for architecture details.</p>
+        <p class="block-desc">Multi-agent CI ecosystem across the Provenance org. Three agents (Claude, Cursor and Kimi) share a dispatch vocabulary and route by branch / label. See the <a href="/#impact">case study</a> for architecture details.</p>
         <div class="impact-grid" style="margin-bottom:1.5rem">
             <div class="impact-card"><div class="impact-value" id="m-agents">3</div><div class="impact-label">Autonomous agents in production</div></div>
             <div class="impact-card"><div class="impact-value pink" id="m-workflows">–</div><div class="impact-label">AI-driven workflows</div></div>
