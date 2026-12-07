@@ -2430,6 +2430,124 @@
 
             .oss-grid { grid-template-columns: 1fr; }
         }
+
+        /* ===== RESUME-FIRST LAYOUT =====
+           The terminal resume shares the hero, an at-a-glance grid sums up
+           the page, and every section folds into a drawer below it. */
+        .hero { min-height: 0; padding: 6.5rem 2rem 2.5rem; }
+        .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; }
+        .hero h1 { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; }
+        .hero h1 .accent { display: block; width: 100%; }
+        .hero h1 br { display: none; }
+        .hero h1 .hero-photo {
+            display: block; width: 84px; height: 84px; border-radius: 18px; margin: 0;
+            animation: none; opacity: 1; transform: none; order: -1; flex: none;
+        }
+        .hero h1 .hero-photo::before { border-radius: 20px; }
+        .hero-demo { min-width: 0; }
+        .hero-demo-label {
+            margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 0.68rem;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-amber);
+        }
+        .hero-demo .demo-window { margin: 0; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px var(--border-glow); }
+        .hero-demo .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; object-fit: cover; background: #000; }
+        .hero-demo .demo-install { margin-top: 0.75rem; text-align: left; }
+        .hero-demo .demo-install p { font-size: 0.75rem; margin-bottom: 0.35rem; color: var(--text-muted); }
+        .hero-demo .demo-cmd { font-size: 0.68rem; overflow-x: auto; white-space: nowrap; }
+
+        .glance { padding-top: 2rem; padding-bottom: 2rem; }
+        .glance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .glance-card {
+            display: flex; flex-direction: column; gap: 0.8rem; min-width: 0;
+            padding: 1.25rem; border-radius: 14px; text-decoration: none; color: inherit;
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            transition: border-color .2s, transform .2s, background .2s;
+        }
+        .glance-card:hover { border-color: var(--border-glow); background: var(--bg-card-hover); transform: translateY(-2px); }
+        .glance-card.wide { grid-column: span 3; }
+        .glance-card.tall { grid-row: span 2; }
+        .glance-card-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-green); }
+        .glance-card-cta { margin-top: auto; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+        .glance-card:hover .glance-card-cta { color: var(--accent-green); }
+        .glance-card-sub { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+        .glance-card-big { font-size: 1.05rem; line-height: 1.5; color: var(--text-primary); margin: 0; }
+        .glance-card.hire { background: linear-gradient(135deg, rgba(0,229,153,0.09), rgba(0,194,255,0.05)); border-color: var(--border-glow); }
+        .glance-card blockquote { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); font-style: italic; }
+        .glance-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .glance-metrics div { display: flex; flex-direction: column; gap: 0.15rem; }
+        .glance-metrics b { font-family: var(--font-mono); font-size: 1.6rem; color: var(--text-primary); }
+        .glance-metrics span { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.35; }
+        .glance-metrics i { font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+        .glance-stats { display: grid; gap: 1rem; }
+        .glance-stats b { display: block; font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-green); }
+        .glance-stats span { font-size: 0.8rem; color: var(--text-secondary); }
+        .glance-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .glance-chips span {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.3rem 0.65rem 0.3rem 0.35rem; border-radius: 999px;
+            background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 0.82rem;
+        }
+        .glance-chips i { width: 22px; height: 22px; border-radius: 6px; overflow: hidden; display: inline-grid; place-items: center; }
+        .glance-chips i img, .glance-chips i svg { width: 100%; height: 100%; object-fit: cover; }
+        .glance-logos { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .glance-logos .co-logo { height: 22px !important; width: auto; max-width: 84px; object-fit: contain; }
+        .glance-logos .co-mono { display: inline-grid; place-items: center; width: 26px; height: 26px; font-size: 0.6rem; }
+        .glance-logos.round img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #fff1; }
+
+        .drawers { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem 6rem; }
+        .drawers-title { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 0.75rem; }
+        .drawers-title span { color: var(--accent-green); }
+        .drawer { border-top: 1px solid var(--border-subtle); }
+        .drawer:last-child { border-bottom: 1px solid var(--border-subtle); }
+        .drawer > summary {
+            list-style: none; cursor: pointer; display: grid; grid-template-columns: 11rem 1fr auto;
+            align-items: center; gap: 1rem; padding: 1rem 0.5rem;
+        }
+        .drawer > summary::-webkit-details-marker { display: none; }
+        .drawer > summary:hover { background: rgba(255,255,255,0.02); }
+        .drawer-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-green); }
+        .drawer-title { margin: 0; font-size: 1.05rem; font-weight: 400; color: var(--text-primary); }
+        .drawer-toggle { font-family: var(--font-mono); color: var(--text-muted); transition: transform .2s; }
+        .drawer[open] .drawer-toggle { transform: rotate(45deg); color: var(--accent-green); }
+        .drawer > section { padding: 1rem 0 3rem; }
+        /* Land below the fixed nav; a drawer's section also keeps its summary row in view. */
+        section[id], .faq-item[id] { scroll-margin-top: 88px; }
+        .drawer > section[id] { scroll-margin-top: 150px; }
+
+        /* Case studies open to the headline and the number; the write-up folds. */
+        .cs-chip-metric { margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
+        .cs-chip-metric b { color: var(--cs-accent, var(--accent-green)); font-size: 1rem; margin-right: 0.3rem; }
+        .cs-more > summary {
+            display: inline-flex; list-style: none; cursor: pointer; padding: 0.35rem 0.75rem;
+            font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-green);
+            border: 1px solid var(--border-glow); border-radius: 6px;
+        }
+        .cs-more > summary::-webkit-details-marker { display: none; }
+        .cs-more > summary::after { content: ' ↓'; white-space: pre; }
+        .cs-more[open] > summary { margin-bottom: 1.5rem; }
+        .cs-more[open] > summary::after { content: ' ↑'; }
+        .cs-more > summary:hover { background: rgba(0,229,153,0.08); }
+        .case-study .cs-subhead { margin-bottom: 1rem; }
+
+        @media (max-width: 1000px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .glance-grid { grid-template-columns: 1fr 1fr; }
+            .glance-card.wide { grid-column: span 2; }
+            .glance-card.tall { grid-row: auto; }
+            .glance-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .hero h1 { justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .hero { padding-top: 5.5rem; }
+            .glance-grid { grid-template-columns: 1fr; }
+            .glance-card.wide { grid-column: auto; }
+            .glance-metrics { grid-template-columns: 1fr 1fr; }
+            .drawer > summary { grid-template-columns: 1fr auto; }
+            .drawer-label { grid-column: 1 / -1; }
+            .drawers { padding: 1rem 1.25rem 5rem; }
+        }
     </style>
 
     <!-- Analytics scaffolding — uncomment + fill in IDs after signup
@@ -2491,7 +2609,7 @@
     <div class="hero-content">
         <div class="hero-text">
             <div class="hero-badge"><span class="pulse"></span> Considering 1–2 engagements for Q3 2026</div>
-            <h1>Joseph<br><span class="accent">Mattiello</span></h1>
+            <h1><span class="hero-photo"><picture><source srcset="img/profile3.webp" type="image/webp"><img src="img/profile3.jpeg" alt="" loading="eager" fetchpriority="high" width="84" height="84"></picture></span>Joseph<br><span class="accent">Mattiello</span></h1>
             <p class="hero-subtitle">Engineering Leader &amp; Mobile Architect</p>
             <p class="hero-tagline">
                 <span id="typed"></span><span class="cursor"></span>
@@ -2534,86 +2652,438 @@
                 </div>
             </div>
         </div>
-        <div class="hero-photo">
-            <picture>
-                <source srcset="img/profile3.webp" type="image/webp">
-                <img src="img/profile3.jpeg" alt="Joseph Mattiello" loading="eager" fetchpriority="high" width="260" height="260">
-            </picture>
+        <div class="hero-demo" id="demo">
+            <div class="hero-demo-label">Interactive resume · native Swift + ncurses</div>
+            <div class="demo-window">
+            <div class="demo-titlebar">
+                <div class="demo-dots">
+                    <span style="background:#ff5f57"></span>
+                    <span style="background:#febc2e"></span>
+                    <span style="background:#28c840"></span>
+                </div>
+                <span class="demo-title">joseph.mattiello.resume · zsh</span>
+            </div>
+            <video muted playsinline preload="none" poster="img/demo-poster.webp" class="demo-video" width="1200" height="700" aria-label="Recording of the terminal resume app">
+                <source src="demo.webm" type="video/webm">
+                <img src="demo.gif" alt="Terminal resume demo" loading="lazy" width="1200" height="700">
+            </video>
         </div>
-    </div>
-    <div class="hero-scroll-hint">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
+            <div class="demo-install">
+            <p>Try it yourself:</p>
+            <div class="demo-cmd"><code>git clone https://github.com/JoeMatt/joseph.mattiello.resume.git && cd joseph.mattiello.resume && swift run</code></div>
+        </div>
+        </div>
     </div>
 </section>
 
-<!-- About -->
-<section id="about">
+<!-- At a glance -->
+<section id="glance" class="glance">
+<div class="section-label">At a glance</div>
+<div class="glance-grid">
+<a class="glance-card wide" href="#impact">
+<div class="glance-card-label">Case studies</div>
+<div class="glance-metrics"><div><b>~$2M</b><span>Annual bandwidth saved</span><i>Wayfair</i></div><div><b>8</b><span>Regions led</span><i>NewsCorp</i></div><div><b>HD</b><span>Native video shipped</span><i>Cameo</i></div><div><b>3</b><span>Autonomous AI agents in production</span><i>Provenance + libretro + 240p Test Suite</i></div></div>
+<div class="glance-card-cta">Read 6 case studies →</div>
+</a>
+<a class="glance-card tall" href="#about">
+<div class="glance-card-label">In numbers</div>
+<div class="glance-stats"><div><b>17+</b><span>Years in iOS</span></div><div><b>29k+</b><span>GitHub stars (maintained)</span></div><div><b>3</b><span>US Patents</span></div><div><b>4.4k</b><span>Contributions / year</span></div></div>
+<div class="glance-card-cta">About Joe →</div>
+</a>
+<a class="glance-card wide" href="#projects">
+<div class="glance-card-label">Projects</div>
+<div class="glance-chips"><span><i><img src="img/previews/provenance-icon.webp" alt="Provenance" loading="lazy" width="56" height="56"></i>Provenance</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="#00e599" stroke-width="2" stroke-linecap="round"><path d="M4 4c2 5 4 8 7 12M9 3c1.5 5 3 9 5 13M14 2c1 5 2 9 3.5 14"></path><circle cx="7" cy="19" r="1" fill="#00e599"></circle><circle cx="13" cy="19" r="1" fill="#00e599"></circle><circle cx="18.5" cy="19" r="1" fill="#00e599"></circle></svg></i>Virtual Jaguar (libretro)</span><span><i><svg viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="3" height="18" fill="#fff"></rect><rect x="4.5" y="1" width="3" height="18" fill="#ff0"></rect><rect x="8" y="1" width="3" height="18" fill="#0ff"></rect><rect x="11.5" y="1" width="3" height="18" fill="#0f0"></rect><rect x="15" y="1" width="3" height="18" fill="#f0f"></rect><rect x="18.5" y="1" width="3" height="18" fill="#f00"></rect><rect x="22" y="1" width="2" height="18" fill="#00f"></rect><rect x="1" y="20" width="23" height="3" rx="1" fill="#f0a030" opacity="0.6"></rect></svg></i>Jaguar 240p Test Suite</span><span><i><img src="img/previews/icube.webp" alt="iCube" loading="lazy" width="48" height="48"></i>iCube</span><span><i><img src="img/previews/ifly.webp" alt="iFly" loading="lazy" width="48" height="48"></i>iFly</span><span>Emulator Content Server</span><span>Drobo DriverKit</span><span>USBSmart</span><span>Drive Manager</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="8" height="6" rx="1.2"></rect><rect x="14" y="14" width="8" height="6" rx="1.2"></rect><path d="M6 10v4a3 3 0 0 0 3 3h5M18 14v-4a3 3 0 0 0-3-3h-5"></path></svg></i>DriveLink</span></div>
+<div class="glance-card-cta">All featured projects →</div>
+</a>
+<a class="glance-card " href="#experience">
+<div class="glance-card-label">Experience</div>
+<div class="glance-logos"><span title="Wayfair"><img class="co-logo co-wordmark" src="img/logos/wayfair.svg" alt="Wayfair logo" loading="lazy" height="32"></span><span title="Matti Media LLC"><span class="co-logo co-mono" aria-hidden="true">MM</span></span><span title="Cameo"><img class="co-logo co-icon" src="img/logos/cameo.webp" alt="Cameo logo" loading="lazy" height="32"></span><span title="NewsCorp Inc."><img class="co-logo co-icon" src="img/logos/newscorp.webp" alt="News Corp logo" loading="lazy" height="32"></span><span title="Salido Inc."><img class="co-logo co-dark" src="img/logos/salido.svg" alt="Salido logo" loading="lazy" height="32"></span><span title="Hearst Digital News"><img class="co-logo co-wordmark" src="img/logos/hearst.svg" alt="Hearst logo" loading="lazy" height="32"></span><span title="Sooloos / Roonlabs"><img class="co-logo co-icon" src="img/logos/roon.webp" alt="Roon Labs logo" loading="lazy" height="32"></span><span title="Sense Networks"><img class="co-logo co-wordmark" src="img/logos/sense-networks.webp" alt="Sense Networks logo" loading="lazy" height="32"></span></div><p class="glance-card-sub">10 roles · Wayfair 2025–Present</p>
+<div class="glance-card-cta">Timeline →</div>
+</a>
+<a class="glance-card " href="#press">
+<div class="glance-card-label">Press</div>
+<div class="glance-logos round"><img src="img/logos/pub-mobilegamer.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-9to5mac.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-imore.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-pocketgamer.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-youtube.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-reddit.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-nintendowire.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-heldgames.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-retrododo.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/pub-generationamiga.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/oss-libretro.webp" alt="" loading="lazy" width="26" height="26"><img src="img/logos/oss-provenance-emu.webp" alt="" loading="lazy" width="26" height="26"></div><p class="glance-card-sub">22 articles, patents and videos</p>
+<div class="glance-card-cta">Coverage →</div>
+</a>
+<a class="glance-card " href="#testimonials">
+<div class="glance-card-label">What people say</div>
+<blockquote>Mattiello's emulator Provenance… grew well past that original enthusiast crowd.</blockquote><p class="glance-card-sub">Daryl Baxter · MobileGamer.biz · April 2026</p>
+<div class="glance-card-cta">More quotes →</div>
+</a>
+<a class="glance-card hire" href="/consulting/">
+<div class="glance-card-label">Hire / consult</div>
+<p class="glance-card-big">Strategy, audits, retainers and fractional leadership for iOS and AI infrastructure.</p>
+<div class="glance-card-cta">Packages &amp; pricing →</div>
+</a>
+</div></section>
+
+<!-- Every section, folded -->
+<div class="drawers">
+<p class="drawers-title"><span>$</span> ls ~/joe --long</p>
+<details class="drawer" id="drawer-impact">
+<summary><span class="drawer-label">Case Studies</span><h2 class="drawer-title">Where the work shipped</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="impact">
     <div class="reveal">
-        <div class="section-label">About</div>
-        <h2 class="section-title">17+ years in the trenches</h2>
+        <p class="section-desc">Selected work where leadership decisions, technical depth, or both translated into measurable business outcomes. Numbers below are real or directly observable; story expanded on request.</p>
     </div>
-    <div class="about-grid">
-        <div class="about-text reveal">
-            <p style="font-size:1.15rem;line-height:1.7;color:var(--text-primary);font-weight:500;margin-bottom:1.5rem;border-left:2px solid var(--accent-green);padding-left:1.25rem">
-                <strong>Joseph Mattiello</strong> is a New York-based engineering leader and mobile architect with 17+ years of iOS experience, currently on Wayfair's App Infrastructure team. He created <strong>Provenance EMU</strong>, the most popular open-source multi-system emulator for iOS (6.3k stars, 388k+ downloads, App Store). He holds <strong>3 US patents</strong> from Sense Networks, and architects production AI tooling using Claude, Cursor, and custom MCP servers.
-            </p>
-            <p>
-                I started writing iOS apps in <strong>2007</strong>, before Apple released the official SDK. Back then "iOS dev" meant hacking Objective-C against <strong>reverse-engineered SDK headers</strong> on jailbroken hardware and praying your build didn't brick the device. I published an open-source toolkit called <strong>iPhreak</strong> on Google Code (the GitHub of its day) that demonstrated working with the unofficial SDK.
-            </p>
-            <br>
-            <p>
-                That toolkit was my portfolio piece when I applied to <a href="#experience" style="color:var(--accent-green)"><strong>Sense Networks</strong></a> in <strong>2008</strong>. I got hired and started by building a <strong>GLES (OpenGL ES)</strong> demo app to visualize their location-analytics pipeline. While at Sense Networks I became a named inventor on <strong>3 US patents</strong> — <a href="https://patents.google.com/patent/US8224766B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 8,224,766</strong></a> (spatial-temporal trails), <a href="https://patents.google.com/patent/US8620624B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 8,620,624</strong></a> (event identification in sensor analytics), and <a href="https://patents.google.com/patent/US9571962B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 9,571,962</strong></a> (location analytics). The company landed the <strong>Newsweek cover</strong> in <strong>2009</strong> ("The Next Google") and one of Bloomberg Businessweek's "25 Most Intriguing Startups." The patent portfolio changed hands twice, first to YP/YellowPages in 2014, then by Verve in 2017.
-            </p>
-            <br>
-            <p>
-                After Sense I spent <strong>2010–2012</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Roonlabs / Sooloos</strong></a> writing high-end audio-streaming software, including hardware drivers and low-level audio. It was the kind of work where you live in Core Audio callbacks. Then from <strong>2012–2018</strong> I was <strong>Lead Mobile Architect</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Hearst Digital News</strong></a>, setting iOS architectural direction across multiple Hearst brands.
-            </p>
-            <br>
-            <p>
-                <a href="https://provenance-emu.com" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>Provenance</strong></a> started in <strong>2013</strong> as a personal project. It became the most popular open-source multi-system emulator for iOS, tvOS, and macOS, was the <strong>first emulator on Apple TV (2015)</strong>, and finally launched on the <strong>Apple App Store in January 2025</strong>. Almost 13 years in: <strong>6,300+ stars</strong>, <strong>79 contributors</strong>, <strong>9,373 Discord members</strong>, <strong>388,000+ GitHub release downloads</strong>, with roughly <strong>85% of all commits</strong> authored personally.
-            </p>
-            <br>
-            <p>
-                In <strong>2019</strong> I joined <a href="#experience" style="color:var(--accent-green)"><strong>NewsCorp</strong></a> as <strong>Director of iOS Platform</strong>, running an 8-region global team across NYC, London, Argentina, Ukraine, Russia, Hong Kong, Sydney, and Bangalore supporting the Wall Street Journal, NY Post, Times UK, and Knewz (which I shipped from scratch). I took iOS from trailing Android on stability as well as ratings and performance to surpassing it on every metric. Then <strong>2020–2021</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Cameo</strong></a> as <strong>Principal iOS Engineer</strong>, the first native iOS dev on a React Native team. I rebuilt the slow, flaky build pipeline and shipped HD video as a native module via AVFoundation.
-            </p>
-            <br>
-            <p>
-                Today I'm an <strong>L4 Mobile Engineer on <a href="#experience" style="color:var(--accent-green)">Wayfair</a>'s App Infrastructure team (2025–present)</strong>, supporting 60+ mobile engineers. Highlights so far: <strong>~$2M/year in bandwidth savings</strong> via MP4 compression and a caching strategy (<a href="#impact" style="color:var(--accent-green)">case study</a>), Datadog RUM instrumentation for bootup performance, and an internal AI tooling buildout with custom MCP servers, Claude skills, and plugins used across the platform team.
-            </p>
-            <br>
-            <p>
-                I split my time between Wayfair, Provenance, and a small set of consulting engagements. I use <strong>AI tooling heavily</strong> in everything I ship. See the <a href="#impact" style="color:var(--accent-green)">case study</a> on the 3-agent CI orchestration I built across the Provenance org, and the hardware drivers that ship in <strong>RetroArch</strong>'s mainline iOS/macOS builds.
-            </p>
-        </div>
-        <div class="about-stats reveal">
-            <div class="stat-card">
-                <div class="stat-number">17+</div>
-                <div class="stat-label">Years in iOS</div>
+    <div class="case-studies">
+
+        <!-- Case Study 1: Wayfair -->
+        <article class="case-study reveal" style="--cs-accent: var(--accent-green);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>Wayfair</strong> · L4 Mobile Engineer, App Infrastructure · 2025–Present</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">Performance</span>
+                    <span class="cs-tag">Cost Optimization</span>
+                    <span class="cs-tag">Observability</span>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">29k+</div>
-                <div class="stat-label">GitHub stars (maintained)</div>
+            <div class="cs-chip-metric"><b>~$2M</b> Annual bandwidth saved</div>
+            <h3 class="cs-headline">~$2M/year in bandwidth savings from a focused engagement.</h3>
+            <p class="cs-subhead">Joined the App Infrastructure team supporting 60+ mobile engineers. Within the first months: shipped a video compression and caching strategy that pays for the team many times over, plus SwiftUI hot-path optimization and Datadog-instrumented bootup tracking.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">~$2M</div>
+                    <div class="cs-metric-label">Annual bandwidth saved</div>
+                    <div class="cs-metric-sub">From a focused MP4 compression + caching engagement. Recurring savings, year over year.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>Video assets across product surfaces were being delivered with no shared compression or caching strategy. At Wayfair's scale, bandwidth costs grow fast, and the cost was hidden across teams, so no one owned it.</p>
+
+                    <h5>What I did</h5>
+                    <ul>
+                        <li><strong>MP4 pipeline rewrite.</strong> Profiled the existing video delivery path, designed a re-encoding + caching strategy, and validated the savings against real production traffic via Datadog RUM.</li>
+                        <li><strong>SwiftUI purchase flow profiling.</strong> Instrumented the highest-revenue purchasing flow, identified rendering hot paths, and shipped targeted SwiftUI optimizations.</li>
+                        <li><strong>Bootup performance instrumentation.</strong> Stood up Datadog RUM tracking for cold starts and warm resumes, including the time from splash screen to first interaction. Those timings guide the next round of performance work.</li>
+                        <li><strong>AI tooling for the platform team.</strong> Built custom MCP servers, Claude skills/plugins, and n8n workflows that integrate with Jira and GitHub to automate cross-team engineering tasks.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>Roughly $2M/year in recurring bandwidth savings from the video work, real bootup metrics now feeding a structured optimization roadmap, and a growing internal AI tooling surface used across teams.</p>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Swift</span>
+                        <span class="cs-chip">SwiftUI</span>
+                        <span class="cs-chip">AVFoundation</span>
+                        <span class="cs-chip">Datadog RUM</span>
+                        <span class="cs-chip">CDN / Caching</span>
+                        <span class="cs-chip">MCP / Claude</span>
+                        <span class="cs-chip">n8n</span>
+                    </div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">3</div>
-                <div class="stat-label">US Patents</div>
+            </details>
+        </article>
+
+        <!-- Case Study 2: NewsCorp -->
+        <article class="case-study reveal" style="--cs-accent: var(--accent-cyan);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>NewsCorp</strong> · Director, iOS Platform · 2019–2020</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">Leadership</span>
+                    <span class="cs-tag">Platform SDK</span>
+                    <span class="cs-tag">Global Team</span>
+                    <span class="cs-tag">DevOps</span>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">4.4k</div>
-                <div class="stat-label">Contributions / year</div>
+            <div class="cs-chip-metric"><b>8</b> Regions led</div>
+            <h3 class="cs-headline">Inherited an iOS org trailing Android. A year later, we'd passed them on every metric that mattered.</h3>
+            <p class="cs-subhead">Director of iOS Platform across NewsCorp's global brands (Wall Street Journal, NY Post, The Times UK, Knewz, and more), with engineering teams in NYC, London, Argentina, Ukraine, Russia, Hong Kong, Sydney, and Bangalore.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">8</div>
+                    <div class="cs-metric-label">Regions led</div>
+                    <div class="cs-metric-sub">Hands-on technical leadership across timezones, with a shared platform SDK adopted by every NewsCorp brand.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>iOS apps across NewsCorp's brand portfolio were lagging Android on app-store ratings, crash rates, performance, and bandwidth. Each brand was duplicating platform code. CI/CD was inconsistent. There was no shared iOS strategy.</p>
+
+                    <h5>What I did</h5>
+                    <ul>
+                        <li><strong>Built a shared iOS Platform SDK</strong> as an "internal open source" model. Every NewsCorp brand consumed it, contributed back, and got the next perf/stability fix for free.</li>
+                        <li><strong>Restructured and hired</strong> across 8 regions. Set up cross-region code review, release cadence, and on-call ownership.</li>
+                        <li><strong>Modernized CI/CD with GitHub Actions, automated PR management, and Jira integrations</strong>, the same DevOps automation patterns I'd later carry into my OSS work.</li>
+                        <li><strong>Shipped Knewz from scratch</strong>, NewsCorp's news-aggregation app, as a greenfield iOS project, end-to-end, while running platform.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>iOS surpassed Android across the board on stability, app-store ratings, performance, and bandwidth usage. The platform SDK was adopted by every brand and outlived my tenure. Knewz launched on iOS internally-built, on time.</p>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Swift</span>
+                        <span class="cs-chip">Objective-C</span>
+                        <span class="cs-chip">Platform SDK</span>
+                        <span class="cs-chip">GitHub Actions</span>
+                        <span class="cs-chip">Jira Automation</span>
+                        <span class="cs-chip">Fastlane</span>
+                        <span class="cs-chip">Distributed Teams</span>
+                    </div>
+                </div>
             </div>
-        </div>
+            </details>
+        </article>
+
+        <!-- Case Study 3: Cameo -->
+        <article class="case-study reveal" style="--cs-accent: var(--accent-amber);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>Cameo</strong> · Principal iOS Engineer · 2020–2021</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">React Native</span>
+                    <span class="cs-tag">Native Bridging</span>
+                    <span class="cs-tag">CI/CD</span>
+                    <span class="cs-tag">AVFoundation</span>
+                </div>
+            </div>
+            <div class="cs-chip-metric"><b>HD</b> Native video shipped</div>
+            <h3 class="cs-headline">First native iOS dev on a React Native team. Fixed the build, shipped HD video.</h3>
+            <p class="cs-subhead">Cameo was scaling fast and the iOS build pipeline was cracking. I came in as their first dedicated native iOS engineer, with a mandate to make the engineering org actually able to ship and to enable native-quality features the JS bridge couldn't deliver.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">HD</div>
+                    <div class="cs-metric-label">Native video shipped</div>
+                    <div class="cs-metric-sub">First native React Native module on the iOS app. It set the pattern for native-quality features across the stack.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>The React Native iOS build was slow and flaky both in CI and locally. Engineers had stopped trusting green builds. And video quality was capped by what JavaScript could push through the bridge.</p>
+
+                    <h5>What I did</h5>
+                    <ul>
+                        <li><strong>Rebuilt the iOS RN build pipeline.</strong> Profiled every stage, eliminated flakiness sources, and parallelized where it mattered. CI went from "maybe" to predictable.</li>
+                        <li><strong>Shipped HD video as a native React Native module.</strong> Used Swift and AVFoundation for video compression and transcoding. Exposing those and native playback through the React Native bridge gave the product team the quality they needed.</li>
+                        <li><strong>AR filter exploration.</strong> Prototyped native AR filters using ARKit / Core Image, demonstrating the headroom available once you stop fighting the bridge.</li>
+                        <li><strong>CI/CD migration</strong> to simplify the team's release cycle.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>Predictable CI, HD video shipped natively, and a clear pattern for the team: when the JS bridge isn't enough, here's how we drop down to native. Engineering velocity recovered.</p>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Swift</span>
+                        <span class="cs-chip">React Native</span>
+                        <span class="cs-chip">AVFoundation</span>
+                        <span class="cs-chip">ARKit</span>
+                        <span class="cs-chip">RN Bridge</span>
+                        <span class="cs-chip">CI/CD</span>
+                    </div>
+                </div>
+            </div>
+            </details>
+        </article>
+
+        <!-- Case Study 4: AI-Assisted OSS Pipeline -->
+        <article class="case-study reveal" style="--cs-accent: var(--accent-pink);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>Provenance + libretro + 240p Test Suite</strong> · Maintainer · 2024–Present</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">AI Engineering</span>
+                    <span class="cs-tag">Multi-Agent CI</span>
+                    <span class="cs-tag">DevOps</span>
+                    <span class="cs-tag">Open Source</span>
+                </div>
+            </div>
+            <div class="cs-chip-metric"><b>3</b> Autonomous AI agents in production</div>
+            <h3 class="cs-headline">Three autonomous AI agents sharing one orchestration layer built into production OSS pipelines.</h3>
+            <p class="cs-subhead">A multi-agent CI ecosystem across the Provenance org and upstream libretro contributions. Claude and Cursor work alongside Kimi Code as routable workers, with model auto-selection by code-pattern heuristics, fallback resilience, and a scheduled poller that bypasses GitHub's bot-actor approval gate.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">3</div>
+                    <div class="cs-metric-label">Autonomous AI agents in production</div>
+                    <div class="cs-metric-sub">Claude (Sonnet + Opus, auto-selected) · Cursor Agent · Kimi Code. They share one action vocabulary across 10+ workflow files.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>Maintaining a 13-year-old open-source project with 6.3k stars, 79 contributors, 388k+ downloads, and an active App Store presence while working full-time. Solo-maintainer velocity is the rate-limiter. Generic "use Copilot" doesn't move the needle.</p>
+
+                    <h5>What I built</h5>
+                    <ul>
+                        <li><strong>Reviewer-model auto-selection by static diff analysis.</strong> The PR review workflow grep's the diff for thread-safety patterns (<code>Realm</code>, <code>@Model</code>, <code>actor</code>, <code>@MainActor</code>). Simple PRs route to <strong>Claude Sonnet</strong>; thread-safety-sensitive PRs route to <strong>Claude Opus</strong>. Real cost optimization, not vibes.</li>
+                        <li><strong>Three agents, one action vocabulary.</strong> Claude Code, Cursor Agent, and Kimi Code share dispatch verbs (<code>implement_issue</code>, <code>fix_ai_review</code>, <code>fix_rebase_conflict</code>, <code>ai_approved</code>) routed by branch name and PR labels. Effectively a multi-agent orchestration layer on top of <code>workflow_dispatch</code>.</li>
+                        <li><strong>Kimi Code as Anthropic-API-compatible fallback.</strong> When Claude credits run low, the same Claude Code CLI binary redirects via <code>ANTHROPIC_BASE_URL</code> to drive Kimi without rewriting the workflow.</li>
+                        <li><strong>Scheduled Copilot review poller.</strong> GitHub blocks event-triggered workflows from bot actors. The 10-minute cron poller bypasses the approval gate by running as a trusted scheduled actor. The workflow documents the workaround.</li>
+                        <li><strong>Auto-fix CI on the wiki repo.</strong> Spell-check / link-check failures spawn Claude via <code>anthropics/claude-code-action</code>, which fixes the root cause and opens its own PR (with Copilot reviewer auto-requested).</li>
+                        <li><strong>AI-driven localization.</strong> Diff-aware Claude Haiku pipeline translates only changed strings into 11 languages. It controls costs by extracting just the new keys, not the whole file.</li>
+                        <li><strong>Repo health monitor.</strong> Cron job detects stuck PRs, re-dispatches reviews, and maintains a pinned automation-health issue.</li>
+                        <li><strong>Upstream-merged Claude Code workflow.</strong> Installed Claude Code into the libretro upstream itself (PR #107) alongside 19 merged feature PRs covering save states, RetroAchievements, SIMD blitter, WASM/Emscripten, and Jaguar CD support.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>OSS velocity sustained at scale on a solo-maintainer schedule. The pipeline handles routine review, rebase conflicts, localization, and CI failures autonomously, escalating to me only when bounded review cycles complete or 3-cycle limits are hit. This is what "AI engineering leadership" looks like when it's real, not slideware.</p>
+
+                    <h5>Read the code</h5>
+                    <ul>
+                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/ai-review.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">ai-review.yml</a> · Sonnet vs Opus auto-selection by static diff analysis</li>
+                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/cursor-agent.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">cursor-agent.yml</a> + <a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/kimi-agent.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">kimi-agent.yml</a> · three agents, shared dispatch vocabulary</li>
+                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/copilot-review-poller.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">copilot-review-poller.yml</a> · bot-actor gate bypass via scheduled cron</li>
+                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/auto-translate.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">auto-translate.yml</a> · diff-aware Claude Haiku localization (11 languages)</li>
+                        <li><a href="https://github.com/Provenance-Emu/wiki/blob/master/.github/workflows/auto-fix-ci.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">wiki/auto-fix-ci.yml</a> · Claude self-healing on CI failures</li>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/pull/107" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">libretro PR #107</a> · Claude Code installed in upstream libretro</li>
+                    </ul>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Claude Code</span>
+                        <span class="cs-chip">Cursor</span>
+                        <span class="cs-chip">Kimi Code</span>
+                        <span class="cs-chip">Anthropic API</span>
+                        <span class="cs-chip">GitHub Actions</span>
+                        <span class="cs-chip">workflow_dispatch</span>
+                        <span class="cs-chip">MCP</span>
+                    </div>
+                </div>
+            </div>
+            </details>
+        </article>
+
+        <!-- Case Study 5: 240p Test Suite — AI on Bare-Metal Jaguar -->
+        <article class="case-study reveal" style="--cs-accent: var(--accent-amber);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>Atari Jaguar 240p Test Suite</strong> · Maintainer · 2026 (April)</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">AI-Assisted Dev</span>
+                    <span class="cs-tag">Bare-Metal</span>
+                    <span class="cs-tag">Adversarial Review</span>
+                    <span class="cs-tag">Open Source</span>
+                </div>
+            </div>
+            <div class="cs-chip-metric"><b>31</b> PRs merged in 9 days</div>
+            <h3 class="cs-headline">Built a homebrew test ROM for 30-year-old hardware with AI as primary author on a platform LLMs have effectively zero training data for.</h3>
+            <p class="cs-subhead">Port of Artemio Urbina's 240p Test Suite to Atari Jaguar. m68k + Tom/Jerry RISC, cross-compiler that hasn't been touched in two decades, no Stack Overflow answers, no GitHub Copilot context to pattern-match against. Used Claude Code as primary author paired with GitHub Copilot and Qodo as adversarial reviewers. Every PR ran a ship → AI review → address feedback loop, captured in the commit log itself.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">31</div>
+                    <div class="cs-metric-label">PRs merged in 9 days</div>
+                    <div class="cs-metric-sub">12 tagged releases, v0.6.4 to v1.3.1.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>Bare-metal Atari Jaguar is the kind of hardware LLMs <em>don't</em> know. Released in 1993, it has a niche m68k+RISC architecture, ~half a dozen active homebrew developers worldwide, and a cross-compiler that hasn't seen a release in 20 years. Conventional wisdom says "AI can't help here." This case study disproves that.</p>
+
+                    <h5>What I built</h5>
+                    <ul>
+                        <li><strong>Three-agent ship→review→address-feedback loop captured in the commit log.</strong> Examples: <code>cd97ceb</code> "review: address Copilot/Qodo feedback on PR #5"; PR #25 entirely dedicated to addressing Copilot review on merged PR #24. The iteration is in the git history, not just the chat transcripts.</li>
+                        <li><strong>Cross-cutting hardware-aware change.</strong> PR #27 (PAL pass) added a region-override toggle in Options menu, region-aware geometry replacing hardcoded <code>H=240</code> with <code>PALNTSC ? 240 : 288</code> across 10 procedural pattern functions, 50 Hz timing for AudioSync + MDFourier, plus VDP register diagnostics. Exactly the type of cross-cutting refactor LLMs typically struggle on bare-metal.</li>
+                        <li><strong>7 hardware probe features shipped.</strong> 93C46 EEPROM read/write, Jaguar CD/Butch probe, JagLink serial test, Memory Track EEPROM, Sprite Stress / OP saturation, Pro Controller + Rotary controller, Video Mode TOM register probe.</li>
+                        <li><strong>Custom Jaguar SDK in a Docker image, published to GHCR.</strong> The <code>.github/workflows/sdk-image.yml</code> builds <code>ghcr.io/joematt/jaguar-sdk</code> (m68k-atari-mint-gcc, mac, aln, jlibc/rmvlib) so build/release can pull it instead of recreating the toolchain. Solves the "exotic cross-compile toolchain" problem by containerizing it.</li>
+                        <li><strong>Image-diff-style smoke-test CI.</strong> <code>.github/workflows/build.yml</code>'s <code>smoke-test</code> job checks out <code>libretro/virtualjaguar-libretro</code> upstream, caches the built core keyed on resolved upstream SHA, boots the freshly built ROM via a Python <code>libretro.py</code> harness for 60 frames, dumps the framebuffer as a PNG artifact, and verifies fastboot signature byte-identical to upstream. Real visual regression testing for a ROM project.</li>
+                        <li><strong>Visual regression harness.</strong> PR #35 / commit <code>0fc3eb3</code> expands a scripted screenshot tour from 19 → 47 navigable test screens, captured automatically via <code>scripts/screenshot-tour.py</code>. Closest thing the bare-metal codebase has to visual diffing.</li>
+                        <li><strong>Disciplined release engineering.</strong> 12 tagged releases (v0.6.4 → v1.3.1) in 10 days. Each feature PR followed by a dedicated <code>release: bump version to X.Y.Z</code> PR.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>Goes against the prevailing narrative that AI-assisted development only works on well-trodden stacks. Bare-metal Jaguar is the test case where it absolutely shouldn't work, and the git history shows it does. The pattern is the durable insight: AI as primary author + adversarial reviewers + iteration captured in commit history.</p>
+
+                    <h5>Read the code</h5>
+                    <ul>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #27</a> · PAL pass, region-aware geometry across 10 pattern functions</li>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/25" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #25</a> · entirely addresses Copilot review of merged PR #24</li>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/35" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #35</a> · Screenshot tour expanded to 47 screens</li>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">build.yml</a> · smoke-test CI booting every PR ROM</li>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/sdk-image.yml" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">sdk-image.yml</a> · Custom Jaguar SDK Docker image</li>
+                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/releases" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">Releases</a> · 12 releases in 10 days</li>
+                    </ul>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Claude Code</span>
+                        <span class="cs-chip">GitHub Copilot</span>
+                        <span class="cs-chip">Qodo</span>
+                        <span class="cs-chip">m68k</span>
+                        <span class="cs-chip">Atari Jaguar</span>
+                        <span class="cs-chip">libretro</span>
+                        <span class="cs-chip">Docker</span>
+                        <span class="cs-chip">GitHub Actions</span>
+                        <span class="cs-chip">Python harness</span>
+                    </div>
+                </div>
+            </div>
+            </details>
+        </article>
+
+        <!-- Case Study 6: Virtual Jaguar — Two Console-Emulation World-Firsts -->
+        <article class="case-study reveal" id="cs-virtual-jaguar" style="--cs-accent: var(--accent-green);">
+            <div class="cs-header">
+                <div class="cs-meta"><strong>Virtual Jaguar (libretro)</strong> · Maintainer · 2026 (July–August)</div>
+                <div class="cs-tags">
+                    <span class="cs-tag">Bare-Metal</span>
+                    <span class="cs-tag">Reverse Engineering</span>
+                    <span class="cs-tag">AI-Assisted Dev</span>
+                    <span class="cs-tag">Open Source</span>
+                </div>
+            </div>
+            <div class="cs-chip-metric"><b>5</b> Tagged releases in 24 days</div>
+            <h3 class="cs-headline">Revived an abandoned Atari Jaguar core and shipped the first cross-platform open-source Jaguar CD emulation and the first shipped Jaguar Voice Modem emulation in five releases over 24 days, then published a retraction on its own headline feature.</h3>
+            <p class="cs-subhead">Hard fork of a libretro core with no meaningful releases in years. Five tagged versions, v2.3.2 → v3.4.0, in 24 days: the first cross-platform open-source Jaguar CD emulation, and the first shipped Jaguar Voice Modem emulation. Both root-caused from the hardware and the retail ROM, not guessed at.</p>
+            <details class="cs-more">
+            <summary>Read the case study</summary>
+            <div class="cs-body">
+                <aside class="cs-metric">
+                    <div class="cs-metric-value">5</div>
+                    <div class="cs-metric-label">Tagged releases in 24 days</div>
+                    <div class="cs-metric-sub">v2.3.2 → v3.4.0. 788 own commits, excluding 18 from dependabot, Copilot, and Cursor agents.</div>
+                </aside>
+                <div class="cs-content">
+                    <h5>The challenge</h5>
+                    <p>No cross-platform open-source emulator had Jaguar CD support (MiSTer's FPGA core does, but it's hardware-bound and buggier). The Jaguar Voice Modem, an unreleased 1995 peripheral that only one retail game ever spoke to (Ultra Vortek), had never had a shipped emulator implementation before this one. Both had to be root-caused from first principles: no test hardware for most of the CD corpus, and nothing to reverse-engineer the modem against except the retail ROM's own driver code.</p>
+
+                    <h5>What I built</h5>
+                    <ul>
+                        <li><strong>Jaguar CD, root-caused not guessed.</strong> All 10 locally-available CD titles boot to <code>GAME_CODE</code> in both HLE and real-BIOS mode. Memory Track NVM is HLE'd, so save-dependent titles like Vid Grid work again. A CUE/BIN→CDI converter (<code>cue2cdi</code>) and a build-stamped CD boot-matrix regression tool catch phantom regressions from stale builds, not just real ones; it caught one before this cycle shipped.</li>
+                        <li><strong>Jaguar Voice Modem, reverse-engineered from the retail ROM.</strong> Disassembled Ultra Vortek's own modem driver to derive the protocol, documented in full: a custom Phylon command set (not AT), 16-bit command words console-to-modem, a mutual DTMF probe as the line-quality check. Derived from the ROM, not from documentation that doesn't exist. Netplay verified on two physical iOS devices, not just headlessly.</li>
+                        <li><strong>JagLink networking at the silicon level.</strong> JERRY's asynchronous serial UART emulated at the register level (<code>ASIDATA</code>/<code>ASICTRL</code>/<code>ASISTAT</code>), three transports: direct TCP, RetroArch's netpacket interface, and a CatNet-style multi-peer hub. Doom deathmatch is playable over TCP.</li>
+                        <li><strong>A debugging harness built for how I actually work now.</strong> Per-issue agent guides, a custom Claude Code skill that routes to the right one of 105 purpose-built headless probes instead of writing a new one from scratch, worktree-parallel agents, and an acid-test regression gate across 23 CI workflows. One of those workflows runs Copilot and Kimi as adversarial reviewers on every PR.</li>
+                    </ul>
+
+                    <h5>Outcome</h5>
+                    <p>The tooling didn't just ship features faster. It caught its own mistake. The experimental DRAM/bus-timing model, the thing meant to fix Doom's pacing, closes approximately 0% of the measured gap. An earlier +2.0% figure, published two releases prior, turned out to be measured against a bus model that double-counted the 68000's own bus cycle. That bug is fixed and the correction is in the release notes. The retraction, not the feature list, is the real evidence the process works: it publishes what's wrong with its own results, not only what shipped.</p>
+
+                    <h5>Read the code</h5>
+                    <ul>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/RELEASE_NOTES_v3.4.0.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">RELEASE_NOTES_v3.4.0.md</a> · Voice Modem, JagLink, peripherals</li>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/voice-modem.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">voice-modem.md</a> · full JVM protocol decode from the retail ROM</li>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/doom-pace-calibration.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">doom-pace-calibration.md</a> · the retraction, with the double-counted bus cycle</li>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/.claude/skills/vj-debug/SKILL.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">vj-debug/SKILL.md</a> · the debug-tool router, 105 probes deep</li>
+                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/releases" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">Releases</a> · v2.3.2 through v3.4.0</li>
+                    </ul>
+
+                    <div class="cs-stack">
+                        <span class="cs-stack-label">Stack</span>
+                        <span class="cs-chip">Claude Code</span>
+                        <span class="cs-chip">C</span>
+                        <span class="cs-chip">68000</span>
+                        <span class="cs-chip">Atari Jaguar</span>
+                        <span class="cs-chip">libretro</span>
+                        <span class="cs-chip">Reverse Engineering</span>
+                        <span class="cs-chip">GitHub Actions</span>
+                        <span class="cs-chip">Git worktrees</span>
+                    </div>
+                </div>
+            </div>
+            </details>
+        </article>
+
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Projects -->
+</details>
+<details class="drawer" id="drawer-projects">
+<summary><span class="drawer-label">Featured Projects</span><h2 class="drawer-title">What I build</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="projects">
     <div class="reveal">
-        <div class="section-label">Featured Projects</div>
-        <h2 class="section-title">What I build</h2>
         <p class="section-desc">Emulators, platform SDKs, hardware drivers, enterprise apps. If it runs on Apple hardware, I've probably built something like it.</p>
     </div>
     <div class="projects-grid">
@@ -2790,353 +3260,11 @@
         </article>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Case Studies / Impact -->
-<section id="impact">
-    <div class="reveal">
-        <div class="section-label">Case Studies</div>
-        <h2 class="section-title">Where the work shipped</h2>
-        <p class="section-desc">Selected work where leadership decisions, technical depth, or both translated into measurable business outcomes. Numbers below are real or directly observable; story expanded on request.</p>
-    </div>
-    <div class="case-studies">
-
-        <!-- Case Study 1: Wayfair -->
-        <article class="case-study reveal" style="--cs-accent: var(--accent-green);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>Wayfair</strong> · L4 Mobile Engineer, App Infrastructure · 2025–Present</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">Performance</span>
-                    <span class="cs-tag">Cost Optimization</span>
-                    <span class="cs-tag">Observability</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">~$2M/year in bandwidth savings from a focused engagement.</h3>
-            <p class="cs-subhead">Joined the App Infrastructure team supporting 60+ mobile engineers. Within the first months: shipped a video compression and caching strategy that pays for the team many times over, plus SwiftUI hot-path optimization and Datadog-instrumented bootup tracking.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">~$2M</div>
-                    <div class="cs-metric-label">Annual bandwidth saved</div>
-                    <div class="cs-metric-sub">From a focused MP4 compression + caching engagement. Recurring savings, year over year.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>Video assets across product surfaces were being delivered with no shared compression or caching strategy. At Wayfair's scale, bandwidth costs grow fast, and the cost was hidden across teams, so no one owned it.</p>
-
-                    <h5>What I did</h5>
-                    <ul>
-                        <li><strong>MP4 pipeline rewrite.</strong> Profiled the existing video delivery path, designed a re-encoding + caching strategy, and validated the savings against real production traffic via Datadog RUM.</li>
-                        <li><strong>SwiftUI purchase flow profiling.</strong> Instrumented the highest-revenue purchasing flow, identified rendering hot paths, and shipped targeted SwiftUI optimizations.</li>
-                        <li><strong>Bootup performance instrumentation.</strong> Stood up Datadog RUM tracking for cold starts and warm resumes, including the time from splash screen to first interaction. Those timings guide the next round of performance work.</li>
-                        <li><strong>AI tooling for the platform team.</strong> Built custom MCP servers, Claude skills/plugins, and n8n workflows that integrate with Jira and GitHub to automate cross-team engineering tasks.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>Roughly $2M/year in recurring bandwidth savings from the video work, real bootup metrics now feeding a structured optimization roadmap, and a growing internal AI tooling surface used across teams.</p>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Swift</span>
-                        <span class="cs-chip">SwiftUI</span>
-                        <span class="cs-chip">AVFoundation</span>
-                        <span class="cs-chip">Datadog RUM</span>
-                        <span class="cs-chip">CDN / Caching</span>
-                        <span class="cs-chip">MCP / Claude</span>
-                        <span class="cs-chip">n8n</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Case Study 2: NewsCorp -->
-        <article class="case-study reveal" style="--cs-accent: var(--accent-cyan);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>NewsCorp</strong> · Director, iOS Platform · 2019–2020</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">Leadership</span>
-                    <span class="cs-tag">Platform SDK</span>
-                    <span class="cs-tag">Global Team</span>
-                    <span class="cs-tag">DevOps</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">Inherited an iOS org trailing Android. A year later, we'd passed them on every metric that mattered.</h3>
-            <p class="cs-subhead">Director of iOS Platform across NewsCorp's global brands (Wall Street Journal, NY Post, The Times UK, Knewz, and more), with engineering teams in NYC, London, Argentina, Ukraine, Russia, Hong Kong, Sydney, and Bangalore.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">8</div>
-                    <div class="cs-metric-label">Regions led</div>
-                    <div class="cs-metric-sub">Hands-on technical leadership across timezones, with a shared platform SDK adopted by every NewsCorp brand.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>iOS apps across NewsCorp's brand portfolio were lagging Android on app-store ratings, crash rates, performance, and bandwidth. Each brand was duplicating platform code. CI/CD was inconsistent. There was no shared iOS strategy.</p>
-
-                    <h5>What I did</h5>
-                    <ul>
-                        <li><strong>Built a shared iOS Platform SDK</strong> as an "internal open source" model. Every NewsCorp brand consumed it, contributed back, and got the next perf/stability fix for free.</li>
-                        <li><strong>Restructured and hired</strong> across 8 regions. Set up cross-region code review, release cadence, and on-call ownership.</li>
-                        <li><strong>Modernized CI/CD with GitHub Actions, automated PR management, and Jira integrations</strong>, the same DevOps automation patterns I'd later carry into my OSS work.</li>
-                        <li><strong>Shipped Knewz from scratch</strong>, NewsCorp's news-aggregation app, as a greenfield iOS project, end-to-end, while running platform.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>iOS surpassed Android across the board on stability, app-store ratings, performance, and bandwidth usage. The platform SDK was adopted by every brand and outlived my tenure. Knewz launched on iOS internally-built, on time.</p>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Swift</span>
-                        <span class="cs-chip">Objective-C</span>
-                        <span class="cs-chip">Platform SDK</span>
-                        <span class="cs-chip">GitHub Actions</span>
-                        <span class="cs-chip">Jira Automation</span>
-                        <span class="cs-chip">Fastlane</span>
-                        <span class="cs-chip">Distributed Teams</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Case Study 3: Cameo -->
-        <article class="case-study reveal" style="--cs-accent: var(--accent-amber);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>Cameo</strong> · Principal iOS Engineer · 2020–2021</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">React Native</span>
-                    <span class="cs-tag">Native Bridging</span>
-                    <span class="cs-tag">CI/CD</span>
-                    <span class="cs-tag">AVFoundation</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">First native iOS dev on a React Native team. Fixed the build, shipped HD video.</h3>
-            <p class="cs-subhead">Cameo was scaling fast and the iOS build pipeline was cracking. I came in as their first dedicated native iOS engineer, with a mandate to make the engineering org actually able to ship and to enable native-quality features the JS bridge couldn't deliver.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">HD</div>
-                    <div class="cs-metric-label">Native video shipped</div>
-                    <div class="cs-metric-sub">First native React Native module on the iOS app. It set the pattern for native-quality features across the stack.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>The React Native iOS build was slow and flaky both in CI and locally. Engineers had stopped trusting green builds. And video quality was capped by what JavaScript could push through the bridge.</p>
-
-                    <h5>What I did</h5>
-                    <ul>
-                        <li><strong>Rebuilt the iOS RN build pipeline.</strong> Profiled every stage, eliminated flakiness sources, and parallelized where it mattered. CI went from "maybe" to predictable.</li>
-                        <li><strong>Shipped HD video as a native React Native module.</strong> Used Swift and AVFoundation for video compression and transcoding. Exposing those and native playback through the React Native bridge gave the product team the quality they needed.</li>
-                        <li><strong>AR filter exploration.</strong> Prototyped native AR filters using ARKit / Core Image, demonstrating the headroom available once you stop fighting the bridge.</li>
-                        <li><strong>CI/CD migration</strong> to simplify the team's release cycle.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>Predictable CI, HD video shipped natively, and a clear pattern for the team: when the JS bridge isn't enough, here's how we drop down to native. Engineering velocity recovered.</p>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Swift</span>
-                        <span class="cs-chip">React Native</span>
-                        <span class="cs-chip">AVFoundation</span>
-                        <span class="cs-chip">ARKit</span>
-                        <span class="cs-chip">RN Bridge</span>
-                        <span class="cs-chip">CI/CD</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Case Study 4: AI-Assisted OSS Pipeline -->
-        <article class="case-study reveal" style="--cs-accent: var(--accent-pink);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>Provenance + libretro + 240p Test Suite</strong> · Maintainer · 2024–Present</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">AI Engineering</span>
-                    <span class="cs-tag">Multi-Agent CI</span>
-                    <span class="cs-tag">DevOps</span>
-                    <span class="cs-tag">Open Source</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">Three autonomous AI agents sharing one orchestration layer built into production OSS pipelines.</h3>
-            <p class="cs-subhead">A multi-agent CI ecosystem across the Provenance org and upstream libretro contributions. Claude and Cursor work alongside Kimi Code as routable workers, with model auto-selection by code-pattern heuristics, fallback resilience, and a scheduled poller that bypasses GitHub's bot-actor approval gate.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">3</div>
-                    <div class="cs-metric-label">Autonomous AI agents in production</div>
-                    <div class="cs-metric-sub">Claude (Sonnet + Opus, auto-selected) · Cursor Agent · Kimi Code. They share one action vocabulary across 10+ workflow files.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>Maintaining a 13-year-old open-source project with 6.3k stars, 79 contributors, 388k+ downloads, and an active App Store presence while working full-time. Solo-maintainer velocity is the rate-limiter. Generic "use Copilot" doesn't move the needle.</p>
-
-                    <h5>What I built</h5>
-                    <ul>
-                        <li><strong>Reviewer-model auto-selection by static diff analysis.</strong> The PR review workflow grep's the diff for thread-safety patterns (<code>Realm</code>, <code>@Model</code>, <code>actor</code>, <code>@MainActor</code>). Simple PRs route to <strong>Claude Sonnet</strong>; thread-safety-sensitive PRs route to <strong>Claude Opus</strong>. Real cost optimization, not vibes.</li>
-                        <li><strong>Three agents, one action vocabulary.</strong> Claude Code, Cursor Agent, and Kimi Code share dispatch verbs (<code>implement_issue</code>, <code>fix_ai_review</code>, <code>fix_rebase_conflict</code>, <code>ai_approved</code>) routed by branch name and PR labels. Effectively a multi-agent orchestration layer on top of <code>workflow_dispatch</code>.</li>
-                        <li><strong>Kimi Code as Anthropic-API-compatible fallback.</strong> When Claude credits run low, the same Claude Code CLI binary redirects via <code>ANTHROPIC_BASE_URL</code> to drive Kimi without rewriting the workflow.</li>
-                        <li><strong>Scheduled Copilot review poller.</strong> GitHub blocks event-triggered workflows from bot actors. The 10-minute cron poller bypasses the approval gate by running as a trusted scheduled actor. The workflow documents the workaround.</li>
-                        <li><strong>Auto-fix CI on the wiki repo.</strong> Spell-check / link-check failures spawn Claude via <code>anthropics/claude-code-action</code>, which fixes the root cause and opens its own PR (with Copilot reviewer auto-requested).</li>
-                        <li><strong>AI-driven localization.</strong> Diff-aware Claude Haiku pipeline translates only changed strings into 11 languages. It controls costs by extracting just the new keys, not the whole file.</li>
-                        <li><strong>Repo health monitor.</strong> Cron job detects stuck PRs, re-dispatches reviews, and maintains a pinned automation-health issue.</li>
-                        <li><strong>Upstream-merged Claude Code workflow.</strong> Installed Claude Code into the libretro upstream itself (PR #107) alongside 19 merged feature PRs covering save states, RetroAchievements, SIMD blitter, WASM/Emscripten, and Jaguar CD support.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>OSS velocity sustained at scale on a solo-maintainer schedule. The pipeline handles routine review, rebase conflicts, localization, and CI failures autonomously, escalating to me only when bounded review cycles complete or 3-cycle limits are hit. This is what "AI engineering leadership" looks like when it's real, not slideware.</p>
-
-                    <h5>Read the code</h5>
-                    <ul>
-                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/ai-review.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">ai-review.yml</a> · Sonnet vs Opus auto-selection by static diff analysis</li>
-                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/cursor-agent.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">cursor-agent.yml</a> + <a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/kimi-agent.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">kimi-agent.yml</a> · three agents, shared dispatch vocabulary</li>
-                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/copilot-review-poller.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">copilot-review-poller.yml</a> · bot-actor gate bypass via scheduled cron</li>
-                        <li><a href="https://github.com/Provenance-Emu/Provenance/blob/develop/.github/workflows/auto-translate.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">auto-translate.yml</a> · diff-aware Claude Haiku localization (11 languages)</li>
-                        <li><a href="https://github.com/Provenance-Emu/wiki/blob/master/.github/workflows/auto-fix-ci.yml" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">wiki/auto-fix-ci.yml</a> · Claude self-healing on CI failures</li>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/pull/107" target="_blank" rel="noopener" style="color:var(--accent-pink);text-decoration:none;border-bottom:1px dotted var(--accent-pink)">libretro PR #107</a> · Claude Code installed in upstream libretro</li>
-                    </ul>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Claude Code</span>
-                        <span class="cs-chip">Cursor</span>
-                        <span class="cs-chip">Kimi Code</span>
-                        <span class="cs-chip">Anthropic API</span>
-                        <span class="cs-chip">GitHub Actions</span>
-                        <span class="cs-chip">workflow_dispatch</span>
-                        <span class="cs-chip">MCP</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Case Study 5: 240p Test Suite — AI on Bare-Metal Jaguar -->
-        <article class="case-study reveal" style="--cs-accent: var(--accent-amber);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>Atari Jaguar 240p Test Suite</strong> · Maintainer · 2026 (April)</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">AI-Assisted Dev</span>
-                    <span class="cs-tag">Bare-Metal</span>
-                    <span class="cs-tag">Adversarial Review</span>
-                    <span class="cs-tag">Open Source</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">Built a homebrew test ROM for 30-year-old hardware with AI as primary author on a platform LLMs have effectively zero training data for.</h3>
-            <p class="cs-subhead">Port of Artemio Urbina's 240p Test Suite to Atari Jaguar. m68k + Tom/Jerry RISC, cross-compiler that hasn't been touched in two decades, no Stack Overflow answers, no GitHub Copilot context to pattern-match against. Used Claude Code as primary author paired with GitHub Copilot and Qodo as adversarial reviewers. Every PR ran a ship → AI review → address feedback loop, captured in the commit log itself.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">31</div>
-                    <div class="cs-metric-label">PRs merged in 9 days</div>
-                    <div class="cs-metric-sub">12 tagged releases, v0.6.4 to v1.3.1.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>Bare-metal Atari Jaguar is the kind of hardware LLMs <em>don't</em> know. Released in 1993, it has a niche m68k+RISC architecture, ~half a dozen active homebrew developers worldwide, and a cross-compiler that hasn't seen a release in 20 years. Conventional wisdom says "AI can't help here." This case study disproves that.</p>
-
-                    <h5>What I built</h5>
-                    <ul>
-                        <li><strong>Three-agent ship→review→address-feedback loop captured in the commit log.</strong> Examples: <code>cd97ceb</code> "review: address Copilot/Qodo feedback on PR #5"; PR #25 entirely dedicated to addressing Copilot review on merged PR #24. The iteration is in the git history, not just the chat transcripts.</li>
-                        <li><strong>Cross-cutting hardware-aware change.</strong> PR #27 (PAL pass) added a region-override toggle in Options menu, region-aware geometry replacing hardcoded <code>H=240</code> with <code>PALNTSC ? 240 : 288</code> across 10 procedural pattern functions, 50 Hz timing for AudioSync + MDFourier, plus VDP register diagnostics. Exactly the type of cross-cutting refactor LLMs typically struggle on bare-metal.</li>
-                        <li><strong>7 hardware probe features shipped.</strong> 93C46 EEPROM read/write, Jaguar CD/Butch probe, JagLink serial test, Memory Track EEPROM, Sprite Stress / OP saturation, Pro Controller + Rotary controller, Video Mode TOM register probe.</li>
-                        <li><strong>Custom Jaguar SDK in a Docker image, published to GHCR.</strong> The <code>.github/workflows/sdk-image.yml</code> builds <code>ghcr.io/joematt/jaguar-sdk</code> (m68k-atari-mint-gcc, mac, aln, jlibc/rmvlib) so build/release can pull it instead of recreating the toolchain. Solves the "exotic cross-compile toolchain" problem by containerizing it.</li>
-                        <li><strong>Image-diff-style smoke-test CI.</strong> <code>.github/workflows/build.yml</code>'s <code>smoke-test</code> job checks out <code>libretro/virtualjaguar-libretro</code> upstream, caches the built core keyed on resolved upstream SHA, boots the freshly built ROM via a Python <code>libretro.py</code> harness for 60 frames, dumps the framebuffer as a PNG artifact, and verifies fastboot signature byte-identical to upstream. Real visual regression testing for a ROM project.</li>
-                        <li><strong>Visual regression harness.</strong> PR #35 / commit <code>0fc3eb3</code> expands a scripted screenshot tour from 19 → 47 navigable test screens, captured automatically via <code>scripts/screenshot-tour.py</code>. Closest thing the bare-metal codebase has to visual diffing.</li>
-                        <li><strong>Disciplined release engineering.</strong> 12 tagged releases (v0.6.4 → v1.3.1) in 10 days. Each feature PR followed by a dedicated <code>release: bump version to X.Y.Z</code> PR.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>Goes against the prevailing narrative that AI-assisted development only works on well-trodden stacks. Bare-metal Jaguar is the test case where it absolutely shouldn't work, and the git history shows it does. The pattern is the durable insight: AI as primary author + adversarial reviewers + iteration captured in commit history.</p>
-
-                    <h5>Read the code</h5>
-                    <ul>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #27</a> · PAL pass, region-aware geometry across 10 pattern functions</li>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/25" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #25</a> · entirely addresses Copilot review of merged PR #24</li>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/35" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">PR #35</a> · Screenshot tour expanded to 47 screens</li>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">build.yml</a> · smoke-test CI booting every PR ROM</li>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/sdk-image.yml" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">sdk-image.yml</a> · Custom Jaguar SDK Docker image</li>
-                        <li><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/releases" target="_blank" rel="noopener" style="color:var(--accent-amber);text-decoration:none;border-bottom:1px dotted var(--accent-amber)">Releases</a> · 12 releases in 10 days</li>
-                    </ul>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Claude Code</span>
-                        <span class="cs-chip">GitHub Copilot</span>
-                        <span class="cs-chip">Qodo</span>
-                        <span class="cs-chip">m68k</span>
-                        <span class="cs-chip">Atari Jaguar</span>
-                        <span class="cs-chip">libretro</span>
-                        <span class="cs-chip">Docker</span>
-                        <span class="cs-chip">GitHub Actions</span>
-                        <span class="cs-chip">Python harness</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Case Study 6: Virtual Jaguar — Two Console-Emulation World-Firsts -->
-        <article class="case-study reveal" id="cs-virtual-jaguar" style="--cs-accent: var(--accent-green);">
-            <div class="cs-header">
-                <div class="cs-meta"><strong>Virtual Jaguar (libretro)</strong> · Maintainer · 2026 (July–August)</div>
-                <div class="cs-tags">
-                    <span class="cs-tag">Bare-Metal</span>
-                    <span class="cs-tag">Reverse Engineering</span>
-                    <span class="cs-tag">AI-Assisted Dev</span>
-                    <span class="cs-tag">Open Source</span>
-                </div>
-            </div>
-            <h3 class="cs-headline">Revived an abandoned Atari Jaguar core and shipped the first cross-platform open-source Jaguar CD emulation and the first shipped Jaguar Voice Modem emulation in five releases over 24 days, then published a retraction on its own headline feature.</h3>
-            <p class="cs-subhead">Hard fork of a libretro core with no meaningful releases in years. Five tagged versions, v2.3.2 → v3.4.0, in 24 days: the first cross-platform open-source Jaguar CD emulation, and the first shipped Jaguar Voice Modem emulation. Both root-caused from the hardware and the retail ROM, not guessed at.</p>
-            <div class="cs-body">
-                <aside class="cs-metric">
-                    <div class="cs-metric-value">5</div>
-                    <div class="cs-metric-label">Tagged releases in 24 days</div>
-                    <div class="cs-metric-sub">v2.3.2 → v3.4.0. 788 own commits, excluding 18 from dependabot, Copilot, and Cursor agents.</div>
-                </aside>
-                <div class="cs-content">
-                    <h5>The challenge</h5>
-                    <p>No cross-platform open-source emulator had Jaguar CD support (MiSTer's FPGA core does, but it's hardware-bound and buggier). The Jaguar Voice Modem, an unreleased 1995 peripheral that only one retail game ever spoke to (Ultra Vortek), had never had a shipped emulator implementation before this one. Both had to be root-caused from first principles: no test hardware for most of the CD corpus, and nothing to reverse-engineer the modem against except the retail ROM's own driver code.</p>
-
-                    <h5>What I built</h5>
-                    <ul>
-                        <li><strong>Jaguar CD, root-caused not guessed.</strong> All 10 locally-available CD titles boot to <code>GAME_CODE</code> in both HLE and real-BIOS mode. Memory Track NVM is HLE'd, so save-dependent titles like Vid Grid work again. A CUE/BIN→CDI converter (<code>cue2cdi</code>) and a build-stamped CD boot-matrix regression tool catch phantom regressions from stale builds, not just real ones; it caught one before this cycle shipped.</li>
-                        <li><strong>Jaguar Voice Modem, reverse-engineered from the retail ROM.</strong> Disassembled Ultra Vortek's own modem driver to derive the protocol, documented in full: a custom Phylon command set (not AT), 16-bit command words console-to-modem, a mutual DTMF probe as the line-quality check. Derived from the ROM, not from documentation that doesn't exist. Netplay verified on two physical iOS devices, not just headlessly.</li>
-                        <li><strong>JagLink networking at the silicon level.</strong> JERRY's asynchronous serial UART emulated at the register level (<code>ASIDATA</code>/<code>ASICTRL</code>/<code>ASISTAT</code>), three transports: direct TCP, RetroArch's netpacket interface, and a CatNet-style multi-peer hub. Doom deathmatch is playable over TCP.</li>
-                        <li><strong>A debugging harness built for how I actually work now.</strong> Per-issue agent guides, a custom Claude Code skill that routes to the right one of 105 purpose-built headless probes instead of writing a new one from scratch, worktree-parallel agents, and an acid-test regression gate across 23 CI workflows. One of those workflows runs Copilot and Kimi as adversarial reviewers on every PR.</li>
-                    </ul>
-
-                    <h5>Outcome</h5>
-                    <p>The tooling didn't just ship features faster. It caught its own mistake. The experimental DRAM/bus-timing model, the thing meant to fix Doom's pacing, closes approximately 0% of the measured gap. An earlier +2.0% figure, published two releases prior, turned out to be measured against a bus model that double-counted the 68000's own bus cycle. That bug is fixed and the correction is in the release notes. The retraction, not the feature list, is the real evidence the process works: it publishes what's wrong with its own results, not only what shipped.</p>
-
-                    <h5>Read the code</h5>
-                    <ul>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/RELEASE_NOTES_v3.4.0.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">RELEASE_NOTES_v3.4.0.md</a> · Voice Modem, JagLink, peripherals</li>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/voice-modem.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">voice-modem.md</a> · full JVM protocol decode from the retail ROM</li>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/doom-pace-calibration.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">doom-pace-calibration.md</a> · the retraction, with the double-counted bus cycle</li>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/blob/master/.claude/skills/vj-debug/SKILL.md" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">vj-debug/SKILL.md</a> · the debug-tool router, 105 probes deep</li>
-                        <li><a href="https://github.com/libretro/virtualjaguar-libretro/releases" target="_blank" rel="noopener" style="color:var(--accent-green);text-decoration:none;border-bottom:1px dotted var(--accent-green)">Releases</a> · v2.3.2 through v3.4.0</li>
-                    </ul>
-
-                    <div class="cs-stack">
-                        <span class="cs-stack-label">Stack</span>
-                        <span class="cs-chip">Claude Code</span>
-                        <span class="cs-chip">C</span>
-                        <span class="cs-chip">68000</span>
-                        <span class="cs-chip">Atari Jaguar</span>
-                        <span class="cs-chip">libretro</span>
-                        <span class="cs-chip">Reverse Engineering</span>
-                        <span class="cs-chip">GitHub Actions</span>
-                        <span class="cs-chip">Git worktrees</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Experience -->
+</details>
+<details class="drawer" id="drawer-experience">
+<summary><span class="drawer-label">Experience</span><h2 class="drawer-title">Where I've worked</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="experience">
     <div class="reveal">
-        <div class="section-label">Experience</div>
-        <h2 class="section-title">Where I've worked</h2>
         <p class="section-desc">From pre-SDK jailbreak apps to platform infrastructure serving millions of users.</p>
     </div>
     <div class="timeline">
@@ -3290,144 +3418,10 @@
         </div>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Skills -->
-<section id="skills">
-    <div class="reveal">
-        <div class="section-label">Skills</div>
-        <h2 class="section-title">Technical expertise</h2>
-    </div>
-    <div class="skills-container reveal" id="skillsContainer">
-        <div class="skill-group">
-            <h3><span class="icon">⌨️</span> Languages</h3>
-            <div class="skill-item" data-projects="Provenance, Wayfair, Cameo, NewsCorp, Hearst, Salido, Knewz, Hero Transitions, XMLCoder"><div class="skill-header"><span class="skill-name">Swift</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Hearst, Sooloos, Sense Networks, CabSense, Citysense, iPhreak, Cameo"><div class="skill-header"><span class="skill-name">Objective-C</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Provenance, Virtual Jaguar, iCube, iFly, GLideN64, RetroArch"><div class="skill-header"><span class="skill-name">C++</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Virtual Jaguar, 240p Test Suite, Sense Networks, PBXBuild (GNUstep), USB/MIDI drivers, Provenance cores"><div class="skill-header"><span class="skill-name">C</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Cameo (ReactNative), Wayfair, n8n workflows"><div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Resume generator, automation scripts, AI tooling"><div class="skill-header"><span class="skill-name">Python</span><span class="skill-rating">3/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:60%"></div></div></div>
-            <div class="skill-item" data-projects="Sooloos/Roonlabs, Mono/MonoMac (CoreAudio, CoreMIDI wrappers)"><div class="skill-header"><span class="skill-name">C#</span><span class="skill-rating">3/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:60%"></div></div></div>
-        </div>
-        <div class="skill-group">
-            <h3><span class="icon">🔧</span> Tools &amp; Platforms</h3>
-            <div class="skill-item" data-projects="Wayfair (MCPs, skills, plugins), Virtual Jaguar (A/B testing), 240p Test Suite, Claude, Cursor, Codex, n8n"><div class="skill-header"><span class="skill-name">AI/LLM Tooling</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair, Provenance, Virtual Jaguar, 240p Test Suite, Cameo, all OSS projects"><div class="skill-header"><span class="skill-name">GitHub Actions / CI/CD</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair (RUM, dashboards, bootup tracking, APM)"><div class="skill-header"><span class="skill-name">Datadog (RUM, APM)</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair (Jira/GitHub automation flows)"><div class="skill-header"><span class="skill-name">n8n Automation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair (cross-team workflow automation)"><div class="skill-header"><span class="skill-name">Jira Automation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
-        </div>
-        <div class="skill-group">
-            <h3><span class="icon">📱</span> SDKs &amp; APIs</h3>
-            <div class="skill-item" data-projects="Provenance, Wayfair, Cameo, NewsCorp, Hearst, Salido, Sense Networks, all iOS work"><div class="skill-header"><span class="skill-name">iOS/tvOS SDK</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair, Cameo, NewsCorp, Hearst, Salido, Sooloos"><div class="skill-header"><span class="skill-name">UIKit</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Provenance, Wayfair"><div class="skill-header"><span class="skill-name">SwiftUI</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Sooloos/Roonlabs, Mono/MonoMac, Bass Station II, USB/MIDI drivers"><div class="skill-header"><span class="skill-name">Core Audio / MIDI</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair, Provenance, all production iOS apps"><div class="skill-header"><span class="skill-name">XCTest</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-            <div class="skill-item" data-projects="Cameo (HD video compression, AR filters), Provenance"><div class="skill-header"><span class="skill-name">AVFoundation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Wayfair, Provenance"><div class="skill-header"><span class="skill-name">Combine</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:80%"></div></div></div>
-            <div class="skill-item" data-projects="Hearst, RxRealm (RxSwiftCommunity)"><div class="skill-header"><span class="skill-name">Realm</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
-        </div>
-    </div>
-</section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Open Source -->
-<section id="opensource">
-    <div class="section-label">Open Source</div>
-    <h2 class="section-title">Project directory</h2>
-    <div id="repo-directory" hidden>
-        <p id="repo-summary" class="section-desc"></p>
-        <div class="repo-controls">
-            <label>Search repositories<input type="search" id="repo-query" placeholder="Name, description, or tag"></label>
-            <label>Project type<select id="repo-group"><option value="">All types</option></select></label>
-            <label>Language<select id="repo-language"><option value="">All languages</option></select></label>
-            <label>Sort by<select id="repo-sort"><option value="featured">Featured first</option><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="updated">Recently updated</option></select></label>
-        </div>
-        <p id="repo-count" role="status"></p>
-        <div id="repo-results"></div>
-        <button id="repo-more" type="button">Show more repositories</button>
-    </div>
-    <p id="repo-fallback">Browse repositories on <a href="https://github.com/JoeMatt">JoeMatt’s GitHub</a> and in the <a href="https://github.com/orgs/Provenance-Emu/repositories">Provenance organization</a>.</p>
-    <h3 class="contributions-heading">Community contributions</h3>
-    <div class="oss-grid">
-        <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-libretro.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>RetroArch</h4>
-            <p>Authored Apple platform drivers: camera (AVFoundation), microphone, CoreMIDI, and WiFi, all merged to mainline iOS/macOS/tvOS builds</p>
-            <div class="link-preview"><img src="/img/previews/retroarch.webp" alt="RetroArch" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/libretro/RetroArch</div></div>
-        </a>
-        <a href="https://getutm.app/" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-utmapp.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>UTM</h4>
-            <p>Virtual machine host for iOS/macOS</p>
-            <div class="link-preview"><img src="/img/previews/utmapp.webp" alt="UTM" loading="lazy" width="300" height="200"><div class="link-preview-label">getutm.app</div></div>
-        </a>
-        <a href="https://github.com/HeroTransitions/Hero" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-herotransitions.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>Hero Transitions</h4>
-            <p>Maintained custom view controller transition library for Swift</p>
-            <div class="link-preview"><img src="/img/previews/hero.webp" alt="Hero" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/HeroTransitions/Hero · 22k+ ⭐</div></div>
-        </a>
-        <a href="https://github.com/RxSwiftCommunity/RxRealm" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-rxswiftcommunity.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>RxSwift Community</h4>
-            <p>Maintainer of RxRealm &amp; RxReachability</p>
-            <div class="link-preview"><img src="/img/previews/rxswiftcommunity.webp" alt="RxSwift Community" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/RxSwiftCommunity/RxRealm · 1.1k+ ⭐</div></div>
-        </a>
-        <a href="https://github.com/CoreOffice/XMLCoder" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-coreoffice.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>XMLCoder</h4>
-            <p>Major contributions include attributed intrinsic value coding, dynamic node encoding</p>
-            <div class="link-preview"><img src="/img/previews/coreoffice.webp" alt="CoreOffice" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/CoreOffice/XMLCoder</div></div>
-        </a>
-        <a href="https://www.mono-project.com/" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-mono.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>Mono / Xamarin</h4>
-            <p>Authored C# wrappers for CoreMIDI and CoreAudio as well as Foundation for MonoMac</p>
-            <div class="link-preview"><img src="/img/previews/mono.webp" alt="Mono" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mono/mono</div></div>
-        </a>
-        <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-gonetz.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>GLideN64</h4>
-            <p>Open-source N64 graphics plugin contributions</p>
-            <div class="link-preview"><img src="/img/previews/gliden64.webp" alt="GLideN64" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/gonetz/GLideN64</div></div>
-        </a>
-        <a href="https://github.com/SideStore/SideStore" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-sidestore.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>SideStore</h4>
-            <p>21 merged PRs. Rust build integration, error handling, settings, pairing. SideStore admin</p>
-            <div class="link-preview"><img src="/img/previews/sidestore.webp" alt="SideStore" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/SideStore/SideStore · 5.3k+ ⭐</div></div>
-        </a>
-        <a href="https://github.com/mupen64plus/mupen64plus-core" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-mupen64plus.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>mupen64plus</h4>
-            <p>Buffer overflow fix in core, removed system() calls for iOS/tvOS compatibility</p>
-            <div class="link-preview"><img src="/img/previews/mupen64plus.webp" alt="mupen64plus" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mupen64plus/mupen64plus-core</div></div>
-        </a>
-        <a href="https://github.com/flyinghead/flycast" target="_blank" rel="noopener" class="oss-item reveal">
-            <img class="oss-logo" src="/img/logos/oss-flyinghead.webp" alt="" loading="lazy" width="40" height="40">
-            <h4>Flycast (Dreamcast)</h4>
-            <p>Metal renderer fixes, Vulkan portability, audio drift fixes (4 open PRs)</p>
-            <div class="link-preview"><img src="/img/previews/flycast.webp" alt="Flycast" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/flyinghead/flycast</div></div>
-        </a>
-    </div>
-
-    <div class="oss-more reveal">
-        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener">View all on GitHub →</a> · <a href="https://star-history.com/#Provenance-Emu/Provenance&amp;Date">Provenance star history →</a>
-    </div>
-</section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Press & Recognition -->
+</details>
+<details class="drawer" id="drawer-press">
+<summary><span class="drawer-label">Recognition</span><h2 class="drawer-title">Patents, press &amp; impact</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="press">
-    <div class="reveal">
-        <div class="section-label">Recognition</div>
-        <h2 class="section-title">Patents, press &amp; impact</h2>
-    </div>
 
     <div class="press-grid">
         <!-- Provenance Press — lead with the newest, most impressive -->
@@ -3588,14 +3582,11 @@
         </div>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Testimonials -->
+</details>
+<details class="drawer" id="drawer-testimonials">
+<summary><span class="drawer-label">Testimonials</span><h2 class="drawer-title">What people say</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="testimonials">
     <div class="reveal">
-        <div class="section-label">Testimonials</div>
-        <h2 class="section-title">What people say</h2>
         <p class="section-desc">A mix of press quotes about my work and LinkedIn recommendations from colleagues and collaborators.</p>
     </div>
 
@@ -3667,61 +3658,189 @@
         </div>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Education -->
-<section id="education">
-    <div class="reveal">
-        <div class="section-label">Education</div>
-        <h2 class="section-title">Foundation</h2>
-    </div>
-    <div class="education-card reveal">
-        <div class="edu-icon">🎓</div>
-        <div class="edu-info">
-            <h3>BS, Computer Science</h3>
-            <p>University at Buffalo</p>
-            <span class="edu-date">2004–2008</span>
+</details>
+<details class="drawer" id="drawer-about">
+<summary><span class="drawer-label">About</span><h2 class="drawer-title">17+ years in the trenches</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="about">
+    <div class="about-grid">
+        <div class="about-text reveal">
+            <p style="font-size:1.15rem;line-height:1.7;color:var(--text-primary);font-weight:500;margin-bottom:1.5rem;border-left:2px solid var(--accent-green);padding-left:1.25rem">
+                <strong>Joseph Mattiello</strong> is a New York-based engineering leader and mobile architect with 17+ years of iOS experience, currently on Wayfair's App Infrastructure team. He created <strong>Provenance EMU</strong>, the most popular open-source multi-system emulator for iOS (6.3k stars, 388k+ downloads, App Store). He holds <strong>3 US patents</strong> from Sense Networks, and architects production AI tooling using Claude, Cursor, and custom MCP servers.
+            </p>
+            <p>
+                I started writing iOS apps in <strong>2007</strong>, before Apple released the official SDK. Back then "iOS dev" meant hacking Objective-C against <strong>reverse-engineered SDK headers</strong> on jailbroken hardware and praying your build didn't brick the device. I published an open-source toolkit called <strong>iPhreak</strong> on Google Code (the GitHub of its day) that demonstrated working with the unofficial SDK.
+            </p>
+            <br>
+            <p>
+                That toolkit was my portfolio piece when I applied to <a href="#experience" style="color:var(--accent-green)"><strong>Sense Networks</strong></a> in <strong>2008</strong>. I got hired and started by building a <strong>GLES (OpenGL ES)</strong> demo app to visualize their location-analytics pipeline. While at Sense Networks I became a named inventor on <strong>3 US patents</strong> — <a href="https://patents.google.com/patent/US8224766B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 8,224,766</strong></a> (spatial-temporal trails), <a href="https://patents.google.com/patent/US8620624B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 8,620,624</strong></a> (event identification in sensor analytics), and <a href="https://patents.google.com/patent/US9571962B2" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>US 9,571,962</strong></a> (location analytics). The company landed the <strong>Newsweek cover</strong> in <strong>2009</strong> ("The Next Google") and one of Bloomberg Businessweek's "25 Most Intriguing Startups." The patent portfolio changed hands twice, first to YP/YellowPages in 2014, then by Verve in 2017.
+            </p>
+            <br>
+            <p>
+                After Sense I spent <strong>2010–2012</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Roonlabs / Sooloos</strong></a> writing high-end audio-streaming software, including hardware drivers and low-level audio. It was the kind of work where you live in Core Audio callbacks. Then from <strong>2012–2018</strong> I was <strong>Lead Mobile Architect</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Hearst Digital News</strong></a>, setting iOS architectural direction across multiple Hearst brands.
+            </p>
+            <br>
+            <p>
+                <a href="https://provenance-emu.com" target="_blank" rel="noopener" style="color:var(--accent-green)"><strong>Provenance</strong></a> started in <strong>2013</strong> as a personal project. It became the most popular open-source multi-system emulator for iOS, tvOS, and macOS, was the <strong>first emulator on Apple TV (2015)</strong>, and finally launched on the <strong>Apple App Store in January 2025</strong>. Almost 13 years in: <strong>6,300+ stars</strong>, <strong>79 contributors</strong>, <strong>9,373 Discord members</strong>, <strong>388,000+ GitHub release downloads</strong>, with roughly <strong>85% of all commits</strong> authored personally.
+            </p>
+            <br>
+            <p>
+                In <strong>2019</strong> I joined <a href="#experience" style="color:var(--accent-green)"><strong>NewsCorp</strong></a> as <strong>Director of iOS Platform</strong>, running an 8-region global team across NYC, London, Argentina, Ukraine, Russia, Hong Kong, Sydney, and Bangalore supporting the Wall Street Journal, NY Post, Times UK, and Knewz (which I shipped from scratch). I took iOS from trailing Android on stability as well as ratings and performance to surpassing it on every metric. Then <strong>2020–2021</strong> at <a href="#experience" style="color:var(--accent-green)"><strong>Cameo</strong></a> as <strong>Principal iOS Engineer</strong>, the first native iOS dev on a React Native team. I rebuilt the slow, flaky build pipeline and shipped HD video as a native module via AVFoundation.
+            </p>
+            <br>
+            <p>
+                Today I'm an <strong>L4 Mobile Engineer on <a href="#experience" style="color:var(--accent-green)">Wayfair</a>'s App Infrastructure team (2025–present)</strong>, supporting 60+ mobile engineers. Highlights so far: <strong>~$2M/year in bandwidth savings</strong> via MP4 compression and a caching strategy (<a href="#impact" style="color:var(--accent-green)">case study</a>), Datadog RUM instrumentation for bootup performance, and an internal AI tooling buildout with custom MCP servers, Claude skills, and plugins used across the platform team.
+            </p>
+            <br>
+            <p>
+                I split my time between Wayfair, Provenance, and a small set of consulting engagements. I use <strong>AI tooling heavily</strong> in everything I ship. See the <a href="#impact" style="color:var(--accent-green)">case study</a> on the 3-agent CI orchestration I built across the Provenance org, and the hardware drivers that ship in <strong>RetroArch</strong>'s mainline iOS/macOS builds.
+            </p>
+        </div>
+        <div class="about-stats reveal">
+            <div class="stat-card">
+                <div class="stat-number">17+</div>
+                <div class="stat-label">Years in iOS</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">29k+</div>
+                <div class="stat-label">GitHub stars (maintained)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">US Patents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.4k</div>
+                <div class="stat-label">Contributions / year</div>
+            </div>
         </div>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- Beyond Code -->
-<section id="beyond">
-    <div class="reveal">
-        <div class="section-label">Off the Clock</div>
-        <h2 class="section-title">Beyond code</h2>
-        <p class="section-desc">When I'm not deep in Xcode or a debugger, I'm wrenching on my M2 CS or behind the decks.</p>
-    </div>
-    <div class="beyond-grid">
-        <a href="https://www.instagram.com/m2_cs_6mt/" target="_blank" rel="noopener" class="beyond-card reveal">
-            <div class="beyond-card-body">
-                <div class="beyond-card-icon">🏎️</div>
-                <h3>BMW M2 CS</h3>
-                <p>6-speed manual, track days, and weekend wrenching. Documenting the build and drives on Instagram.</p>
-                <span class="beyond-handle">@m2_cs_6mt</span>
-            </div>
-        </a>
-        <a href="https://soundcloud.com/joemattiello" target="_blank" rel="noopener" class="beyond-card reveal">
-            <div class="beyond-card-body">
-                <div class="beyond-card-icon">🎧</div>
-                <h3>Music &amp; Production</h3>
-                <p>DJ sets on SoundCloud. Build Max for Live patches and reverse-engineered USB/MIDI drivers for DJ controllers and synths.</p>
-                <span class="beyond-handle">joe-mattiello</span>
-            </div>
-        </a>
+</details>
+<details class="drawer" id="drawer-skills">
+<summary><span class="drawer-label">Skills</span><h2 class="drawer-title">Technical expertise</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="skills">
+    <div class="skills-container reveal" id="skillsContainer">
+        <div class="skill-group">
+            <h3><span class="icon">⌨️</span> Languages</h3>
+            <div class="skill-item" data-projects="Provenance, Wayfair, Cameo, NewsCorp, Hearst, Salido, Knewz, Hero Transitions, XMLCoder"><div class="skill-header"><span class="skill-name">Swift</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Hearst, Sooloos, Sense Networks, CabSense, Citysense, iPhreak, Cameo"><div class="skill-header"><span class="skill-name">Objective-C</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Provenance, Virtual Jaguar, iCube, iFly, GLideN64, RetroArch"><div class="skill-header"><span class="skill-name">C++</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Virtual Jaguar, 240p Test Suite, Sense Networks, PBXBuild (GNUstep), USB/MIDI drivers, Provenance cores"><div class="skill-header"><span class="skill-name">C</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Cameo (ReactNative), Wayfair, n8n workflows"><div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Resume generator, automation scripts, AI tooling"><div class="skill-header"><span class="skill-name">Python</span><span class="skill-rating">3/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:60%"></div></div></div>
+            <div class="skill-item" data-projects="Sooloos/Roonlabs, Mono/MonoMac (CoreAudio, CoreMIDI wrappers)"><div class="skill-header"><span class="skill-name">C#</span><span class="skill-rating">3/5</span></div><div class="skill-bar"><div class="skill-bar-fill green" style="--fill:60%"></div></div></div>
+        </div>
+        <div class="skill-group">
+            <h3><span class="icon">🔧</span> Tools &amp; Platforms</h3>
+            <div class="skill-item" data-projects="Wayfair (MCPs, skills, plugins), Virtual Jaguar (A/B testing), 240p Test Suite, Claude, Cursor, Codex, n8n"><div class="skill-header"><span class="skill-name">AI/LLM Tooling</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair, Provenance, Virtual Jaguar, 240p Test Suite, Cameo, all OSS projects"><div class="skill-header"><span class="skill-name">GitHub Actions / CI/CD</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair (RUM, dashboards, bootup tracking, APM)"><div class="skill-header"><span class="skill-name">Datadog (RUM, APM)</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair (Jira/GitHub automation flows)"><div class="skill-header"><span class="skill-name">n8n Automation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair (cross-team workflow automation)"><div class="skill-header"><span class="skill-name">Jira Automation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill amber" style="--fill:80%"></div></div></div>
+        </div>
+        <div class="skill-group">
+            <h3><span class="icon">📱</span> SDKs &amp; APIs</h3>
+            <div class="skill-item" data-projects="Provenance, Wayfair, Cameo, NewsCorp, Hearst, Salido, Sense Networks, all iOS work"><div class="skill-header"><span class="skill-name">iOS/tvOS SDK</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair, Cameo, NewsCorp, Hearst, Salido, Sooloos"><div class="skill-header"><span class="skill-name">UIKit</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Provenance, Wayfair"><div class="skill-header"><span class="skill-name">SwiftUI</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Sooloos/Roonlabs, Mono/MonoMac, Bass Station II, USB/MIDI drivers"><div class="skill-header"><span class="skill-name">Core Audio / MIDI</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair, Provenance, all production iOS apps"><div class="skill-header"><span class="skill-name">XCTest</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+            <div class="skill-item" data-projects="Cameo (HD video compression, AR filters), Provenance"><div class="skill-header"><span class="skill-name">AVFoundation</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Wayfair, Provenance"><div class="skill-header"><span class="skill-name">Combine</span><span class="skill-rating">4/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:80%"></div></div></div>
+            <div class="skill-item" data-projects="Hearst, RxRealm (RxSwiftCommunity)"><div class="skill-header"><span class="skill-name">Realm</span><span class="skill-rating">5/5</span></div><div class="skill-bar"><div class="skill-bar-fill cyan" style="--fill:100%"></div></div></div>
+        </div>
     </div>
 </section>
+</details>
+<details class="drawer" id="drawer-opensource">
+<summary><span class="drawer-label">Open Source</span><h2 class="drawer-title">Project directory</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="opensource">
+    <div id="repo-directory" hidden>
+        <p id="repo-summary" class="section-desc"></p>
+        <div class="repo-controls">
+            <label>Search repositories<input type="search" id="repo-query" placeholder="Name, description, or tag"></label>
+            <label>Project type<select id="repo-group"><option value="">All types</option></select></label>
+            <label>Language<select id="repo-language"><option value="">All languages</option></select></label>
+            <label>Sort by<select id="repo-sort"><option value="featured">Featured first</option><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="updated">Recently updated</option></select></label>
+        </div>
+        <p id="repo-count" role="status"></p>
+        <div id="repo-results"></div>
+        <button id="repo-more" type="button">Show more repositories</button>
+    </div>
+    <p id="repo-fallback">Browse repositories on <a href="https://github.com/JoeMatt">JoeMatt’s GitHub</a> and in the <a href="https://github.com/orgs/Provenance-Emu/repositories">Provenance organization</a>.</p>
+    <h3 class="contributions-heading">Community contributions</h3>
+    <div class="oss-grid">
+        <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-libretro.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>RetroArch</h4>
+            <p>Authored Apple platform drivers: camera (AVFoundation), microphone, CoreMIDI, and WiFi, all merged to mainline iOS/macOS/tvOS builds</p>
+            <div class="link-preview"><img src="/img/previews/retroarch.webp" alt="RetroArch" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/libretro/RetroArch</div></div>
+        </a>
+        <a href="https://getutm.app/" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-utmapp.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>UTM</h4>
+            <p>Virtual machine host for iOS/macOS</p>
+            <div class="link-preview"><img src="/img/previews/utmapp.webp" alt="UTM" loading="lazy" width="300" height="200"><div class="link-preview-label">getutm.app</div></div>
+        </a>
+        <a href="https://github.com/HeroTransitions/Hero" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-herotransitions.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>Hero Transitions</h4>
+            <p>Maintained custom view controller transition library for Swift</p>
+            <div class="link-preview"><img src="/img/previews/hero.webp" alt="Hero" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/HeroTransitions/Hero · 22k+ ⭐</div></div>
+        </a>
+        <a href="https://github.com/RxSwiftCommunity/RxRealm" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-rxswiftcommunity.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>RxSwift Community</h4>
+            <p>Maintainer of RxRealm &amp; RxReachability</p>
+            <div class="link-preview"><img src="/img/previews/rxswiftcommunity.webp" alt="RxSwift Community" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/RxSwiftCommunity/RxRealm · 1.1k+ ⭐</div></div>
+        </a>
+        <a href="https://github.com/CoreOffice/XMLCoder" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-coreoffice.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>XMLCoder</h4>
+            <p>Major contributions include attributed intrinsic value coding, dynamic node encoding</p>
+            <div class="link-preview"><img src="/img/previews/coreoffice.webp" alt="CoreOffice" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/CoreOffice/XMLCoder</div></div>
+        </a>
+        <a href="https://www.mono-project.com/" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-mono.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>Mono / Xamarin</h4>
+            <p>Authored C# wrappers for CoreMIDI and CoreAudio as well as Foundation for MonoMac</p>
+            <div class="link-preview"><img src="/img/previews/mono.webp" alt="Mono" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mono/mono</div></div>
+        </a>
+        <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-gonetz.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>GLideN64</h4>
+            <p>Open-source N64 graphics plugin contributions</p>
+            <div class="link-preview"><img src="/img/previews/gliden64.webp" alt="GLideN64" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/gonetz/GLideN64</div></div>
+        </a>
+        <a href="https://github.com/SideStore/SideStore" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-sidestore.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>SideStore</h4>
+            <p>21 merged PRs. Rust build integration, error handling, settings, pairing. SideStore admin</p>
+            <div class="link-preview"><img src="/img/previews/sidestore.webp" alt="SideStore" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/SideStore/SideStore · 5.3k+ ⭐</div></div>
+        </a>
+        <a href="https://github.com/mupen64plus/mupen64plus-core" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-mupen64plus.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>mupen64plus</h4>
+            <p>Buffer overflow fix in core, removed system() calls for iOS/tvOS compatibility</p>
+            <div class="link-preview"><img src="/img/previews/mupen64plus.webp" alt="mupen64plus" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mupen64plus/mupen64plus-core</div></div>
+        </a>
+        <a href="https://github.com/flyinghead/flycast" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-flyinghead.webp" alt="" loading="lazy" width="40" height="40">
+            <h4>Flycast (Dreamcast)</h4>
+            <p>Metal renderer fixes, Vulkan portability, audio drift fixes (4 open PRs)</p>
+            <div class="link-preview"><img src="/img/previews/flycast.webp" alt="Flycast" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/flyinghead/flycast</div></div>
+        </a>
+    </div>
 
-<div class="section-divider"><hr></div>
-
-<!-- FAQ -->
+    <div class="oss-more reveal">
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener">View all on GitHub →</a> · <a href="https://star-history.com/#Provenance-Emu/Provenance&amp;Date">Provenance star history →</a>
+    </div>
+</section>
+</details>
+<details class="drawer" id="drawer-faq">
+<summary><span class="drawer-label">Common questions</span><h2 class="drawer-title">Answers to the things people ask</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="faq">
     <div class="reveal">
-        <div class="section-label">Common questions</div>
-        <h2 class="section-title">Answers to the things people ask</h2>
         <p class="section-desc">Direct answers about engineering, consulting, hiring, and history. Each question has a permalink anchor.</p>
     </div>
     <div class="faq-list">
@@ -3835,37 +3954,47 @@
         </details>
     </div>
 </section>
-
-<div class="section-divider"><hr></div>
-
-<!-- TUI Demo -->
-<section id="demo">
-    <div class="reveal">
-        <div class="section-label">Interactive Resume</div>
-        <h2 class="section-title">Also a terminal app</h2>
-        <p class="section-desc">This resume runs as a native Swift TUI application with ncurses. Tabs, search, scroll, all in your terminal.</p>
-    </div>
-    <div class="demo-container reveal">
-        <div class="demo-window">
-            <div class="demo-titlebar">
-                <div class="demo-dots">
-                    <span style="background:#ff5f57"></span>
-                    <span style="background:#febc2e"></span>
-                    <span style="background:#28c840"></span>
-                </div>
-                <span class="demo-title">joseph.mattiello.resume · zsh</span>
-            </div>
-            <video autoplay loop muted playsinline class="demo-video">
-                <source src="demo.webm" type="video/webm">
-                <img src="demo.gif" alt="Terminal resume demo" loading="lazy" width="1200" height="700">
-            </video>
-        </div>
-        <div class="demo-install">
-            <p>Try it yourself:</p>
-            <div class="demo-cmd"><code>git clone https://github.com/JoeMatt/joseph.mattiello.resume.git && cd joseph.mattiello.resume && swift run</code></div>
+</details>
+<details class="drawer" id="drawer-education">
+<summary><span class="drawer-label">Education</span><h2 class="drawer-title">Foundation</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="education">
+    <div class="education-card reveal">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-info">
+            <h3>BS, Computer Science</h3>
+            <p>University at Buffalo</p>
+            <span class="edu-date">2004–2008</span>
         </div>
     </div>
 </section>
+</details>
+<details class="drawer" id="drawer-beyond">
+<summary><span class="drawer-label">Off the Clock</span><h2 class="drawer-title">Beyond code</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
+<section id="beyond">
+    <div class="reveal">
+        <p class="section-desc">When I'm not deep in Xcode or a debugger, I'm wrenching on my M2 CS or behind the decks.</p>
+    </div>
+    <div class="beyond-grid">
+        <a href="https://www.instagram.com/m2_cs_6mt/" target="_blank" rel="noopener" class="beyond-card reveal">
+            <div class="beyond-card-body">
+                <div class="beyond-card-icon">🏎️</div>
+                <h3>BMW M2 CS</h3>
+                <p>6-speed manual, track days, and weekend wrenching. Documenting the build and drives on Instagram.</p>
+                <span class="beyond-handle">@m2_cs_6mt</span>
+            </div>
+        </a>
+        <a href="https://soundcloud.com/joemattiello" target="_blank" rel="noopener" class="beyond-card reveal">
+            <div class="beyond-card-body">
+                <div class="beyond-card-icon">🎧</div>
+                <h3>Music &amp; Production</h3>
+                <p>DJ sets on SoundCloud. Build Max for Live patches and reverse-engineered USB/MIDI drivers for DJ controllers and synths.</p>
+                <span class="beyond-handle">joe-mattiello</span>
+            </div>
+        </a>
+    </div>
+</section>
+</details>
+</div>
 
 <!-- Search Modal -->
 <div class="search-overlay" id="searchOverlay">
@@ -4003,6 +4132,39 @@ function typeLoop() {
     }
 }
 typeLoop();
+
+// Sections live in <details> drawers. Anything that points into one (nav
+// links, #hash deep links, ⌘K results) opens every drawer around the target.
+function openFor(el) {
+    for (let d = el && el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+        if (d.id !== 'project-menu') d.open = true;
+    }
+}
+function targetForHash(hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+}
+document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(targetForHash(a.getAttribute('href')));
+}, true);
+function openFromHash() {
+    const el = targetForHash(location.hash);
+    if (!el || !el.closest('details:not([open])')) return;
+    openFor(el);
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+
+// The terminal resume starts once the page is idle, past its empty prompt.
+const demoVideo = document.querySelector('.hero-demo video');
+if (demoVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    demoVideo.addEventListener('loadedmetadata', () => { demoVideo.currentTime = 8; }, { once: true });
+    // Loop by hand so each pass skips the empty prompt too.
+    demoVideo.addEventListener('ended', () => { demoVideo.currentTime = 8; demoVideo.play().catch(() => {}); });
+    addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => demoVideo.play().catch(() => {})));
+}
 
 // Intersection Observer for reveals
 const observer = new IntersectionObserver((entries) => {
@@ -4298,7 +4460,7 @@ function navigateResult(el) {
         window.open(el.dataset.url, '_blank');
     } else {
         const section = document.getElementById(el.dataset.section);
-        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (section) { openFor(section); section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     closeSearch();
 }
