@@ -9,6 +9,15 @@ document.addEventListener('keydown', event => {
     }
 });
 
+// GitHub linguist colors for the languages in the snapshot.
+const languageColors = {
+    'C': '#555555', 'C++': '#f34b7d', 'C#': '#178600', 'Swift': '#F05138', 'Objective-C': '#438eff',
+    'Objective-C++': '#6866fb', 'Python': '#3572A5', 'Ruby': '#701516', 'Perl': '#0298c3',
+    'JavaScript': '#f1e05a', 'TypeScript': '#3178c6', 'HTML': '#e34c26', 'CSS': '#663399',
+    'Shell': '#89e051', 'Max': '#c4a79c', 'Rust': '#dea584', 'Go': '#00ADD8', 'Assembly': '#6E4C13',
+    'Makefile': '#427819', 'Metal': '#8f14e9', 'Java': '#b07219', 'Kotlin': '#A97BFF', 'Lua': '#000080'
+};
+
 async function loadDirectory() {
     const response = await fetch('/catalog/repositories.json');
     if (!response.ok) throw new Error('Repository snapshot unavailable');
@@ -45,14 +54,34 @@ async function loadDirectory() {
         const link = element('a', project.name);
         link.href = project.website || target;
         title.append(link);
-        article.append(element('small', project.group), title);
+        const head = document.createElement('div');
+        head.className = 'repo-head';
+        const owner = project.repo && project.repo.split('/')[0];
+        const iconSrc = project.icon || (owner && 'https://github.com/' + owner + '.png?size=80');
+        if (iconSrc) {
+            const icon = document.createElement('img');
+            icon.className = 'repo-icon';
+            icon.src = iconSrc;
+            icon.alt = '';
+            icon.loading = 'lazy';
+            icon.width = icon.height = 40;
+            head.append(icon);
+        }
+        const label = document.createElement('div');
+        label.append(element('small', project.group), title);
+        head.append(label);
+        article.append(head);
         if (project.description) article.append(element('p', project.description));
         if (project.note) article.append(element('p', project.note));
         const tags = document.createElement('div');
         tags.className = 'repo-tags';
-        for (const tag of [project.language, ...project.tags].filter(Boolean)) {
-            tags.append(element('span', tag));
+        if (project.language) {
+            const lang = element('span', project.language);
+            lang.className = 'repo-lang';
+            lang.style.setProperty('--lang', languageColors[project.language] || 'var(--text-muted)');
+            tags.append(lang);
         }
+        for (const tag of project.tags.slice(0, 6)) tags.append(element('span', '#' + tag));
         article.append(tags);
         if (target) {
             const source = element('a', project.repo);

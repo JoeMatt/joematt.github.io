@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_7005" data-name="Rectangle 7005" width="2.425" height="7.287" fill="#fff" stroke="#fff" stroke-width="4"/>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <path id="Path_14411" data-name="Path 14411" d="M2151.448,57.216a11.851,11.851,0,0,0-6.58,6.572,13.828,13.828,0,0,0-.007,10.044,11.835,11.835,0,0,0,6.549,6.572,13.367,13.367,0,0,0,9.867,0,11.836,11.836,0,0,0,6.551-6.572,13.841,13.841,0,0,0,0-10.044,11.851,11.851,0,0,0-6.544-6.572c-.422-.175-.919-.323-1.289-.45v2.372a4.176,4.176,0,0,1,.465.2,9.316,9.316,0,0,1,3.078,2.258,9.927,9.927,0,0,1,1.935,3.286,11.783,11.783,0,0,1,0,7.853,9.94,9.94,0,0,1-1.937,3.286,9.324,9.324,0,0,1-3.081,2.258,10.44,10.44,0,0,1-8.218,0,9.313,9.313,0,0,1-3.082-2.258,9.931,9.931,0,0,1-1.937-3.286,11.777,11.777,0,0,1,0-7.853,9.931,9.931,0,0,1,1.937-3.286,9.439,9.439,0,0,1,3.108-2.258c.162-.075.385-.144.57-.209V56.758c-.371.127-.954.28-1.383.458" transform="translate(-2143.92 -56.758)" fill="#fff" stroke="#fff" stroke-width="4"/>
+    </clipPath>
+  </defs>
+  <g id="Group_25136" data-name="Group 25136" transform="translate(-209 -1893)">
+    <rect id="GettyImages-696252463-c-034e516" width="32" height="32" rx="2" transform="translate(209 1893)" fill="#e79d3c"/>
+    <g id="Group_25135" data-name="Group 25135" transform="translate(44.733 93.665)">
+      <g id="Group_24782" data-name="Group 24782" transform="translate(179.053 1801.461)">
+        <g id="Group_24781" data-name="Group 24781" clip-path="url(#clip-path)">
+          <g id="Rectangle_7004" data-name="Rectangle 7004" transform="translate(-0.305 -0.305)" fill="#fff" stroke="#fff" stroke-width="4">
+            <rect width="3.035" height="7.897" stroke="none"/>
+            <rect x="-2" y="-2" width="7.035" height="11.897" fill="none"/>
+          </g>
+        </g>
+      </g>
+      <g id="Group_24786" data-name="Group 24786" transform="translate(167.842 1804.619)">
+        <g id="Group_24785" data-name="Group 24785" clip-path="url(#clip-path-2)">
+          <g id="Rectangle_7007" data-name="Rectangle 7007" transform="translate(-0.305 -0.305)" fill="#fff" stroke="#fff" stroke-width="4">
+            <rect width="25.46" height="25.2" stroke="none"/>
+            <rect x="-2" y="-2" width="29.46" height="29.2" fill="none"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

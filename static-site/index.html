@@ -77,7 +77,7 @@
                 "https://github.com/JoeMatt",
                 "https://www.linkedin.com/in/joemattiello/",
                 "https://x.com/joemattiello",
-                "https://www.youtube.com/joemattiello",
+                "https://www.youtube.com/@provenanceemu",
                 "https://www.instagram.com/m2_cs_6mt/",
                 "https://soundcloud.com/joemattiello",
                 "https://stackoverflow.com/users/3412622/joem",
@@ -1175,7 +1175,7 @@
             color: var(--text-primary);
             font-size: 1rem;
             line-height: 1.6;
-            margin: 0 0 1.25rem;
+            margin: 1.4rem 0 1.25rem;
             padding-left: 1.5rem;
         }
         .testimonial-quote::before {
@@ -1288,6 +1288,21 @@
             height: 60%;
         }
 
+        .project-group-title {
+            grid-column: 1 / -1;
+            display: flex; align-items: center; gap: .75rem;
+            margin: 1.5rem 0 -.25rem;
+            font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
+            letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary);
+        }
+        .project-group-title:first-child { margin-top: 0; }
+        .project-group-title span { color: var(--accent-green); }
+        .project-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+        .project-shots { display: grid; grid-template-columns: 2.2fr 1fr; gap: .6rem; margin-bottom: 1.25rem; }
+        .project-shots .project-screenshot { margin: 0; }
+        .project-shots img { height: 100% !important; object-fit: cover; }
+        .project-screenshot.pixelated img { image-rendering: pixelated; }
+        .tag-review { background: rgba(240,160,48,0.12); color: var(--accent-amber); border: 1px solid rgba(240,160,48,0.25); }
         .project-screenshot {
             display: block;
             margin: 0 0 1.25rem;
@@ -1474,12 +1489,18 @@
         .timeline-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
             flex-wrap: wrap;
             gap: 0.5rem;
             margin-bottom: 0.4rem;
         }
 
+        .timeline-co { display: inline-flex; align-items: center; gap: .75rem; }
+        .co-logo { flex: none; height: 32px; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: contain; }
+        .co-icon { width: 32px; }
+        .co-wordmark { width: auto; max-width: 96px; padding: 5px 8px; background: #f2f3f5; }
+        .co-dark { width: 32px; padding: 4px; background: #1d2330; }
+        .co-mono { width: 32px; display: inline-grid; place-items: center; font: 700 .7rem var(--font-mono); color: var(--accent-green); background: rgba(0,229,153,.08); }
         .timeline-company {
             font-family: var(--font-display);
             font-size: 1.3rem;
@@ -1669,6 +1690,21 @@
             display: block;
         }
 
+        .press-item-meta { display: flex; align-items: center; gap: .55rem; }
+        .press-logo { flex: none; width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; object-fit: contain; }
+        svg.press-logo { background: rgba(240,160,48,.08); padding: 2px; }
+        .press-category.videos { grid-column: 1 / -1; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .video-item { display: block; color: var(--text-primary); text-decoration: none; font-size: .85rem; line-height: 1.4; }
+        .video-item img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-subtle); margin-bottom: .45rem; transition: border-color .3s; }
+        .video-item:hover img { border-color: var(--accent-green); }
+        .video-item:hover span { color: var(--accent-green); }
+        .video-channel-link { display: inline-block; margin-top: 1rem; font: .75rem var(--font-mono); color: var(--accent-green); text-decoration: none; }
+        .oss-logo {
+            float: left; width: 40px; height: 40px; margin: 0 .85rem .4rem 0;
+            border-radius: 10px; background: #fff1; border: 1px solid var(--border-subtle); object-fit: cover;
+        }
+        .oss-item h4 { min-height: 40px; display: flex; align-items: center; }
         .oss-item:hover {
             border-color: var(--border-glow);
             transform: translateY(-3px);
@@ -1881,7 +1917,8 @@
 
         .footer-links-grid {
             display: flex;
-            gap: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem 2.5rem;
         }
 
         .footer-col h4 {
@@ -2421,11 +2458,11 @@
     <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
-            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://jaguar.provenance-emu.com/app.html">Virtual Jaguar</a></div>
-<div><strong>Storage &amp; drivers</strong><a href="/drobo-driverkit/">Drobo DriverKit</a><a href="/usbsmart/">USBSmart</a><a href="/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://jaguar.provenance-emu.com/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
 <div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
 <div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
-            <footer><a href="#projects">Featured projects</a><a href="#opensource">Search all repositories →</a></footer>
+            <footer><a href="#projects">Featured projects</a><a href="#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://jaguar.provenance-emu.com/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
         </div></details></li>
         <li><a href="#impact">Impact</a></li>
         <li><a href="/consulting/">Hire</a></li>
@@ -2580,6 +2617,7 @@
         <p class="section-desc">Emulators, platform SDKs, hardware drivers, enterprise apps. If it runs on Apple hardware, I've probably built something like it.</p>
     </div>
     <div class="projects-grid">
+        <h3 class="project-group-title"><span>01</span> Emulators &amp; retro</h3>
         <!-- Provenance -->
         <div class="project-card featured reveal">
             <div>
@@ -2622,6 +2660,7 @@
 
         <!-- Virtual Jaguar -->
         <div class="project-card reveal">
+            <a class="project-screenshot" href="https://jaguar.provenance-emu.com/app.html" target="_blank" rel="noopener" aria-label="Virtual Jaguar desktop app"><img src="/img/shots/vj-app-1.webp" alt="The Virtual Jaguar desktop app running a Jaguar game, with its File, Emulation, Achievements and Netplay menus" loading="lazy" decoding="async" width="1100" height="739"></a>
             <div class="project-icon" style="background:rgba(0,229,153,0.1);border:1px solid rgba(0,229,153,0.2);"><svg viewBox="0 0 24 24" fill="none" stroke="#00e599" stroke-width="2" stroke-linecap="round"><path d="M4 4c2 5 4 8 7 12M9 3c1.5 5 3 9 5 13M14 2c1 5 2 9 3.5 14"/><circle cx="7" cy="19" r="1" fill="#00e599"/><circle cx="13" cy="19" r="1" fill="#00e599"/><circle cx="18.5" cy="19" r="1" fill="#00e599"/></svg></div>
             <span class="project-tag tag-maintainer">Maintainer · desktop app just shipped</span>
             <h3>Virtual Jaguar (libretro) <span style="font-size:0.7rem;color:var(--accent-green);font-family:var(--font-mono);vertical-align:middle;margin-left:0.4rem">v3.9.0 · 1,559 commits · macOS / Windows / Linux app</span></h3>
@@ -2631,15 +2670,18 @@
                 <a href="https://github.com/libretro/virtualjaguar-libretro/releases" target="_blank" rel="noopener">↗ Releases</a>
                 <a href="/blog/virtual-jaguar-3-0-0/">📖 Blog post</a>
                 <a href="https://github.com/libretro/virtualjaguar-libretro" target="_blank" rel="noopener">↗ GitHub</a>
+                <a href="https://github.com/libretro/virtualjaguar-libretro/wiki" target="_blank" rel="noopener">📖 Wiki</a>
+                <a href="https://jaguar.provenance-emu.com/compatibility.html" target="_blank" rel="noopener">Compatibility</a>
             </div>
         </div>
 
         <!-- 240p Test Suite -->
         <div class="project-card reveal">
+            <a class="project-screenshot pixelated" href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite" target="_blank" rel="noopener" aria-label="Jaguar 240p Test Suite on GitHub"><img src="/img/shots/jag240p-1.webp" alt="The 240p Test Suite main menu running on the Atari Jaguar: test patterns, video, audio and hardware tools" loading="lazy" decoding="async" width="978" height="723"></a>
             <div class="project-icon" style="background:rgba(240,160,48,0.1);border:1px solid rgba(240,160,48,0.2);"><svg viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="3" height="18" fill="#fff"/><rect x="4.5" y="1" width="3" height="18" fill="#ff0"/><rect x="8" y="1" width="3" height="18" fill="#0ff"/><rect x="11.5" y="1" width="3" height="18" fill="#0f0"/><rect x="15" y="1" width="3" height="18" fill="#f0f"/><rect x="18.5" y="1" width="3" height="18" fill="#f00"/><rect x="22" y="1" width="2" height="18" fill="#00f"/><rect x="1" y="20" width="23" height="3" rx="1" fill="#f0a030" opacity="0.6"/></svg></div>
             <span class="project-tag tag-maintainer">Maintainer · AI-built</span>
-            <h3>Jaguar 240p Test Suite <span style="font-size:0.7rem;color:var(--accent-amber);font-family:var(--font-mono);vertical-align:middle;margin-left:0.4rem">36 PRs · 10 days · v1.3.1</span></h3>
-            <p>Port of Artemio Urbina's 240p Test Suite to <strong>Atari Jaguar hardware</strong> — exotic m68k+RISC platform with no LLM training data and a cross-compiler that hasn't been touched in two decades. Built end-to-end with <strong>Claude Code as primary author + Copilot &amp; Qodo as adversarial reviewers</strong>. Every PR ran a ship→review→address-feedback loop, all captured in the commit log. <strong>36 PRs merged in 10 days</strong>, ~84% with explicit AI authorship. Shipped 12 tagged releases including full PAL/NTSC region switching, 7 hardware probes (93C46 EEPROM, Jaguar CD/Butch, JagLink, TOM registers), and a libretro-based smoke-test CI that boots every PR's ROM in virtualjaguar and uploads the framebuffer as an artifact.</p>
+            <h3>Jaguar 240p Test Suite <span style="font-size:0.7rem;color:var(--accent-amber);font-family:var(--font-mono);vertical-align:middle;margin-left:0.4rem">31 PRs · 9 days · v1.3.1</span></h3>
+            <p>Port of Artemio Urbina's 240p Test Suite to <strong>Atari Jaguar hardware</strong> — exotic m68k+RISC platform with no LLM training data and a cross-compiler that hasn't been touched in two decades. Built end-to-end with <strong>Claude Code as primary author + Copilot &amp; Qodo as adversarial reviewers</strong>. Every PR ran a ship→review→address-feedback loop, all captured in the commit log. <strong>31 PRs merged in 9 days.</strong> Shipped 12 tagged releases including full PAL/NTSC region switching, 7 hardware probes (93C46 EEPROM, Jaguar CD/Butch, JagLink, TOM registers), and a libretro-based smoke-test CI that boots every PR's ROM in virtualjaguar and uploads the framebuffer as an artifact.</p>
             <div class="project-links">
                 <a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite" target="_blank" rel="noopener">↗ GitHub</a>
                 <a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27" target="_blank" rel="noopener">PR #27 (PAL pass)</a>
@@ -2649,32 +2691,55 @@
         </div>
 
         <!-- iCube -->
-        <div class="project-card reveal">
-            <div class="project-icon" style="background:rgba(128,90,213,0.1);border:1px solid rgba(128,90,213,0.2);"><img src="/img/previews/icube.webp" alt="iCube" loading="lazy" width="48" height="48"></div>
-            <span class="project-tag tag-hiatus">Coming soon</span>
-            <h3>iCube</h3>
-            <p>GameCube &amp; Wii emulator for iOS and tvOS. JIT-less Dolphin fork with optimized CPU/GPU interpreter code purpose-built for Apple Silicon. Metal shaders.</p>
-            <div class="project-links">
-                <a href="https://icube-emu.com" target="_blank" rel="noopener">🌐 Website
-                    <div class="link-preview"><img src="/img/previews/icube-gameplay.webp" alt="SuperTux Wii running on iPad in iCube" loading="lazy" width="300" height="200"><div class="link-preview-label">icube-emu.com</div></div>
-                </a>
-                <a href="https://provenance.itch.io/icube" target="_blank" rel="noopener">🕹️ itch.io</a>
+        <article class="project-card reveal" id="project-icube">
+            <div class="project-shots">
+                <a class="project-screenshot" href="https://icube-emu.com" target="_blank" rel="noopener" aria-label="iCube website"><img src="/img/shots/icube-1.webp" alt="Neverball running in iCube with a Trinitron CRT filter" loading="lazy" decoding="async" width="1000" height="563"></a>
+                <a class="project-screenshot" href="https://icube-emu.com" target="_blank" rel="noopener" aria-label="iCube website"><img src="/img/shots/icube-3.webp" alt="iCube's game library on iPhone" loading="lazy" decoding="async" width="500" height="1086"></a>
             </div>
-        </div>
+            <div class="project-icon" style="background:rgba(128,90,213,0.1);border:1px solid rgba(128,90,213,0.2);"><img src="/img/previews/icube.webp" alt="iCube" loading="lazy" width="48" height="48"></div>
+            <span class="project-tag tag-review">In App Store review · TestFlight now</span>
+            <h3>iCube</h3>
+            <p>GameCube and Wii emulator for iPhone, iPad and Apple TV. A Dolphin fork with a rebuilt CPU/GPU interpreter for Apple silicon, so it runs without JIT. Native touch controls, controller skins, a Trinitron CRT shader and a dark-mode library. The App Store build is in review; TestFlight, AltStore and SideStore sources are live now.</p>
+            <div class="project-links">
+                <a href="https://icube-emu.com" target="_blank" rel="noopener">🌐 Website</a>
+                <a href="https://github.com/Provenance-Emu/iCube" target="_blank" rel="noopener">↗ GitHub</a>
+                <a href="https://heldgames.com/guides/icube-gamecube-wii-iphone-jitless" target="_blank" rel="noopener">📰 Held Games</a>
+                <a href="https://nintendowire.com/news/2026/09/21/wii-and-gamecube-games-now-playable-at-60-fps-on-ios-devices-without-jit/" target="_blank" rel="noopener">📰 Nintendo Wire</a>
+            </div>
+        </article>
 
         <!-- iFly -->
-        <div class="project-card reveal">
-            <div class="project-icon" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);"><img src="/img/previews/ifly.webp" alt="iFly" loading="lazy" width="48" height="48"></div>
-            <span class="project-tag tag-hiatus">Coming soon</span>
-            <h3>iFly</h3>
-            <p>Dreamcast emulator for iOS and tvOS. JIT-less GPU/CPU interpreter optimized for Apple Silicon. Metal shaders, MFi controller support, save states, automatic cheat downloads.</p>
-            <div class="project-links">
-                <a href="https://ifly-emu.com" target="_blank" rel="noopener">🌐 Website
-                    <div class="link-preview"><img src="/img/previews/ifly-gameplay.webp" alt="Ridgeline running on iPad in iFly with touch controls and VMU" loading="lazy" width="300" height="200"><div class="link-preview-label">ifly-emu.com</div></div>
-                </a>
-                <a href="https://provenance.itch.io/ifly" target="_blank" rel="noopener">🕹️ itch.io</a>
+        <article class="project-card reveal" id="project-ifly">
+            <div class="project-shots">
+                <a class="project-screenshot" href="https://ifly-emu.com" target="_blank" rel="noopener" aria-label="iFly website"><img src="/img/shots/ifly-1.webp" alt="Ridgeline running on iPad in iFly with touch controls and a live VMU" loading="lazy" decoding="async" width="1000" height="750"></a>
+                <a class="project-screenshot" href="https://ifly-emu.com" target="_blank" rel="noopener" aria-label="iFly website"><img src="/img/shots/ifly-2.webp" alt="iFly on iPhone" loading="lazy" decoding="async" width="500" height="1086"></a>
             </div>
-        </div>
+            <div class="project-icon" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);"><img src="/img/previews/ifly.webp" alt="iFly" loading="lazy" width="48" height="48"></div>
+            <span class="project-tag tag-review">In App Store review · TestFlight now</span>
+            <h3>iFly</h3>
+            <p>Dreamcast, NAOMI, NAOMI 2 and Atomiswave emulator for iPhone, iPad and Apple TV. JIT-free CPU/GPU interpreter tuned for Apple silicon, Metal shaders including a Trinitron CRT, MFi controllers, save states, automatic cheat downloads and a live VMU on Apple Watch. The App Store build is in review; TestFlight and sideload sources are live now.</p>
+            <div class="project-links">
+                <a href="https://ifly-emu.com" target="_blank" rel="noopener">🌐 Website</a>
+                <a href="https://github.com/JoeMatt/iFly-releases/releases" target="_blank" rel="noopener">↗ Releases</a>
+                <a href="https://retrododo.com/ifly-testflight-spots-are-available-for-iphone-dreamcast-emulator/" target="_blank" rel="noopener">📰 Retrododo</a>
+            </div>
+        </article>
+
+        <!-- Emulator Content Server -->
+        <article class="project-card reveal" id="project-ecs">
+            <a class="project-screenshot" href="https://provenance-emu.com/emulator-content-server/" target="_blank" rel="noopener" aria-label="Emulator Content Server website"><img src="/img/shots/ecs.webp" alt="The Emulator Content Server web interface" loading="lazy" decoding="async" width="1100" height="718"></a>
+            <span class="project-tag tag-creator">Creator · TypeScript</span>
+            <h3>Emulator Content Server</h3>
+            <p>A headless library server that shares ROMs, saves, screenshots, artwork and BIOS files between Provenance, iCube and iFly. One versioned HTTP contract, with storage and access control on the server and the apps kept as thin adapters. One-line installers for Apple silicon macOS, Linux and Windows.</p>
+            <div class="project-links">
+                <a href="https://provenance-emu.com/emulator-content-server/" target="_blank" rel="noopener">🌐 Website</a>
+                <a href="https://github.com/Provenance-Emu/emulator-content-server" target="_blank" rel="noopener">↗ GitHub</a>
+                <a href="https://github.com/Provenance-Emu/emulator-content-server/wiki" target="_blank" rel="noopener">📖 Wiki</a>
+                <a href="https://github.com/Provenance-Emu/emulator-content-server/releases/tag/nightly" target="_blank" rel="noopener">Nightly builds</a>
+            </div>
+        </article>
+
+        <h3 class="project-group-title"><span>02</span> Storage &amp; drivers for Apple silicon</h3>
         <article class="project-card reveal" id="project-drobo-driverkit">
             <a class="project-screenshot" href="/drobo-driverkit/" aria-label="Explore Drobo DriverKit">
                 <img src="/drobo-driverkit/images/dashboard.png" alt="Drobo DriverKit dashboard showing capacity, eight drive bays, and volumes using demo data" loading="lazy" decoding="async" width="940" height="822">
@@ -2710,6 +2775,17 @@
                 <a href="/DriveManager/">Project page</a>
                 <a href="https://github.com/JoeMatt/DriveManager/releases/latest">Download for Mac</a>
                 <a href="https://github.com/JoeMatt/DriveManager">Source on GitHub</a>
+            </div>
+        </article>
+
+        <article class="project-card reveal" id="project-drivelink">
+            <div class="project-icon" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2);"><svg viewBox="0 0 24 24" fill="none" stroke="#00c2ff" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="8" height="6" rx="1.2"/><rect x="14" y="14" width="8" height="6" rx="1.2"/><path d="M6 10v4a3 3 0 0 0 3 3h5M18 14v-4a3 3 0 0 0-3-3h-5"/></svg></div>
+            <span class="project-tag tag-creator">Shared Swift package</span>
+            <h3>DriveLink</h3>
+            <p>The link between the three storage apps. A small Swift package that lets Drobo DriverKit, USBSmart and Drive Manager manage each other across the local network: Bonjour discovery, one-time pairing with an 8-digit code, an encrypted channel (X25519, HKDF-SHA256, ChaCha20-Poly1305) and JSON requests with live events.</p>
+            <div class="project-links">
+                <a href="https://github.com/JoeMatt/drivelink" target="_blank" rel="noopener">↗ GitHub</a>
+                <a href="https://github.com/JoeMatt/drivelink/releases/latest" target="_blank" rel="noopener">Releases</a>
             </div>
         </article>
     </div>
@@ -2945,9 +3021,9 @@
             <p class="cs-subhead">Port of Artemio Urbina's 240p Test Suite to Atari Jaguar. m68k + Tom/Jerry RISC, cross-compiler that hasn't been touched in two decades, no Stack Overflow answers, no GitHub Copilot context to pattern-match against. Used Claude Code as primary author paired with GitHub Copilot and Qodo as adversarial reviewers. Every PR ran a ship → AI review → address feedback loop, captured in the commit log itself.</p>
             <div class="cs-body">
                 <aside class="cs-metric">
-                    <div class="cs-metric-value">36</div>
-                    <div class="cs-metric-label">PRs merged in 10 days</div>
-                    <div class="cs-metric-sub">~84% with explicit AI authorship trailers. From empty repo to v1.3.1 in less than two weeks.</div>
+                    <div class="cs-metric-value">31</div>
+                    <div class="cs-metric-label">PRs merged in 9 days</div>
+                    <div class="cs-metric-sub">12 tagged releases, v0.6.4 to v1.3.1.</div>
                 </aside>
                 <div class="cs-content">
                     <h5>The challenge</h5>
@@ -3067,7 +3143,7 @@
         <div class="timeline-item current reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Wayfair</span>
+                <span class="timeline-co"><img class="co-logo co-wordmark" src="/img/logos/wayfair.svg" alt="Wayfair logo" loading="lazy" height="32"><span class="timeline-company">Wayfair</span></span>
                 <span class="timeline-date">2025–Present</span>
             </div>
             <div class="timeline-role">L4 Mobile Engineer, App Infrastructure</div>
@@ -3084,7 +3160,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Wayfair</span>
+                <span class="timeline-co"><img class="co-logo co-wordmark" src="/img/logos/wayfair.svg" alt="Wayfair logo" loading="lazy" height="32"><span class="timeline-company">Wayfair</span></span>
                 <span class="timeline-date">Jan 2025–Sep 2025</span>
             </div>
             <div class="timeline-role">L4 Mobile Engineer, Product Discovery</div>
@@ -3099,7 +3175,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Matti Media LLC</span>
+                <span class="timeline-co"><span class="co-logo co-mono" aria-hidden="true">MM</span><span class="timeline-company">Matti Media LLC</span></span>
                 <span class="timeline-date">2021–Present</span>
             </div>
             <div class="timeline-role">Founder</div>
@@ -3114,7 +3190,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Cameo</span>
+                <span class="timeline-co"><img class="co-logo co-icon" src="/img/logos/cameo.webp" alt="Cameo logo" loading="lazy" height="32"><span class="timeline-company">Cameo</span></span>
                 <span class="timeline-date">2020–2021</span>
             </div>
             <div class="timeline-role">Principal iOS Engineer</div>
@@ -3129,7 +3205,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">NewsCorp Inc.</span>
+                <span class="timeline-co"><img class="co-logo co-icon" src="/img/logos/newscorp.webp" alt="News Corp logo" loading="lazy" height="32"><span class="timeline-company">NewsCorp Inc.</span></span>
                 <span class="timeline-date">2019–2020</span>
             </div>
             <div class="timeline-role">Director iOS Platform (Global HQ)</div>
@@ -3144,7 +3220,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Salido Inc.</span>
+                <span class="timeline-co"><img class="co-logo co-dark" src="/img/logos/salido.svg" alt="Salido logo" loading="lazy" height="32"><span class="timeline-company">Salido Inc.</span></span>
                 <span class="timeline-date">2018–2019</span>
             </div>
             <div class="timeline-role">Lead Developer</div>
@@ -3158,7 +3234,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Hearst Digital News</span>
+                <span class="timeline-co"><img class="co-logo co-wordmark" src="/img/logos/hearst.svg" alt="Hearst logo" loading="lazy" height="32"><span class="timeline-company">Hearst Digital News</span></span>
                 <span class="timeline-date">2012–2018</span>
             </div>
             <div class="timeline-role">Lead Mobile Architect / Team Lead</div>
@@ -3173,7 +3249,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Sooloos / Roonlabs</span>
+                <span class="timeline-co"><img class="co-logo co-icon" src="/img/logos/roon.webp" alt="Roon Labs logo" loading="lazy" height="32"><span class="timeline-company">Sooloos / Roonlabs</span></span>
                 <span class="timeline-date">2010–2012</span>
             </div>
             <div class="timeline-role">Software Engineer (iOS/macOS)</div>
@@ -3187,7 +3263,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Sense Networks</span>
+                <span class="timeline-co"><img class="co-logo co-wordmark" src="/img/logos/sense-networks.webp" alt="Sense Networks logo" loading="lazy" height="32"><span class="timeline-company">Sense Networks</span></span>
                 <span class="timeline-date">2008–2010</span>
             </div>
             <div class="timeline-role">Software Engineer (iOS/DevOps)</div>
@@ -3202,7 +3278,7 @@
         <div class="timeline-item reveal">
             <div class="timeline-dot"></div>
             <div class="timeline-header">
-                <span class="timeline-company">Earlier</span>
+                <span class="timeline-co"><img class="co-logo co-wordmark" src="/img/logos/att.svg" alt="AT&amp;T logo" loading="lazy" height="32"><span class="timeline-company">Earlier</span></span>
                 <span class="timeline-date">2006–2007</span>
             </div>
             <div class="timeline-role">People Security (Security Consultant) &bull; AT&amp;T Tech Channel (Producer)</div>
@@ -3278,51 +3354,61 @@
     <h3 class="contributions-heading">Community contributions</h3>
     <div class="oss-grid">
         <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-libretro.webp" alt="" loading="lazy" width="40" height="40">
             <h4>RetroArch</h4>
             <p>Authored Apple platform drivers: camera (AVFoundation), microphone, CoreMIDI, and WiFi, all merged to mainline iOS/macOS/tvOS builds</p>
             <div class="link-preview"><img src="/img/previews/retroarch.webp" alt="RetroArch" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/libretro/RetroArch</div></div>
         </a>
         <a href="https://getutm.app/" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-utmapp.webp" alt="" loading="lazy" width="40" height="40">
             <h4>UTM</h4>
             <p>Virtual machine host for iOS/macOS</p>
             <div class="link-preview"><img src="/img/previews/utmapp.webp" alt="UTM" loading="lazy" width="300" height="200"><div class="link-preview-label">getutm.app</div></div>
         </a>
         <a href="https://github.com/HeroTransitions/Hero" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-herotransitions.webp" alt="" loading="lazy" width="40" height="40">
             <h4>Hero Transitions</h4>
             <p>Maintained custom view controller transition library for Swift</p>
             <div class="link-preview"><img src="/img/previews/hero.webp" alt="Hero" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/HeroTransitions/Hero · 22k+ ⭐</div></div>
         </a>
         <a href="https://github.com/RxSwiftCommunity/RxRealm" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-rxswiftcommunity.webp" alt="" loading="lazy" width="40" height="40">
             <h4>RxSwift Community</h4>
             <p>Maintainer of RxRealm &amp; RxReachability</p>
             <div class="link-preview"><img src="/img/previews/rxswiftcommunity.webp" alt="RxSwift Community" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/RxSwiftCommunity/RxRealm · 1.1k+ ⭐</div></div>
         </a>
         <a href="https://github.com/CoreOffice/XMLCoder" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-coreoffice.webp" alt="" loading="lazy" width="40" height="40">
             <h4>XMLCoder</h4>
             <p>Major contributions include attributed intrinsic value coding, dynamic node encoding</p>
             <div class="link-preview"><img src="/img/previews/coreoffice.webp" alt="CoreOffice" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/CoreOffice/XMLCoder</div></div>
         </a>
         <a href="https://www.mono-project.com/" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-mono.webp" alt="" loading="lazy" width="40" height="40">
             <h4>Mono / Xamarin</h4>
             <p>Authored C# wrappers for CoreMIDI and CoreAudio as well as Foundation for MonoMac</p>
             <div class="link-preview"><img src="/img/previews/mono.webp" alt="Mono" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mono/mono</div></div>
         </a>
         <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-gonetz.webp" alt="" loading="lazy" width="40" height="40">
             <h4>GLideN64</h4>
             <p>Open-source N64 graphics plugin contributions</p>
             <div class="link-preview"><img src="/img/previews/gliden64.webp" alt="GLideN64" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/gonetz/GLideN64</div></div>
         </a>
         <a href="https://github.com/SideStore/SideStore" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-sidestore.webp" alt="" loading="lazy" width="40" height="40">
             <h4>SideStore</h4>
             <p>21 merged PRs. Rust build integration, error handling, settings, pairing. SideStore admin</p>
             <div class="link-preview"><img src="/img/previews/sidestore.webp" alt="SideStore" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/SideStore/SideStore · 5.3k+ ⭐</div></div>
         </a>
         <a href="https://github.com/mupen64plus/mupen64plus-core" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-mupen64plus.webp" alt="" loading="lazy" width="40" height="40">
             <h4>mupen64plus</h4>
             <p>Buffer overflow fix in core, removed system() calls for iOS/tvOS compatibility</p>
             <div class="link-preview"><img src="/img/previews/mupen64plus.webp" alt="mupen64plus" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mupen64plus/mupen64plus-core</div></div>
         </a>
         <a href="https://github.com/flyinghead/flycast" target="_blank" rel="noopener" class="oss-item reveal">
+            <img class="oss-logo" src="/img/logos/oss-flyinghead.webp" alt="" loading="lazy" width="40" height="40">
             <h4>Flycast (Dreamcast)</h4>
             <p>Metal renderer fixes, Vulkan portability, audio drift fixes (4 open PRs)</p>
             <div class="link-preview"><img src="/img/previews/flycast.webp" alt="Flycast" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/flyinghead/flycast</div></div>
@@ -3349,36 +3435,80 @@
             <h3 class="press-category-title">🎮 Provenance in the Press</h3>
             <div class="press-items">
                 <a href="https://mobilegamer.biz/emulation-arrived-on-the-app-store-two-years-ago-60m-downloads-later-whats-changed/" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">MobileGamer.biz · April 2026 · Featured Interview</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-mobilegamer.webp" alt="" loading="lazy" width="28" height="28">MobileGamer.biz · April 2026 · Featured Interview</div>
                     <h4>"Emulation arrived on the App Store two years ago. 60M downloads later, what's changed?"</h4>
                     <p>Featured developer interview in the 2-year App Store emulator retrospective. Joe gets the only in-depth dev interview in the piece, with more real estate than Delta. "I've been pretty conservative about staying inside the lines from day one. The rules are well known at this point."</p>
                 </a>
                 <a href="https://9to5mac.com/2024/04/19/provenance-playstation-emulator-app-store/" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">9to5Mac · 2024</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-9to5mac.webp" alt="" loading="lazy" width="28" height="28">9to5Mac · 2024</div>
                     <h4>Provenance emulator coming to the App Store</h4>
                     <p>"Great news for game emulation fans who will for the first time have the opportunity to run PlayStation games on iOS."</p>
                 </a>
                 <a href="https://www.imore.com/gaming/the-provenance-playstation-nintendo-and-atari-game-emulator-is-now-available-for-beta-download-on-iphone-and-ipad-and-an-apple-tv-version-is-next" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">iMore · 2024 (Exclusive)</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-imore.webp" alt="" loading="lazy" width="28" height="28">iMore · 2024 (Exclusive)</div>
                     <h4>Provenance now available on Apple TV as well as iPhone and iPad</h4>
                     <p>Exclusive announcement. Pocket Gamer called it "all the nostalgic arcade goodness you want on mobile"</p>
                 </a>
                 <a href="https://www.pocketgamer.com/provenance/" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">Pocket Gamer · Dedicated Hub Page</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-pocketgamer.webp" alt="" loading="lazy" width="28" height="28">Pocket Gamer · Dedicated Hub Page</div>
                     <h4>"Developer Joseph Mattiello has launched a new emulator on mobile"</h4>
                     <p>Pocket Gamer maintains a dedicated section for Provenance. Also covered by emulatorios.com ("The Apple-Style Emulator")</p>
                 </a>
                 <a href="https://www.youtube.com/watch?v=IM1HRfydB5o" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">YouTube · Major Channels</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-youtube.webp" alt="" loading="lazy" width="28" height="28">YouTube · Major Channels</div>
                     <h4>Featured by TWiT, ETA PRIME, Retro Game Corps, Spawn Wave, and more</h4>
                     <p>Covered by TWiT (2.3M subs), ETA PRIME (2.2M), UFD Tech (1.5M), Spawn Wave (800k), Retro Game Corps (700k), MacRumors (350k), WULFF DEN (500k)</p>
                 </a>
                 <a href="https://www.reddit.com/r/apple/" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">Reddit · 607 pts on r/apple</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-reddit.webp" alt="" loading="lazy" width="28" height="28">Reddit · 607 pts on r/apple</div>
                     <h4>Provenance following Delta onto the App Store</h4>
                     <p>Top post on r/apple. Also 460+ pts on r/EmulationOnIOS and 149+ pts on r/emulation</p>
                 </a>
             </div>
+        </div>
+
+        <!-- 2026 emulator launches -->
+        <div class="press-category reveal">
+            <h3 class="press-category-title">🕹️ iCube, iFly &amp; Virtual Jaguar in the Press</h3>
+            <div class="press-items">
+                <a href="https://nintendowire.com/news/2026/09/21/wii-and-gamecube-games-now-playable-at-60-fps-on-ios-devices-without-jit/" target="_blank" rel="noopener" class="press-item">
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-nintendowire.webp" alt="" loading="lazy" width="28" height="28">Nintendo Wire · Sept 2026 · iCube</div>
+                    <h4>Wii and GameCube games now playable at 60 fps on iOS devices without JIT</h4>
+                    <p>"An emulator that runs Wii and GameCube titles on iOS devices"</p>
+                </a>
+                <a href="https://heldgames.com/guides/icube-gamecube-wii-iphone-jitless" target="_blank" rel="noopener" class="press-item">
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-heldgames.webp" alt="" loading="lazy" width="28" height="28">Held Games · Sept 2026 · iCube</div>
+                    <h4>iCube rebuilt its JIT-less engine and got JIT working on iOS 26</h4>
+                    <p>"The Provenance team's GameCube and Wii emulator for iOS and tvOS"</p>
+                </a>
+                <a href="https://retrododo.com/ifly-testflight-spots-are-available-for-iphone-dreamcast-emulator/" target="_blank" rel="noopener" class="press-item">
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-retrododo.webp" alt="" loading="lazy" width="28" height="28">Retrododo · Oct 2026 · iFly</div>
+                    <h4>iFly TestFlight spots are available for iPhone Dreamcast emulator</h4>
+                    <p>Coverage of the iFly TestFlight opening, the JIT-less Dreamcast emulator from the Provenance team</p>
+                </a>
+                <a href="https://www.generationamiga.com/2026/10/16/virtual-jaguar-arrives-with-a-new-desktop-interface-and-save-states/" target="_blank" rel="noopener" class="press-item">
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-generationamiga.webp" alt="" loading="lazy" width="28" height="28">Generation Amiga · Oct 2026 · Virtual Jaguar</div>
+                    <h4>Virtual Jaguar arrives with a new desktop interface and save states</h4>
+                    <p>Covers the standalone desktop app for the libretro core: "Jaguar CD support is included"</p>
+                </a>
+                <a href="https://docs.libretro.com/library/virtual_jaguar/" target="_blank" rel="noopener" class="press-item">
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-libretro.webp" alt="" loading="lazy" width="28" height="28">libretro Docs · Core reference</div>
+                    <h4>Virtual Jaguar core documentation</h4>
+                    <p>The official libretro docs list Joseph Mattiello as the core's author, with Jaguar CD support and a compatibility list</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Videos from the Provenance channel -->
+        <div class="press-category videos reveal">
+            <h3 class="press-category-title">▶️ Demos on the Provenance Channel</h3>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=6m_42bP4yR0" target="_blank" rel="noopener" class="video-item"><img src="https://i.ytimg.com/vi/6m_42bP4yR0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>iCube: JIT-less GameCube and Wii on iOS, performance demo</span></a>
+                <a href="https://www.youtube.com/watch?v=cObaM1RS92I" target="_blank" rel="noopener" class="video-item"><img src="https://i.ytimg.com/vi/cObaM1RS92I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>iFly: JIT-less Dreamcast for iOS and tvOS</span></a>
+                <a href="https://www.youtube.com/watch?v=kGzd_fJSjAQ" target="_blank" rel="noopener" class="video-item"><img src="https://i.ytimg.com/vi/kGzd_fJSjAQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>GameCube on Apple TV 4K without JIT, with upscaling</span></a>
+                <a href="https://www.youtube.com/watch?v=aIzbLGZtIf8" target="_blank" rel="noopener" class="video-item"><img src="https://i.ytimg.com/vi/aIzbLGZtIf8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>Virtual Jaguar: Ultra Vortek over the emulated Jaguar Voice Modem</span></a>
+            </div>
+            <a class="video-channel-link" href="https://www.youtube.com/@provenanceemu" target="_blank" rel="noopener">All videos on @provenanceemu →</a>
         </div>
 
         <!-- GitHub Impact -->
@@ -3386,27 +3516,27 @@
             <h3 class="press-category-title">⭐ Open Source Impact</h3>
             <div class="press-items">
                 <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">6,300+ stars · Creator · On the App Store</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-provenance-emu.webp" alt="" loading="lazy" width="28" height="28">6,300+ stars · Creator · On the App Store</div>
                     <h4>Provenance</h4>
                     <p>Most popular open-source iOS emulator. 388k+ downloads, 710+ forks, 50+ systems. iCloud Sync, SwiftUI, Metal</p>
                 </a>
                 <a href="https://github.com/HeroTransitions/Hero" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">22,400+ stars · Admin</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-herotransitions.webp" alt="" loading="lazy" width="28" height="28">22,400+ stars · Admin</div>
                     <h4>Hero Transitions</h4>
                     <p>One of the most starred iOS libraries on GitHub. Custom view controller transitions in Swift</p>
                 </a>
                 <a href="https://github.com/RxSwiftCommunity/RxRealm" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">1,160+ stars · Maintainer</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-rxswiftcommunity.webp" alt="" loading="lazy" width="28" height="28">1,160+ stars · Maintainer</div>
                     <h4>RxRealm (RxSwiftCommunity)</h4>
                     <p>RxSwift bindings for Realm. Widely used in production iOS apps</p>
                 </a>
                 <a href="https://github.com/SideStore/SideStore" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">5,300+ stars · 21 PRs merged</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-sidestore.webp" alt="" loading="lazy" width="28" height="28">5,300+ stars · 21 PRs merged</div>
                     <h4>SideStore</h4>
                     <p>Org member. Rust build integration, error handling, settings, pairing file loading</p>
                 </a>
                 <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">13,500+ stars · 4 PRs merged</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/oss-libretro.webp" alt="" loading="lazy" width="28" height="28">13,500+ stars · 4 PRs merged</div>
                     <h4>RetroArch (libretro)</h4>
                     <p>Authored and merged drivers for CoreMIDI and CoreLocation along with the CoreAudio microphone driver for iOS/tvOS/macOS. Also wrote the AVFoundation camera driver, credited by name in the commit that upstreamed it</p>
                 </a>
@@ -3418,17 +3548,17 @@
             <h3 class="press-category-title">🏛️ US Patents (Named Inventor)</h3>
             <div class="press-items">
                 <a href="https://patents.google.com/patent/US8224766B2/en" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">US8224766B2 · 2012</div>
+                    <div class="press-item-meta"><svg class="press-logo" viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/><circle cx="5" cy="18" r="2.5"/></svg>US8224766B2 · 2012</div>
                     <h4>Comparing spatial-temporal trails in location analytics</h4>
                     <p>Sense Networks patent on methods for analyzing and comparing location-based behavioral patterns</p>
                 </a>
                 <a href="https://patents.google.com/patent/US8620624B2/en" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">US8620624B2 · 2013</div>
+                    <div class="press-item-meta"><svg class="press-logo" viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/><circle cx="5" cy="18" r="2.5"/></svg>US8620624B2 · 2013</div>
                     <h4>Event identification in sensor analytics</h4>
                     <p>Sense Networks patent for a system for identifying real-world events from sensor data streams</p>
                 </a>
                 <a href="https://patents.google.com/patent/US9571962B2/en" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">US9571962B2 · 2017</div>
+                    <div class="press-item-meta"><svg class="press-logo" viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/><circle cx="5" cy="18" r="2.5"/></svg>US9571962B2 · 2017</div>
                     <h4>System and method of performing location analytics</h4>
                     <p>Co-inventors include Alex "Sandy" Pentland (MIT Media Lab), Tony Jebara (Columbia)</p>
                 </a>
@@ -3440,17 +3570,17 @@
             <h3 class="press-category-title">📰 Earlier Press</h3>
             <div class="press-items">
                 <a href="https://en.wikipedia.org/wiki/Sense_Networks" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">Newsweek · 2009 (Cover Story)</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-newsweek.webp" alt="" loading="lazy" width="28" height="28">Newsweek · 2009 (Cover Story)</div>
                     <h4>Sense Networks: "The Next Google"</h4>
                     <p>Cover of Newsweek. Named one of BusinessWeek's "25 Most Intriguing Startups in the World"</p>
                 </a>
                 <a href="https://www.nytimes.com/2010/04/03/nyregion/03icab.html" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">The New York Times · 3 articles</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-nytimes.webp" alt="" loading="lazy" width="28" height="28">The New York Times · 3 articles</div>
                     <h4>CabSense &amp; Citysense Coverage</h4>
                     <p>"Need a Cab?" (2010), "Predicting Where You'll Go" (2008), "You're Leaving a Digital Trail" (2008). Also TechCrunch, VentureBeat, Wired UK</p>
                 </a>
                 <a href="https://lists.gnu.org/archive/html/gnustep-dev/2009-11/msg00046.html" target="_blank" rel="noopener" class="press-item">
-                    <div class="press-item-meta">FSF/GNU · 2009</div>
+                    <div class="press-item-meta"><img class="press-logo" src="/img/logos/pub-gnu.webp" alt="" loading="lazy" width="28" height="28">FSF/GNU · 2009</div>
                     <h4>GNUstep Official Developer</h4>
                     <p>Accepted as an official GNU/FSF project developer through major PBXBuild contributions</p>
                 </a>
@@ -3503,33 +3633,36 @@
             </div>
         </div>
 
-        <!-- TODO: Replace with real LinkedIn recommendation. Fields below are placeholder. -->
+        <!-- LinkedIn recommendation: Gunveer Natt -->
         <div class="testimonial-card reveal">
             <span class="testimonial-badge linkedin">LinkedIn</span>
-            <p class="testimonial-quote placeholder">[Placeholder &mdash; LinkedIn recommendation will go here]</p>
+            <p class="testimonial-quote">I managed Joe while he was brought onto my team at Wayfair to improve the performance of our iOS app, and he went impressively deep. He tackled cold-start launch time at the binary level, including moving dependencies to static linking to cut the dynamic library loading that happens before the app even reaches main. He also reworked how we format, compress and size images &amp; videos to speed up key screens like our product detail page. Just as valuable, he built observability that showed us exactly what was hurting performance.</p>
             <div class="testimonial-attribution">
-                <p class="testimonial-author">[Name]</p>
-                <p class="testimonial-role">[Role at Company]</p>
+                <p class="testimonial-author">Gunveer Natt</p>
+                <p class="testimonial-role">Software Engineering Manager, Wayfair &middot; managed Joe directly</p>
+                <a class="testimonial-source-link" href="https://www.linkedin.com/in/joemattiello/details/recommendations/" target="_blank" rel="noopener">&rarr; LinkedIn</a>
             </div>
         </div>
 
-        <!-- TODO: Replace with real LinkedIn recommendation. Fields below are placeholder. -->
+        <!-- LinkedIn recommendation: David Proskin -->
         <div class="testimonial-card reveal">
             <span class="testimonial-badge linkedin">LinkedIn</span>
-            <p class="testimonial-quote placeholder">[Placeholder &mdash; LinkedIn recommendation will go here]</p>
+            <p class="testimonial-quote">He was the owner and lead engineer on a popular open source project, and I was immediately impressed with his depth, knowledge, and ability to navigate code at a level I rarely see most modern engineers ever thinking about. Examples include understanding compilers, low-level C/C++ optimizations, and strong understanding of file formats.</p>
             <div class="testimonial-attribution">
-                <p class="testimonial-author">[Name]</p>
-                <p class="testimonial-role">[Role at Company]</p>
+                <p class="testimonial-author">David Proskin</p>
+                <p class="testimonial-role">Senior Engineering Manager, Duolingo &middot; managed Joe directly at Wayfair</p>
+                <a class="testimonial-source-link" href="https://www.linkedin.com/in/joemattiello/details/recommendations/" target="_blank" rel="noopener">&rarr; LinkedIn</a>
             </div>
         </div>
 
-        <!-- TODO: Replace with real LinkedIn recommendation. Fields below are placeholder. -->
+        <!-- Press quote: Nintendo Wire on iCube -->
         <div class="testimonial-card reveal">
-            <span class="testimonial-badge linkedin">LinkedIn</span>
-            <p class="testimonial-quote placeholder">[Placeholder &mdash; LinkedIn recommendation will go here]</p>
+            <span class="testimonial-badge press">Press</span>
+            <p class="testimonial-quote">An emulator that runs Wii and GameCube titles on iOS devices.</p>
             <div class="testimonial-attribution">
-                <p class="testimonial-author">[Name]</p>
-                <p class="testimonial-role">[Role at Company]</p>
+                <p class="testimonial-author">Reece Heather</p>
+                <p class="testimonial-role">Nintendo Wire &middot; September 2026 &middot; on iCube</p>
+                <a class="testimonial-source-link" href="https://nintendowire.com/news/2026/09/21/wii-and-gamecube-games-now-playable-at-60-fps-on-ios-devices-without-jit/" target="_blank" rel="noopener">&rarr; source</a>
             </div>
         </div>
     </div>
@@ -3767,7 +3900,7 @@
                 <a href="https://github.com/JoeMatt" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://x.com/joemattiello" target="_blank" rel="noopener">X / Twitter</a>
-                <a href="https://www.youtube.com/joemattiello" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://www.youtube.com/@provenanceemu" target="_blank" rel="noopener">YouTube</a>
                 <a href="https://stackoverflow.com/users/3412622/joem" target="_blank" rel="noopener">Stack Overflow</a>
                 <a href="mailto:mail@joemattiello.com">Email</a>
             </div>
@@ -3777,10 +3910,31 @@
                 <a href="https://soundcloud.com/joemattiello" target="_blank" rel="noopener">SoundCloud</a>
             </div>
             <div class="footer-col">
-                <h4>Projects</h4>
+                <h4>Emulators</h4>
                 <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance</a>
                 <a href="https://icube-emu.com" target="_blank" rel="noopener">iCube</a>
                 <a href="https://ifly-emu.com" target="_blank" rel="noopener">iFly</a>
+                <a href="https://jaguar.provenance-emu.com/app.html" target="_blank" rel="noopener">Virtual Jaguar</a>
+                <a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite" target="_blank" rel="noopener">Jaguar 240p Test Suite</a>
+                <a href="https://provenance-emu.com/emulator-content-server/" target="_blank" rel="noopener">Emulator Content Server</a>
+                <a href="https://provenance-emu.com/skins" target="_blank" rel="noopener">Provenance Skins</a>
+            </div>
+            <div class="footer-col">
+                <h4>Mac storage</h4>
+                <a href="/drobo-driverkit/">Drobo DriverKit</a>
+                <a href="/usbsmart/">USBSmart</a>
+                <a href="/DriveManager/">Drive Manager</a>
+                <a href="https://github.com/JoeMatt/drivelink" target="_blank" rel="noopener">DriveLink</a>
+            </div>
+            <div class="footer-col">
+                <h4>Docs &amp; wikis</h4>
+                <a href="https://wiki.provenance-emu.com" target="_blank" rel="noopener">Provenance wiki</a>
+                <a href="https://github.com/Provenance-Emu/Provenance/wiki" target="_blank" rel="noopener">Provenance GitHub wiki</a>
+                <a href="https://jaguar.provenance-emu.com/" target="_blank" rel="noopener">Virtual Jaguar site</a>
+                <a href="https://github.com/libretro/virtualjaguar-libretro/wiki" target="_blank" rel="noopener">Virtual Jaguar wiki</a>
+                <a href="https://docs.libretro.com/library/virtual_jaguar/" target="_blank" rel="noopener">libretro core docs</a>
+                <a href="https://github.com/Provenance-Emu/emulator-content-server/wiki" target="_blank" rel="noopener">Content Server wiki</a>
+                <a href="#opensource">All repositories →</a>
             </div>
             <div class="footer-col">
                 <h4>Hire</h4>
@@ -3965,7 +4119,7 @@ document.querySelectorAll('.skill-item[data-projects]').forEach(item => {
 const searchIndex = [
     // Sections
     { title: 'About', desc: '17+ years, engineering leader, mobile architect', section: 'about', icon: '👤', category: 'Sections' },
-    { title: 'Featured Projects', desc: 'Provenance, Virtual Jaguar, iCube, iFly', section: 'projects', icon: '🚀', category: 'Sections' },
+    { title: 'Featured Projects', desc: 'Provenance, Virtual Jaguar, iCube, iFly, Content Server, Mac storage drivers', section: 'projects', icon: '🚀', category: 'Sections' },
     { title: 'Case Studies / Impact', desc: 'Wayfair $2M savings, NewsCorp leadership, Cameo, AI multi-agent CI', section: 'impact', icon: '📈', category: 'Sections' },
     { title: 'Consulting / Hire Me', desc: 'Mobile AI Launch Readiness Audit — 3 weeks, $25–35K fixed-fee', section: 'consulting', icon: '💼', category: 'Sections', url: '/consulting/' },
     { title: 'What I\'m looking for', desc: 'Open to roles, consulting types, hard constraints, comp bands — direct read for recruiters', section: 'looking-for', icon: '🎯', category: 'Sections', url: '/looking-for/' },
@@ -4019,11 +4173,16 @@ const searchIndex = [
     { title: 'Virtual Jaguar v3.0.0 (blog)', desc: 'Long-form: Jaguar CD, link-cable multiplayer, CI gates that can fail', section: 'blog', icon: '✍️', category: 'Writing', url: '/blog/virtual-jaguar-3-0-0/' },
     { title: 'Virtual Jaguar — AI methodology case study', desc: 'Doom retraction, 105 headless probes, worktree-parallel agents, acid-test CI gate', section: 'cs-virtual-jaguar', icon: '🐆', category: 'AI-assisted dev' },
     { title: 'RetroArch Apple drivers', desc: 'CoreMIDI, CoreLocation, CoreAudio microphone drivers merged. AVFoundation camera driver credited by name upstream', section: 'projects', icon: '🔌', category: 'Open Source', url: 'https://github.com/libretro/RetroArch' },
-    { title: 'Jaguar 240p Test Suite', desc: '36 PRs in 10 days · 84% AI co-authored · Claude Code + Copilot + Qodo on bare-metal m68k Atari Jaguar', section: 'projects', icon: '📺', category: 'Projects', url: 'https://github.com/JoeMatt/atari_jaguar_240p_test_suite' },
+    { title: 'Jaguar 240p Test Suite', desc: '31 PRs in 9 days · Claude Code + Copilot + Qodo on bare-metal m68k Atari Jaguar', section: 'projects', icon: '📺', category: 'Projects', url: 'https://github.com/JoeMatt/atari_jaguar_240p_test_suite' },
     { title: '240p Test Suite — PAL pass PR', desc: 'Cross-cutting region switch on bare-metal Jaguar — PAL/NTSC, 50Hz timing, VDP register diagnostics', section: 'projects', icon: '🤖', category: 'AI-assisted dev', url: 'https://github.com/JoeMatt/atari_jaguar_240p_test_suite/pull/27' },
     { title: 'Jaguar smoke-test CI', desc: 'libretro virtualjaguar boots every PR ROM, uploads framebuffer as artifact, signature verifier', section: 'projects', icon: '🤖', category: 'AI-assisted dev', url: 'https://github.com/JoeMatt/atari_jaguar_240p_test_suite/blob/main/.github/workflows/build.yml' },
-    { title: 'iCube', desc: 'GameCube/Wii emulator iOS, JIT-less Dolphin, Apple Silicon, Metal shaders', section: 'projects', icon: '🟣', category: 'Projects', url: 'https://icube-emu.com' },
-    { title: 'iFly', desc: 'Dreamcast emulator iOS, JIT-less interpreter, Apple Silicon, Metal, MFi', section: 'projects', icon: '🔵', category: 'Projects', url: 'https://ifly-emu.com' },
+    { title: 'iCube', desc: 'GameCube/Wii emulator for iPhone, iPad, Apple TV · JIT-less Dolphin · App Store review, TestFlight now', section: 'projects', icon: '🟣', category: 'Projects', url: 'https://icube-emu.com' },
+    { title: 'iFly', desc: 'Dreamcast, NAOMI, Atomiswave emulator for iPhone, iPad, Apple TV · JIT-free · Apple Watch VMU · App Store review', section: 'projects', icon: '🔵', category: 'Projects', url: 'https://ifly-emu.com' },
+    { title: 'Emulator Content Server', desc: 'Headless library server for ROMs, saves, artwork and BIOS shared by Provenance, iCube and iFly', section: 'projects', icon: '🗄️', category: 'Projects', url: 'https://provenance-emu.com/emulator-content-server/' },
+    { title: 'Drobo DriverKit', desc: 'DriverKit driver + dashboard for the Drobo 8D on Apple silicon, no kext', section: 'projects', icon: '💽', category: 'Mac storage', url: '/drobo-driverkit/' },
+    { title: 'USBSmart', desc: 'SMART data for SATA drives in USB docks on Apple silicon', section: 'projects', icon: '🩺', category: 'Mac storage', url: '/usbsmart/' },
+    { title: 'Drive Manager', desc: 'macOS dashboard for external drives: ports, hubs, volumes, speed, verified copies', section: 'projects', icon: '🗂️', category: 'Mac storage', url: '/DriveManager/' },
+    { title: 'DriveLink', desc: 'Swift package: Bonjour discovery, pairing and encrypted channel shared by the storage apps', section: 'projects', icon: '🔗', category: 'Mac storage', url: 'https://github.com/JoeMatt/drivelink' },
     // Skills
     { title: 'Swift', desc: 'Programming language — 5/5', section: 'skills', icon: '⌨️', category: 'Skills' },
     { title: 'Objective-C', desc: 'Programming language — 5/5', section: 'skills', icon: '⌨️', category: 'Skills' },
