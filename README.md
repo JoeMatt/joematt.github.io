@@ -1,5 +1,12 @@
 # joemattiello.dev
 
+[![Pages deploy](https://github.com/JoeMatt/joematt.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/JoeMatt/joematt.github.io/actions/workflows/pages.yml)
+[![Site Audit](https://github.com/JoeMatt/joematt.github.io/actions/workflows/site-audit.yml/badge.svg)](https://github.com/JoeMatt/joematt.github.io/actions/workflows/site-audit.yml)
+[![License](https://img.shields.io/github/license/JoeMatt/joematt.github.io)](LICENSE.md)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-57606a?logo=github)](https://github.com/JoeMatt/joematt.github.io/discussions)
+
+## Extensions
+
 Source for my [portfolio and engineering blog](https://joemattiello.dev/). The project directory links to the apps I work on and their repositories. The blog covers the work behind those releases.
 
 ## Preview the site
