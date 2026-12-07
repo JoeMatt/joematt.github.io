@@ -5,6 +5,13 @@ on:
     branches:
       - master
 
+  schedule:
+    - cron: '27 6 * * 1'
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -13,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Refresh public project directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ruby scripts/project-directory.rb
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4

@@ -1,0 +1,27 @@
+# Run ruby scripts/project-directory.rb to refresh the menu and GitHub snapshot.
+# Each group appears in the Projects menu. Supply a website, a public repo, or both.
+Emulators:
+  - {name: Provenance, repo: Provenance-Emu/Provenance, website: "https://provenance-emu.com", tags: [iOS, tvOS, macOS, multi-system]}
+  - {name: iCube, repo: Provenance-Emu/iCube, website: "https://icube-emu.com", description: GameCube and Wii emulator for Apple devices., tags: [GameCube, Wii, Metal]}
+  - {name: iFly, repo: JoeMatt/iFly-releases, website: "https://ifly-emu.com", description: Dreamcast emulator for Apple devices., tags: [Dreamcast, Metal]}
+  - {name: Virtual Jaguar, repo: libretro/virtualjaguar-libretro, website: "https://jaguar.provenance-emu.com/app.html", tags: [Atari Jaguar, libretro]}
+Storage & drivers:
+  - {name: Drobo DriverKit, repo: JoeMatt/drobo-driverkit, website: /drobo-driverkit/, tags: [macOS, Thunderbolt]}
+  - {name: USBSmart, repo: JoeMatt/usbsmart, website: /usbsmart/, tags: [macOS, SMART, USB]}
+  - {name: DriveManager, repo: JoeMatt/DriveManager, tags: [macOS], note: Project page coming soon}
+Apps & servers:
+  - {name: SideStore, repo: SideStore/SideStore, website: "https://sidestore.io", tags: [admin, sideloading]}
+  - {name: Emulator Content Server, repo: Provenance-Emu/emulator-content-server, website: "https://provenance-emu.com/emulator-content-server/", tags: [self-hosted, ROM library]}
+Swift libraries:
+  - {name: RxReachability, repo: RxSwiftCommunity/RxReachability, tags: [admin, networking, RxSwift]}
+  - {name: RxRealm, repo: RxSwiftCommunity/RxRealm, tags: [admin, database, RxSwift]}
+  - {name: Hero Transitions, repo: HeroTransitions/Hero, tags: [animation, UIKit]}
+Other projects:
+  - {repo: JoeMatt/atari_jaguar_240p_test_suite}
+  - {repo: libretro/RetroArch}
+  - {repo: utmapp/UTM}
+  - {repo: CoreOffice/XMLCoder}
+  - {repo: gonetz/GLideN64}
+  - {repo: mupen64plus/mupen64plus-core}
+  - {repo: flyinghead/flycast}
+  - {repo: mono/mono}

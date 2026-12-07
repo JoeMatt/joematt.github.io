@@ -2407,6 +2407,8 @@
     </script>
 
     -->
+<link rel="stylesheet" href="/catalog/directory.css">
+    <script defer src="/catalog/directory.js"></script>
 </head>
 <body>
 
@@ -2415,7 +2417,13 @@
     <div class="nav-logo">joe<span>@</span>mattiello <span>~$</span></div>
     <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://jaguar.provenance-emu.com/app.html">Virtual Jaguar</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="/drobo-driverkit/">Drobo DriverKit</a><a href="/usbsmart/">USBSmart</a><a href="https://github.com/JoeMatt/DriveManager">DriveManager</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="#projects">Featured projects</a><a href="#opensource">Search all repositories →</a></footer>
+        </div></details></li>
         <li><a href="#impact">Impact</a></li>
         <li><a href="/consulting/">Hire</a></li>
         <li><a href="/ai/">AI</a></li>
@@ -2572,22 +2580,22 @@
         <!-- Provenance -->
         <div class="project-card featured reveal">
             <div>
-                <div class="project-icon" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2);"><img src="https://provenance-emu.com/images/icons/icon.512x512.png" alt="Provenance" loading="lazy" width="56" height="56"></div>
+                <div class="project-icon" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2);"><img src="/img/previews/provenance-icon.webp" alt="Provenance" loading="lazy" width="56" height="56"></div>
                 <span class="project-tag tag-creator">Creator &amp; PM</span>
                 <h3>Provenance <span style="font-size:0.7rem;color:var(--accent-green);font-family:var(--font-mono);vertical-align:middle;margin-left:0.4rem">6.3k ⭐ · App Store</span></h3>
                 <p>The most popular open-source multi-system emulator for iOS, tvOS, and macOS. Now on the App Store. 388k+ downloads, 50+ supported console systems. Full SwiftUI interface with iCloud Sync, Spotlight, QuickLook, FileProvider, and Siri integration. Its Jaguar core shipped the first cross-platform open-source Jaguar CD emulation in v3.0.0; pulling that update into Provenance itself is next.</p>
                 <div class="project-links">
                     <a href="https://provenance-emu.com" target="_blank" rel="noopener">🌐 Website
-                        <div class="link-preview"><img src="https://provenance-emu.com/images/mobile.png" alt="Provenance on iOS" loading="lazy" width="300" height="200"><div class="link-preview-label">provenance-emu.com</div></div>
+                        <div class="link-preview"><img src="/img/previews/provenance-library.webp" alt="Provenance on iOS" loading="lazy" width="300" height="200"><div class="link-preview-label">provenance-emu.com</div></div>
                     </a>
                     <a href="https://provenance-emu.com/skins" target="_blank" rel="noopener">🎨 Skins Gallery
-                        <div class="link-preview"><img src="https://provenance-emu.com/images/icons/icon.512x512.png" alt="Provenance Skins" loading="lazy" width="300" height="200"><div class="link-preview-label">provenance-emu.com/skins</div></div>
+                        <div class="link-preview"><img src="/img/previews/provenance-icon.webp" alt="Provenance Skins" loading="lazy" width="300" height="200"><div class="link-preview-label">provenance-emu.com/skins</div></div>
                     </a>
                     <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">↗ GitHub
-                        <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/37421993?v=4" alt="Provenance-Emu org" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/Provenance-Emu/Provenance · 6.3k ⭐</div></div>
+                        <div class="link-preview"><img src="/img/previews/provenance-emu.webp" alt="Provenance-Emu org" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/Provenance-Emu/Provenance · 6.3k ⭐</div></div>
                     </a>
                     <a href="https://wiki.provenance-emu.com" target="_blank" rel="noopener">📖 Wiki
-                        <div class="link-preview"><img src="https://wiki.provenance-emu.com/~gitbook/image?url=https%3A%2F%2F2023841110-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F-LcssjTrcP7HWLfsYZCJ%252Fsocialpreview%252FaKKeBHCZKJ0ew5HSMm06%252Fhome-banner.webp%3Falt%3Dmedia%26token%3Def70ecb1-ea22-476d-a454-3f1f430d7821&amp;width=1200&amp;height=630&amp;sign=ab51f676&amp;sv=2" alt="Provenance Wiki" loading="lazy" width="300" height="200"><div class="link-preview-label">wiki.provenance-emu.com</div></div>
+                        <div class="link-preview"><img src="/img/previews/provenance-wiki.webp" alt="Provenance Wiki" loading="lazy" width="300" height="200"><div class="link-preview-label">wiki.provenance-emu.com</div></div>
                     </a>
                 </div>
             </div>
@@ -2595,15 +2603,15 @@
                 <div class="project-links" style="flex-direction:column;gap:0.75rem">
                     <a href="https://icube-emu.com" target="_blank" rel="noopener" style="padding:0.6rem 1rem">
                         🟣 <strong style="color:var(--text-primary)">iCube</strong> — GameCube/Wii emulator for iOS. JIT-less optimized interpreter for Apple Silicon.
-                        <div class="link-preview"><img src="https://icube-emu.com/_next/static/media/iphone1-library.ef84696b.jpg" alt="iCube on iOS" loading="lazy" width="300" height="200"><div class="link-preview-label">icube-emu.com</div></div>
+                        <div class="link-preview"><img src="/img/previews/icube-gameplay.webp" alt="SuperTux Wii running on iPad in iCube" loading="lazy" width="300" height="200"><div class="link-preview-label">icube-emu.com</div></div>
                     </a>
                     <a href="https://ifly-emu.com" target="_blank" rel="noopener" style="padding:0.6rem 1rem">
                         🔵 <strong style="color:var(--text-primary)">iFly</strong> — Dreamcast emulator for iOS. JIT-less GPU/CPU interpreter for Apple Silicon.
-                        <div class="link-preview"><img src="https://ifly-emu.com/icon-512.png" alt="iFly app icon" loading="lazy" width="300" height="200"><div class="link-preview-label">ifly-emu.com</div></div>
+                        <div class="link-preview"><img src="/img/previews/ifly-gameplay.webp" alt="Ridgeline running on iPad in iFly with touch controls and VMU" loading="lazy" width="300" height="200"><div class="link-preview-label">ifly-emu.com</div></div>
                     </a>
                     <a href="https://www.youtube.com/watch?v=OqKeJYLRwJI" target="_blank" rel="noopener" style="padding:0.6rem 1rem">
                         ▶️ <strong style="color:var(--text-primary)">YouTube</strong> — "Mastering Retro Gaming on Your iPhone" (58k+ views)
-                        <div class="link-preview"><img src="https://i.ytimg.com/vi/OqKeJYLRwJI/hqdefault.jpg" alt="Provenance iOS Guide" loading="lazy" width="300" height="200"><div class="link-preview-label">youtube.com · Techjunkie Aman</div></div>
+                        <div class="link-preview"><img src="/img/previews/provenance-guide.webp" alt="Provenance iOS Guide" loading="lazy" width="300" height="200"><div class="link-preview-label">youtube.com · Techjunkie Aman</div></div>
                     </a>
                 </div>
             </div>
@@ -2639,13 +2647,13 @@
 
         <!-- iCube -->
         <div class="project-card reveal">
-            <div class="project-icon" style="background:rgba(128,90,213,0.1);border:1px solid rgba(128,90,213,0.2);"><img src="https://icube-emu.com/icon-1024.png" alt="iCube" loading="lazy" width="48" height="48"></div>
+            <div class="project-icon" style="background:rgba(128,90,213,0.1);border:1px solid rgba(128,90,213,0.2);"><img src="/img/previews/icube.webp" alt="iCube" loading="lazy" width="48" height="48"></div>
             <span class="project-tag tag-hiatus">Coming soon</span>
             <h3>iCube</h3>
             <p>GameCube &amp; Wii emulator for iOS and tvOS. JIT-less Dolphin fork with optimized CPU/GPU interpreter code purpose-built for Apple Silicon. Metal shaders.</p>
             <div class="project-links">
                 <a href="https://icube-emu.com" target="_blank" rel="noopener">🌐 Website
-                    <div class="link-preview"><img src="https://icube-emu.com/_next/static/media/iphone1-library.ef84696b.jpg" alt="iCube on iOS" loading="lazy" width="300" height="200"><div class="link-preview-label">icube-emu.com</div></div>
+                    <div class="link-preview"><img src="/img/previews/icube-gameplay.webp" alt="SuperTux Wii running on iPad in iCube" loading="lazy" width="300" height="200"><div class="link-preview-label">icube-emu.com</div></div>
                 </a>
                 <a href="https://provenance-emu.itch.io/icube" target="_blank" rel="noopener">🕹️ itch.io</a>
             </div>
@@ -2653,13 +2661,13 @@
 
         <!-- iFly -->
         <div class="project-card reveal">
-            <div class="project-icon" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);"><img src="https://ifly-emu.com/icon-512.png" alt="iFly" loading="lazy" width="48" height="48"></div>
+            <div class="project-icon" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);"><img src="/img/previews/ifly.webp" alt="iFly" loading="lazy" width="48" height="48"></div>
             <span class="project-tag tag-hiatus">Coming soon</span>
             <h3>iFly</h3>
             <p>Dreamcast emulator for iOS and tvOS. JIT-less GPU/CPU interpreter optimized for Apple Silicon. Metal shaders, MFi controller support, save states, automatic cheat downloads.</p>
             <div class="project-links">
                 <a href="https://ifly-emu.com" target="_blank" rel="noopener">🌐 Website
-                    <div class="link-preview"><img src="https://ifly-emu.com/icon-512.png" alt="iFly app icon" loading="lazy" width="300" height="200"><div class="link-preview-label">ifly-emu.com</div></div>
+                    <div class="link-preview"><img src="/img/previews/ifly-gameplay.webp" alt="Ridgeline running on iPad in iFly with touch controls and VMU" loading="lazy" width="300" height="200"><div class="link-preview-label">ifly-emu.com</div></div>
                 </a>
                 <a href="https://provenance.itch.io/ifly" target="_blank" rel="noopener">🕹️ itch.io</a>
             </div>
@@ -3236,88 +3244,77 @@
 
 <!-- Open Source -->
 <section id="opensource">
-    <div class="reveal">
-        <div class="section-label">Open Source</div>
-        <h2 class="section-title">Community contributions</h2>
-        <p class="section-desc">I maintain libraries with tens of thousands of stars, write drivers for RetroArch, and contribute to projects I use every day.</p>
+    <div class="section-label">Open Source</div>
+    <h2 class="section-title">Project directory</h2>
+    <div id="repo-directory" hidden>
+        <p id="repo-summary" class="section-desc"></p>
+        <div class="repo-controls">
+            <label>Search repositories<input type="search" id="repo-query" placeholder="Name, description, or tag"></label>
+            <label>Project type<select id="repo-group"><option value="">All types</option></select></label>
+            <label>Language<select id="repo-language"><option value="">All languages</option></select></label>
+            <label>Sort by<select id="repo-sort"><option value="featured">Featured first</option><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="updated">Recently updated</option></select></label>
+        </div>
+        <p id="repo-count" role="status"></p>
+        <div id="repo-results"></div>
+        <button id="repo-more" type="button">Show more repositories</button>
     </div>
+    <p id="repo-fallback">Browse repositories on <a href="https://github.com/JoeMatt">JoeMatt’s GitHub</a> and in the <a href="https://github.com/orgs/Provenance-Emu/repositories">Provenance organization</a>.</p>
+    <h3 class="contributions-heading">Community contributions</h3>
     <div class="oss-grid">
         <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>RetroArch</h4>
             <p>Authored Apple platform drivers: camera (AVFoundation), microphone, CoreMIDI, and WiFi — all merged to mainline iOS/macOS/tvOS builds</p>
-            <div class="link-preview"><img src="https://www.retroarch.com/images/logo.png" alt="RetroArch" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/libretro/RetroArch</div></div>
+            <div class="link-preview"><img src="/img/previews/retroarch.webp" alt="RetroArch" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/libretro/RetroArch</div></div>
         </a>
         <a href="https://getutm.app/" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>UTM</h4>
             <p>Virtual machine host for iOS/macOS</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/49966544?v=4" alt="UTM" loading="lazy" width="300" height="200"><div class="link-preview-label">getutm.app</div></div>
+            <div class="link-preview"><img src="/img/previews/utmapp.webp" alt="UTM" loading="lazy" width="300" height="200"><div class="link-preview-label">getutm.app</div></div>
         </a>
         <a href="https://github.com/HeroTransitions/Hero" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>Hero Transitions</h4>
             <p>Maintained custom view controller transition library for Swift</p>
-            <div class="link-preview"><img src="https://raw.githubusercontent.com/HeroTransitions/Hero/develop/Resources/Hero.png" alt="Hero" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/HeroTransitions/Hero · 22k+ ⭐</div></div>
+            <div class="link-preview"><img src="/img/previews/hero.webp" alt="Hero" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/HeroTransitions/Hero · 22k+ ⭐</div></div>
         </a>
         <a href="https://github.com/RxSwiftCommunity/RxRealm" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>RxSwift Community</h4>
             <p>Maintainer of RxRealm &amp; RxReachability</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/15903991?v=4" alt="RxSwift Community" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/RxSwiftCommunity/RxRealm · 1.1k+ ⭐</div></div>
+            <div class="link-preview"><img src="/img/previews/rxswiftcommunity.webp" alt="RxSwift Community" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/RxSwiftCommunity/RxRealm · 1.1k+ ⭐</div></div>
         </a>
         <a href="https://github.com/CoreOffice/XMLCoder" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>XMLCoder</h4>
             <p>Significant PRs — attributed intrinsic value coding, dynamic node encoding</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/65599322?v=4" alt="CoreOffice" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/CoreOffice/XMLCoder</div></div>
+            <div class="link-preview"><img src="/img/previews/coreoffice.webp" alt="CoreOffice" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/CoreOffice/XMLCoder</div></div>
         </a>
         <a href="https://www.mono-project.com/" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>Mono / Xamarin</h4>
             <p>Authored CoreMIDI, CoreAudio, and Foundation C# wrappers for MonoMac</p>
-            <div class="link-preview"><img src="https://www.mono-project.com/images/mono-gorilla.svg" alt="Mono" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mono/mono</div></div>
+            <div class="link-preview"><img src="/img/previews/mono.webp" alt="Mono" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mono/mono</div></div>
         </a>
         <a href="https://github.com/gonetz/GLideN64" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>GLideN64</h4>
             <p>Open-source N64 graphics plugin contributions</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/6205049?v=4" alt="mupen64plus org" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/gonetz/GLideN64</div></div>
+            <div class="link-preview"><img src="/img/previews/gliden64.webp" alt="GLideN64" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/gonetz/GLideN64</div></div>
         </a>
         <a href="https://github.com/SideStore/SideStore" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>SideStore</h4>
-            <p>21 merged PRs. Rust build integration, error handling, settings, pairing. Org member</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/105070799?v=4" alt="SideStore" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/SideStore/SideStore · 5.3k+ ⭐</div></div>
+            <p>21 merged PRs. Rust build integration, error handling, settings, pairing. SideStore admin</p>
+            <div class="link-preview"><img src="/img/previews/sidestore.webp" alt="SideStore" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/SideStore/SideStore · 5.3k+ ⭐</div></div>
         </a>
         <a href="https://github.com/mupen64plus/mupen64plus-core" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>mupen64plus</h4>
             <p>Buffer overflow fix in core, removed system() calls for iOS/tvOS compatibility</p>
-            <div class="link-preview"><img src="https://avatars.githubusercontent.com/u/6205049?v=4" alt="mupen64plus" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mupen64plus/mupen64plus-core</div></div>
+            <div class="link-preview"><img src="/img/previews/mupen64plus.webp" alt="mupen64plus" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/mupen64plus/mupen64plus-core</div></div>
         </a>
         <a href="https://github.com/flyinghead/flycast" target="_blank" rel="noopener" class="oss-item reveal">
             <h4>Flycast (Dreamcast)</h4>
             <p>Metal renderer fixes, Vulkan portability, audio drift fixes (4 open PRs)</p>
-            <div class="link-preview"><img src="https://raw.githubusercontent.com/flyinghead/flycast/master/shell/linux/flycast.png" alt="Flycast" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/flyinghead/flycast</div></div>
+            <div class="link-preview"><img src="/img/previews/flycast.webp" alt="Flycast" loading="lazy" width="300" height="200"><div class="link-preview-label">github.com/flyinghead/flycast</div></div>
         </a>
     </div>
 
-    <!-- Live GitHub stats block -->
-    <div class="gh-stats reveal">
-        <div class="gh-stats-header">
-            <div class="section-label" style="text-align:center;">Live · refreshed daily</div>
-            <h3 class="gh-stats-title">What GitHub looks like right now</h3>
-        </div>
-        <div class="gh-stats-grid">
-            <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="gh-stats-card">
-                <img src="https://github-readme-stats.vercel.app/api?username=JoeMatt&amp;theme=dark&amp;hide_border=true&amp;include_all_commits=true&amp;count_private=false&amp;bg_color=11141a&amp;title_color=00e599&amp;text_color=e4e6ea&amp;icon_color=00e599&amp;ring_color=00c2ff" alt="JoeMatt GitHub stats" loading="lazy">
-            </a>
-            <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="gh-stats-card">
-                <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=JoeMatt&amp;layout=compact&amp;theme=dark&amp;hide_border=true&amp;bg_color=11141a&amp;title_color=00e599&amp;text_color=e4e6ea&amp;langs_count=8" alt="JoeMatt top languages" loading="lazy">
-            </a>
-        </div>
-        <div class="gh-stars-chart">
-            <h4 class="gh-stars-title">Provenance EMU — 13 years of star history</h4>
-            <a href="https://star-history.com/#Provenance-Emu/Provenance&amp;Date" target="_blank" rel="noopener">
-                <img src="https://api.star-history.com/svg?repos=Provenance-Emu/Provenance&amp;type=Date&amp;theme=dark" alt="Provenance EMU star history chart" loading="lazy">
-            </a>
-        </div>
-    </div>
-
     <div class="oss-more reveal">
-        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener">View all on GitHub →</a>
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener">View all on GitHub →</a> · <a href="https://star-history.com/#Provenance-Emu/Provenance&amp;Date">Provenance star history →</a>
     </div>
 </section>
 
@@ -4038,7 +4035,7 @@ const searchIndex = [
     { title: 'Hero Transitions', desc: 'Custom view controller transitions in Swift', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/HeroTransitions/Hero' },
     { title: 'RxSwift Community', desc: 'Maintainer of RxRealm & RxReachability', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/RxSwiftCommunity/RxRealm' },
     { title: 'XMLCoder', desc: 'Attributed intrinsic value coding, dynamic node encoding', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/CoreOffice/XMLCoder' },
-    { title: 'SideStore', desc: '21 merged PRs — Rust build, error handling, pairing, settings. Org member', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/SideStore/SideStore' },
+    { title: 'SideStore', desc: '21 merged PRs — Rust build, error handling, pairing, settings. SideStore admin', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/SideStore/SideStore' },
     { title: 'mupen64plus', desc: 'Buffer overflow fix, iOS/tvOS compatibility', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://github.com/mupen64plus/mupen64plus-core' },
     { title: 'Mono / Xamarin', desc: 'CoreMIDI, CoreAudio C# wrappers for MonoMac', section: 'opensource', icon: '🌐', category: 'Open Source', url: 'https://www.mono-project.com/' },
     // Beyond Code
@@ -4179,20 +4176,23 @@ __idle(() => {
     document.querySelectorAll('.link-preview').forEach(preview => {
         const parent = preview.parentElement;
         document.body.appendChild(preview);
-        parent.addEventListener('mouseenter', () => {
+        function showPreview() {
             const rect = parent.getBoundingClientRect();
             const pw = 300;
             let left = rect.left + rect.width / 2 - pw / 2;
             if (left < 8) left = 8;
             if (left + pw > window.innerWidth - 8) left = window.innerWidth - pw - 8;
             preview.style.left = left + 'px';
-            preview.style.bottom = (window.innerHeight - rect.top + 8) + 'px';
-            preview.style.top = 'auto';
             preview.classList.add('visible');
-        });
-        parent.addEventListener('mouseleave', () => {
-            preview.classList.remove('visible');
-        });
+            const above = rect.top > preview.offsetHeight + 8;
+            preview.style.bottom = above ? (window.innerHeight - rect.top + 8) + 'px' : 'auto';
+            preview.style.top = above ? 'auto' : (rect.bottom + 8) + 'px';
+        }
+        const hidePreview = () => preview.classList.remove('visible');
+        parent.addEventListener('mouseenter', showPreview);
+        parent.addEventListener('mouseleave', hidePreview);
+        parent.addEventListener('focus', showPreview);
+        parent.addEventListener('blur', hidePreview);
     });
 });
 
