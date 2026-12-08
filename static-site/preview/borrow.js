@@ -51,6 +51,7 @@ export async function loadHome() {
         const heading = el.querySelector('h2') || doc.querySelector(`#drawer-${id} .drawer-title`);
         titles[id] = (heading?.textContent || id).trim().replace(/\s+/g, ' ');
     }
+    if (!Object.keys(sections).length) throw new Error('Homepage has none of the expected sections');
     const nav = take('nav#nav');
     if (nav) {
         nav.querySelector('#searchTrigger')?.remove();
@@ -129,7 +130,8 @@ export function addBadge(current) {
 
 let catalogLoaded = false;
 export function loadCatalog() {
-    if (catalogLoaded || !document.querySelector('#repo-results')) return;
+    // directory.js needs both the repo controls and the nav's project menu.
+    if (catalogLoaded || !document.querySelector('#repo-results') || !document.querySelector('#project-menu')) return;
     catalogLoaded = true;
     const css = document.createElement('link');
     css.rel = 'stylesheet';
