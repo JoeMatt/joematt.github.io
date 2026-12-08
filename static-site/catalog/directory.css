@@ -1,7 +1,17 @@
 #project-menu summary {
-    cursor: pointer; font: .75rem/1.6 var(--font-mono); text-transform: uppercase;
-    letter-spacing: .08em; color: var(--text-secondary);
+    display: inline-flex; align-items: center; gap: .35em; list-style: none;
+    cursor: pointer; font: .75rem/normal var(--font-mono); text-transform: uppercase;
+    letter-spacing: .08em; color: var(--text-secondary); transition: color .3s;
 }
+#project-menu summary::-webkit-details-marker { display: none; }
+#project-menu summary::marker { content: ''; }
+#project-menu summary::after {
+    content: ''; width: .35em; height: .35em; margin-top: -.2em;
+    border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: rotate(45deg); transition: transform .2s;
+}
+#project-menu[open] summary::after { transform: rotate(-135deg); margin-top: .15em; }
+.nav-links { align-items: center; }
 #project-menu[open] summary, #project-menu summary:hover { color: var(--accent-green); }
 .project-menu-panel {
     position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
@@ -45,3 +55,14 @@
     .project-menu-panel { position: static; transform: none; width: 100%; box-shadow: none; margin-top: .5rem; }
     .project-menu-groups { grid-template-columns: repeat(2, 1fr); }
 }
+.repo-head { display: flex; align-items: center; gap: .75rem; }
+.repo-icon {
+    flex: none; width: 40px; height: 40px; border-radius: .55rem; object-fit: cover;
+    background: var(--bg-primary, #0d0f12); border: 1px solid var(--border-subtle);
+}
+.repo-tags .repo-lang { display: inline-flex; align-items: center; gap: .35rem; color: var(--text-primary); }
+.repo-tags .repo-lang::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--lang); }
+.repo-tags span:not(.repo-lang) { color: var(--accent-cyan, #00c2ff); border-color: transparent; background: rgba(0,194,255,.07); }
+.project-menu-panel .menu-wikis { margin-left: auto; display: flex; gap: .9rem; align-items: center; color: var(--text-muted); font-size: .72rem; }
+.project-menu-panel footer a { display: inline; padding: 0; }
+@media (max-width: 1100px) { .project-menu-panel footer { flex-wrap: wrap; } .project-menu-panel .menu-wikis { margin-left: 0; flex-wrap: wrap; } }

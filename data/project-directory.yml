@@ -1,24 +1,24 @@
 # Run ruby scripts/project-directory.rb to refresh the menu and GitHub snapshot.
 # Each group appears in the Projects menu. Supply a website, a public repo, or both.
 Emulators:
-  - {name: Provenance, repo: Provenance-Emu/Provenance, website: "https://provenance-emu.com", tags: [iOS, tvOS, macOS, multi-system]}
-  - {name: iCube, repo: Provenance-Emu/iCube, website: "https://icube-emu.com", description: GameCube and Wii emulator for Apple devices., tags: [GameCube, Wii, Metal]}
-  - {name: iFly, repo: JoeMatt/iFly-releases, website: "https://ifly-emu.com", description: Dreamcast emulator for Apple devices., tags: [Dreamcast, Metal]}
+  - {name: Provenance, repo: Provenance-Emu/Provenance, icon: "/img/previews/provenance-icon.webp", website: "https://provenance-emu.com", tags: [iOS, tvOS, macOS, multi-system]}
+  - {name: iCube, repo: Provenance-Emu/iCube, icon: "/img/previews/icube.webp", website: "https://icube-emu.com", description: GameCube and Wii emulator for Apple devices., tags: [GameCube, Wii, Metal]}
+  - {name: iFly, repo: JoeMatt/iFly-releases, icon: "/img/previews/ifly.webp", website: "https://ifly-emu.com", description: Dreamcast emulator for Apple devices., tags: [Dreamcast, Metal]}
   - {name: Virtual Jaguar, repo: libretro/virtualjaguar-libretro, website: "https://jaguar.provenance-emu.com/app.html", tags: [Atari Jaguar, libretro]}
+  - {name: Jaguar 240p Test Suite, repo: JoeMatt/atari_jaguar_240p_test_suite, icon: "/img/logos/dir-jag240p.webp", tags: [Atari Jaguar, homebrew, test suite]}
 Storage & drivers:
-  - {name: Drobo DriverKit, repo: JoeMatt/drobo-driverkit, website: /drobo-driverkit/, tags: [macOS, Thunderbolt]}
-  - {name: USBSmart, repo: JoeMatt/usbsmart, website: /usbsmart/, tags: [macOS, SMART, USB]}
-  - {name: DriveManager, repo: JoeMatt/DriveManager, website: /DriveManager/, tags: [macOS]}
+  - {name: Drobo DriverKit, repo: JoeMatt/drobo-driverkit, icon: "/img/logos/dir-drobo.webp", website: "https://joemattiello.dev/drobo-driverkit/", tags: [macOS, Thunderbolt]}
+  - {name: USBSmart, repo: JoeMatt/usbsmart, icon: "/img/logos/dir-usbsmart.webp", website: "https://joemattiello.dev/usbsmart/", tags: [macOS, SMART, USB]}
+  - {name: DriveManager, repo: JoeMatt/DriveManager, icon: "/img/logos/dir-drivemanager.webp", website: "https://joemattiello.dev/DriveManager/", tags: [macOS]}
   - {name: DriveLink, repo: JoeMatt/drivelink, description: Swift package for discovering and pairing Macs on the local network for remote storage management., tags: [macOS, remote access, Bonjour, pairing, DriveManager, USBSmart, Drobo]}
 Apps & servers:
   - {name: SideStore, repo: SideStore/SideStore, website: "https://sidestore.io", tags: [admin, sideloading]}
-  - {name: Emulator Content Server, repo: Provenance-Emu/emulator-content-server, website: "https://provenance-emu.com/emulator-content-server/", tags: [self-hosted, ROM library]}
+  - {name: Emulator Content Server, repo: Provenance-Emu/emulator-content-server, icon: "/img/logos/oss-provenance-emu.webp", website: "https://provenance-emu.com/emulator-content-server/", tags: [self-hosted, ROM library]}
 Swift libraries:
   - {name: RxReachability, repo: RxSwiftCommunity/RxReachability, tags: [admin, networking, RxSwift]}
   - {name: RxRealm, repo: RxSwiftCommunity/RxRealm, tags: [admin, database, RxSwift]}
   - {name: Hero Transitions, repo: HeroTransitions/Hero, tags: [animation, UIKit]}
 Other projects:
-  - {repo: JoeMatt/atari_jaguar_240p_test_suite}
   - {repo: libretro/RetroArch}
   - {repo: utmapp/UTM}
   - {repo: CoreOffice/XMLCoder}
@@ -26,3 +26,15 @@ Other projects:
   - {repo: mupen64plus/mupen64plus-core}
   - {repo: flyinghead/flycast}
   - {repo: mono/mono}
+Music & early work:
+  - {repo: JoeMatt/BassStationIIMaxForLive, tags: [Max for Live, Ableton, synth, MIDI]}
+  - {repo: JoeMatt/Hawk800_Max4Live, tags: [Max for Live, Korg Poly-800, hardware mod]}
+  - {repo: JoeMatt/Max4Live, icon: "/img/shots/Max4Live.webp", tags: [Max for Live, Ableton]}
+  - {repo: JoeMatt/MaxSwift, tags: [Max, Swift, Cycling '74]}
+  - {repo: JoeMatt/CoreMidi_MaxforLive, tags: [Max for Live, CoreMIDI]}
+  - {repo: JoeMatt/beatportproToTraktor, tags: [DJ, Traktor, Beatport, ID3]}
+  - {repo: JoeMatt/slang-shaders-metal, tags: [RetroArch, shaders, Metal]}
+  - {repo: JoeMatt/Proposal, tags: [Game Boy Advance, bare metal, demoscene]}
+  - {repo: JoeMatt/XDelta.Swift, tags: [Swift, binary diff]}
+  - {repo: JoeMatt/iphreak, icon: "/img/shots/iphreak.webp", description: "2007 toolkit for the pre-SDK iPhone, built against reverse-engineered headers. Originally on Google Code.", tags: [iPhone, jailbreak, 2007]}
+  - {repo: JoeMatt/dm2usbmididriver, icon: "/img/shots/dm2usbmididriver.webp", tags: [MIDI, USB driver, Google Code]}

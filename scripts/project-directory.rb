@@ -23,7 +23,7 @@ def entry(group, project, repo)
   tags << 'archived' if repo['archived']
   {
     group: group, name: project['name'] || repo.fetch('name'),
-    repo: repo['full_name'], website: project['website'], note: project['note'],
+    repo: repo['full_name'], website: project['website'], note: project['note'], icon: project['icon'],
     description: project['description'] || repo['description'],
     language: repo['language'], stars: repo['stargazers_count'], forks: repo['forks_count'],
     updated: repo['pushed_at']&.slice(0, 10), tags: tags.uniq
@@ -47,7 +47,7 @@ extra = org.reject { |repo| known.include?(repo['full_name']) }.map do |repo|
   entry(group, {}, repo)
 end
 rows = featured + extra.sort_by { |p| p[:repo].downcase }
-menu = featured.reject { |p| p[:group] == 'Other projects' }.group_by { |p| p[:group] }.map do |group, projects|
+menu = featured.reject { |p| ['Other projects', 'Music & early work'].include?(p[:group]) }.group_by { |p| p[:group] }.map do |group, projects|
   links = projects.map do |project|
     url = project[:website] || "https://github.com/#{project.fetch(:repo)}"
     %(<a href="#{CGI.escapeHTML(url)}">#{CGI.escapeHTML(project[:name])}</a>)
