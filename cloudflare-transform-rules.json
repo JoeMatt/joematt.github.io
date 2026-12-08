@@ -38,7 +38,7 @@
         },
         "Content-Security-Policy": {
           "operation": "set",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
         }
       }
     }
@@ -85,20 +85,20 @@
             },
             "Content-Security-Policy": {
               "operation": "set",
-              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
             }
           }
         }
       },
       {
         "action": "rewrite",
-        "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/status/\"))",
+        "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/preview/\") or starts_with(http.request.uri.path, \"/status/\"))",
         "description": "Strict CSP for paths served from this repo (no 'unsafe-inline' scripts)",
         "action_parameters": {
           "headers": {
             "Content-Security-Policy": {
               "operation": "set",
-              "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+              "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
             }
           }
         }
@@ -147,20 +147,20 @@
               },
               "Content-Security-Policy": {
                 "operation": "set",
-                "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+                "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
               }
             }
           }
         },
         {
           "action": "rewrite",
-          "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/status/\"))",
+          "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/preview/\") or starts_with(http.request.uri.path, \"/status/\"))",
           "description": "Strict CSP for paths served from this repo (no 'unsafe-inline' scripts)",
           "action_parameters": {
             "headers": {
               "Content-Security-Policy": {
                 "operation": "set",
-                "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+                "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
               }
             }
           }
@@ -171,12 +171,12 @@
   "strict_rule": {
     "action": "rewrite",
     "description": "Strict CSP for paths served from this repo (no 'unsafe-inline' scripts)",
-    "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/status/\"))",
+    "expression": "((http.host eq \"joemattiello.dev\") or (http.host eq \"www.joemattiello.dev\")) and (http.request.uri.path eq \"/\" or http.request.uri.path eq \"/index.html\" or starts_with(http.request.uri.path, \"/ai/\") or starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/catalog/\") or starts_with(http.request.uri.path, \"/consulting/\") or starts_with(http.request.uri.path, \"/fonts/\") or starts_with(http.request.uri.path, \"/img/\") or starts_with(http.request.uri.path, \"/js/\") or starts_with(http.request.uri.path, \"/looking-for/\") or starts_with(http.request.uri.path, \"/preview/\") or starts_with(http.request.uri.path, \"/status/\"))",
     "action_parameters": {
       "headers": {
         "Content-Security-Policy": {
           "operation": "set",
-          "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
         }
       }
     }
