@@ -1,30 +1,30 @@
 {
-  "last_updated": "2026-12-07T09:57:02Z",
-  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/47795037293",
+  "last_updated": "2026-12-08T01:24:57Z",
+  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/47961168969",
   "html_check": {
-    "passed": false,
-    "error_count": 13
+    "passed": true,
+    "error_count": 0
   },
   "lighthouse": {
-    "performance": 95,
+    "performance": 81,
     "accessibility": 94,
     "best_practices": 100,
     "seo": 100,
-    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796637413923-80316.report.html"
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796692633810-56558.report.html"
   },
   "observatory": {
     "grade": "C",
     "score": 50
   },
   "ssl": {
-    "grade": "B"
+    "grade": "N/A"
   },
   "oss_impact": {
     "total_stars": 28936,
-    "total_prs_merged": 2107,
+    "total_prs_merged": 2181,
     "total_contributors": 83,
     "provenance_stars": 6432,
-    "provenance_downloads": 418019,
+    "provenance_downloads": 418364,
     "discord_members": 9373
   },
   "ai_pipeline": {
