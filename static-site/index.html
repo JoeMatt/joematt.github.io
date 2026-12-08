@@ -2433,7 +2433,8 @@
 
         /* ===== RESUME-FIRST LAYOUT =====
            The terminal resume shares the hero, an at-a-glance grid sums up
-           the page, and every section sits in a drawer below it, open by default. */
+           the page, and every section sits in a drawer below it. home.js picks which
+           drawers start open for each kind of visitor. */
         .hero { min-height: 0; padding: 6.5rem 2rem 2.5rem; }
         .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; }
         .hero h1 { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; }
@@ -2497,6 +2498,10 @@
         .drawers { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem 6rem; }
         .drawers-title { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 0.75rem; }
         .drawers-title span { color: var(--accent-green); }
+        .drawers-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; white-space: nowrap; }
+        .drawers-title .drawers-for { color: var(--accent-cyan, #00c2ff); }
+        .drawers-all { margin-left: auto; font: inherit; font-size: 0.75rem; color: var(--text-muted); background: none; border: 1px solid var(--border-subtle); border-radius: 999px; padding: .2rem .7rem; cursor: pointer; }
+        .drawers-all:hover, .drawers-all:focus-visible { color: var(--accent-green); border-color: var(--accent-green); }
         .drawer { border-top: 1px solid var(--border-subtle); }
         .drawer:last-child { border-bottom: 1px solid var(--border-subtle); }
         .drawer > summary {
