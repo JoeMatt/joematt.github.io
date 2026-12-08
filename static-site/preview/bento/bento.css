@@ -1,0 +1,50 @@
+/* Layout A: the whole story as one grid of tiles. */
+.bento {
+    display: grid; gap: 1rem; max-width: 1280px; margin: 0 auto;
+    padding: 5.5rem 2rem 5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+}
+.bento > .glance-card, .bento-tile {
+    border-radius: 16px; min-width: 0;
+}
+.bento-tile {
+    background: var(--bg-card, #171b23); border: 1px solid var(--border-subtle, #222733);
+    padding: 1.4rem;
+}
+.bento > .glance-card.wide { grid-column: span 2; }
+.bento > .glance-card.tall { grid-row: span 2; }
+
+.bento-pitch { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; gap: .8rem; justify-content: center; }
+.bento-pitch.hero { padding: 1.6rem; min-height: 0; overflow: visible; }
+.bento .bento-pitch h1 { font-size: clamp(2rem, 3.4vw, 3rem); margin: 0; gap: .9rem; }
+.bento-pitch .hero-subtitle { margin: 0; }
+.bento-pitch .hero-cta-stack { margin-top: .4rem; }
+.bento-pillars { display: flex; flex-wrap: wrap; gap: .4rem; }
+.bento-pillars span {
+    font-family: var(--font-mono, monospace); font-size: .72rem; padding: .25rem .65rem; border-radius: 999px;
+    border: 1px solid rgba(0,229,153,.35); color: var(--accent-green, #00e599);
+}
+.bento-pillars span:nth-child(2) { border-color: rgba(0,194,255,.35); color: var(--accent-cyan, #00c2ff); }
+.bento-pillars span:nth-child(3) { border-color: rgba(240,160,48,.35); color: var(--accent-amber, #f0a030); }
+.bento-pillars span:nth-child(4) { border-color: rgba(255,64,136,.35); color: var(--accent-pink, #ff4088); }
+.bento-pillars span:nth-child(5) { border-color: rgba(228,230,234,.25); color: var(--text-primary, #e4e6ea); }
+
+.bento-label { font-family: var(--font-mono, monospace); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted, #555960); margin-bottom: .8rem; }
+.bento-employers { grid-column: span 2; }
+.bento-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; text-decoration: none; }
+.bento-logos img { height: 26px; width: auto; max-width: 120px; object-fit: contain; opacity: .85; position: static; }
+.bento-logos:hover img { opacity: 1; }
+
+.bento-quote { grid-column: span 2; display: flex; flex-direction: column; gap: .8rem; }
+.bento-quote .testimonial-card { background: none; border: 0; padding: 0; margin: 0; }
+.bento-more { font-family: var(--font-mono, monospace); font-size: .75rem; color: var(--accent-cyan, #00c2ff); text-decoration: none; margin-top: auto; }
+
+@media (max-width: 1000px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5rem 1rem 5rem; }
+    .bento > .glance-card.tall { grid-row: auto; }
+}
+@media (max-width: 640px) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .bento > *, .bento > .glance-card.wide, .bento-pitch, .bento-employers, .bento-quote { grid-column: auto; grid-row: auto; }
+}

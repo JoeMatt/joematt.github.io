@@ -1,0 +1,32 @@
+/* Layout B: a compact hero, then one tab of content at a time. */
+.tabs-hero.hero {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center;
+    max-width: 1200px; margin: 0 auto; padding: 6rem 2rem 1.5rem; min-height: 0;
+}
+.tabs-intro { display: flex; flex-direction: column; gap: .7rem; }
+.tabs-hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0; gap: .9rem; }
+.tabs-hero .hero-subtitle { margin: 0; }
+.tabs-pillars { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tabs-pillars span {
+    font-family: var(--font-mono, monospace); font-size: .72rem; padding: .25rem .65rem; border-radius: 999px;
+    border: 1px solid rgba(0,229,153,.35); color: var(--accent-green, #00e599);
+}
+.tabs-bar {
+    position: sticky; top: 58px; z-index: 900; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none;
+    max-width: 1200px; margin: 0 auto; padding: .35rem; border-radius: 12px;
+    background: rgba(17,20,26,.92); backdrop-filter: blur(14px); border: 1px solid var(--border-subtle, #222733);
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tabs-bar [role=tab] {
+    flex: 1 0 auto; padding: .6rem 1rem; border: 0; border-radius: 9px; background: none; cursor: pointer;
+    font-family: var(--font-mono, monospace); font-size: .78rem; color: var(--text-secondary, #8c919a);
+}
+.tabs-bar [role=tab]:hover { color: var(--text-primary, #e4e6ea); }
+.tabs-bar [role=tab][aria-selected=true] { background: var(--bg-card, #171b23); color: var(--accent-green, #00e599); }
+.tabs-panel > section { padding-top: 2.5rem; padding-bottom: 3rem; }
+.tabs-panel { padding-bottom: 4rem; }
+@media (max-width: 800px) {
+    .tabs-hero.hero { grid-template-columns: minmax(0, 1fr); padding: 5rem 1rem 1rem; gap: 1rem; }
+    .tabs-bar { margin: 0 .5rem; top: 56px; }
+    .tabs-bar [role=tab] { padding: .55rem .75rem; }
+}
