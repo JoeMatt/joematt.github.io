@@ -71,6 +71,74 @@ function openFromHash() {
     openFor(el);
     requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
 }
+// Which drawers start open depends on who's visiting. ?for=hire|oss|consulting|all
+// picks a view outright; otherwise the referrer decides, then the visitor's own
+// last choice wins. The HTML ships every drawer open, so no-JS readers see it all.
+const drawers = [...document.querySelectorAll('details.drawer')];
+const drawerViews = {
+    default: ['impact', 'projects', 'experience', 'testimonials'],
+    hire: ['impact', 'experience', 'testimonials', 'about', 'skills', 'education'],
+    oss: ['projects', 'opensource', 'press', 'testimonials'],
+    consulting: ['impact', 'testimonials', 'experience', 'faq'],
+};
+function viewFromReferrer() {
+    let host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+    const utm = new URLSearchParams(location.search).get('utm_source') || '';
+    const hay = host + ' ' + utm.toLowerCase();
+    if (/linkedin|indeed|greenhouse|lever\.co|ashbyhq|wellfound|workable|glassdoor|resume/.test(hay)) return 'hire';
+    if (/buymeacoffee|github|patreon|opencollective|provenance-emu|icube-emu|ifly-emu|emuskins|reddit|libretro/.test(hay)) return 'oss';
+    return null;
+}
+const DRAWER_KEY = 'jm-drawers';
+function savedDrawers() {
+    try { return JSON.parse(localStorage.getItem(DRAWER_KEY)); } catch (e) { return null; }
+}
+function saveDrawers() {
+    try { localStorage.setItem(DRAWER_KEY, JSON.stringify(Object.fromEntries(drawers.map(d => [d.id, d.open])))); } catch (e) {}
+}
+const forParam = (new URLSearchParams(location.search).get('for') || '').toLowerCase();
+const saved = savedDrawers();
+let drawerView = null;
+if (forParam === 'all') drawers.forEach(d => { d.open = true; });
+else if (drawerViews[forParam]) drawerView = forParam;
+else if (saved) drawers.forEach(d => { if (d.id in saved) d.open = !!saved[d.id]; });
+else drawerView = viewFromReferrer() || 'default';
+if (drawerView) {
+    const wanted = new Set(drawerViews[drawerView].map(k => 'drawer-' + k));
+    drawers.forEach(d => { d.open = wanted.has(d.id); });
+}
+
+// "$ ls ~/joe --long" shows the active view and gets an expand/collapse-all toggle.
+const drawersTitle = document.querySelector('.drawers-title');
+if (drawersTitle && drawers.length) {
+    if (drawerView && drawerView !== 'default') {
+        const flag = document.createElement('span');
+        flag.className = 'drawers-for';
+        flag.textContent = ' --for=' + drawerView;
+        drawersTitle.append(flag);
+    }
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'drawers-all';
+    const sync = () => {
+        const allOpen = drawers.every(d => d.open);
+        all.textContent = allOpen ? 'collapse all' : 'expand all';
+        all.setAttribute('aria-pressed', String(allOpen));
+    };
+    all.addEventListener('click', () => {
+        const open = !drawers.every(d => d.open);
+        drawers.forEach(d => { d.open = open; });
+        saveDrawers();
+        sync();
+    });
+    drawersTitle.append(all);
+    drawers.forEach(d => d.addEventListener('toggle', sync));
+    sync();
+}
+// Remember drawers the visitor opens or closes by hand, not ones a link opened.
+drawers.forEach(d => d.querySelector('summary').addEventListener('click', () => setTimeout(saveDrawers)));
+
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
 
