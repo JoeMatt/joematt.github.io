@@ -2433,7 +2433,7 @@
 
         /* ===== RESUME-FIRST LAYOUT =====
            The terminal resume shares the hero, an at-a-glance grid sums up
-           the page, and every section folds into a drawer below it. */
+           the page, and every section sits in a drawer below it, open by default. */
         .hero { min-height: 0; padding: 6.5rem 2rem 2.5rem; }
         .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; }
         .hero h1 { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; }
@@ -2727,7 +2727,7 @@
 <!-- Every section, folded -->
 <div class="drawers">
 <p class="drawers-title"><span>$</span> ls ~/joe --long</p>
-<details class="drawer" id="drawer-impact">
+<details class="drawer" open id="drawer-impact">
 <summary><span class="drawer-label">Case Studies</span><h2 class="drawer-title">Where the work shipped</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="impact">
     <div class="reveal">
@@ -3087,7 +3087,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-projects">
+<details class="drawer" open id="drawer-projects">
 <summary><span class="drawer-label">Featured Projects</span><h2 class="drawer-title">What I build</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="projects">
     <div class="reveal">
@@ -3268,7 +3268,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-experience">
+<details class="drawer" open id="drawer-experience">
 <summary><span class="drawer-label">Experience</span><h2 class="drawer-title">Where I've worked</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="experience">
     <div class="reveal">
@@ -3426,7 +3426,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-press">
+<details class="drawer" open id="drawer-press">
 <summary><span class="drawer-label">Recognition</span><h2 class="drawer-title">Patents, press &amp; impact</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="press">
 
@@ -3590,7 +3590,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-testimonials">
+<details class="drawer" open id="drawer-testimonials">
 <summary><span class="drawer-label">Testimonials</span><h2 class="drawer-title">What people say</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="testimonials">
     <div class="reveal">
@@ -3666,7 +3666,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-about">
+<details class="drawer" open id="drawer-about">
 <summary><span class="drawer-label">About</span><h2 class="drawer-title">17+ years in the trenches</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="about">
     <div class="about-grid">
@@ -3723,7 +3723,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-skills">
+<details class="drawer" open id="drawer-skills">
 <summary><span class="drawer-label">Skills</span><h2 class="drawer-title">Technical expertise</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="skills">
     <div class="skills-container reveal" id="skillsContainer">
@@ -3759,7 +3759,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-opensource">
+<details class="drawer" open id="drawer-opensource">
 <summary><span class="drawer-label">Open Source</span><h2 class="drawer-title">Project directory</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="opensource">
     <div id="repo-directory" hidden>
@@ -3844,7 +3844,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-faq">
+<details class="drawer" open id="drawer-faq">
 <summary><span class="drawer-label">Common questions</span><h2 class="drawer-title">Answers to the things people ask</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="faq">
     <div class="reveal">
@@ -3962,7 +3962,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-education">
+<details class="drawer" open id="drawer-education">
 <summary><span class="drawer-label">Education</span><h2 class="drawer-title">Foundation</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="education">
     <div class="education-card reveal">
@@ -3975,7 +3975,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" id="drawer-beyond">
+<details class="drawer" open id="drawer-beyond">
 <summary><span class="drawer-label">Off the Clock</span><h2 class="drawer-title">Beyond code</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="beyond">
     <div class="reveal">
