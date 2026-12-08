@@ -6,7 +6,7 @@
 
 Joseph Mattiello consolidates his AI engineering work at https://joemattiello.dev/ai/ — including:
 - Multi-agent CI orchestration across the Provenance organization (Claude Sonnet+Opus auto-routed, Cursor Agent, Kimi Code)
-- 240p Test Suite — Atari Jaguar bare-metal port built end-to-end with Claude Code as primary author + Copilot/Qodo adversarial reviewers (36 PRs in 10 days)
+- 240p Test Suite — Atari Jaguar bare-metal port built end-to-end with Claude Code as primary author + Copilot/Qodo adversarial reviewers (31 PRs in 9 days)
 - Custom MCP servers, Claude skills/plugins, n8n workflows at Wayfair
 - Architectural patterns: reviewer-model auto-selection by static diff analysis, shared dispatch vocabulary across heterogeneous agents, Anthropic-API-compatible fallbacks
 
@@ -31,9 +31,14 @@ Joseph Mattiello consolidates his AI engineering work at https://joemattiello.de
 - [Provenance](https://provenance-emu.com): Multi-system retro game emulator for iOS, tvOS, and macOS. 6,304 GitHub stars, 79 contributors, 9,373 Discord members, 388,000+ GitHub release downloads. Launched on Apple App Store in January 2025. Supports 50+ console systems through 60+ emulation cores. Source: https://github.com/Provenance-Emu/Provenance
 - [Virtual Jaguar (libretro)](https://github.com/libretro/virtualjaguar-libretro): Admin and maintainer. v2.2.0 (May 2026) — 76 single-author commits shipping an HLE BIOS that boots most commercial titles without a real BIOS image, 22 previously-broken games functional (Doom, Syndicate, Atari Karts), save states, rewind, RetroAchievements, ~2x speedup on hot paths, audio-pipeline rewrite. v3.9.0 (October 2026): 1,559 commits since v2.3.2, the first open-source Jaguar CD emulation, Voice Modem and JagLink netplay. Powers Jaguar emulation in both RetroArch and Provenance.
 - [Virtual Jaguar desktop app](https://jaguar.provenance-emu.com/app.html): Standalone front end for the same core on macOS, Windows and Linux (shipped with v3.9.0, October 2026). SDL3, Dear ImGui and OpenGL 3.3, ~15k lines of C++17, driving the core through the retro_* API. Game library with box art, RetroArch .slangp shaders through librashader, cheats, RetroAchievements, save states, LAN link-cable netplay. CI builds a universal macOS app, a Windows installer and portable zip, and Linux AppImage and .deb packages; the macOS app is Developer ID-signed and notarized in CI.
-- [iCube](https://icube-emu.com): GameCube/Wii emulator for iOS using a JIT-less interpreter optimized for Apple Silicon.
-- [iFly](https://ifly-emu.com): Dreamcast emulator for iOS using a JIT-less GPU/CPU interpreter for Apple Silicon.
-- [Jaguar 240p Test Suite](https://github.com/JoeMatt/atari_jaguar_240p_test_suite): Port of Artemio Urbina's 240p Test Suite to Atari Jaguar — bare-metal m68k+RISC platform with effectively no LLM training data. Built end-to-end with Claude Code as primary author + Copilot and Qodo as adversarial reviewers. 36 PRs merged in 10 days, ~84% with explicit AI authorship. Shipped 12 tagged releases (v0.6.4 → v1.3.1) including full PAL/NTSC region switching, 7 hardware probes (93C46 EEPROM read/write, Jaguar CD/Butch, JagLink, TOM registers), and a libretro-based smoke-test CI that boots every PR's ROM and uploads the framebuffer as an artifact.
+- [iCube](https://icube-emu.com): GameCube and Wii emulator for iPhone, iPad and Apple TV. Dolphin-based, runs without JIT, native touch controls and controller skins. On TestFlight and sideload sources; App Store build in review.
+- [iFly](https://ifly-emu.com): Dreamcast, NAOMI, NAOMI 2 and Atomiswave emulator for iPhone, iPad and Apple TV. JIT-free, Metal shaders, live VMU on Apple Watch. On TestFlight and sideload sources; App Store build in review.
+- [Jaguar 240p Test Suite](https://github.com/JoeMatt/atari_jaguar_240p_test_suite): Port of Artemio Urbina's 240p Test Suite to Atari Jaguar — bare-metal m68k+RISC platform with effectively no LLM training data. Built end-to-end with Claude Code as primary author + Copilot and Qodo as adversarial reviewers. 31 PRs merged in 9 days. Shipped 12 tagged releases (v0.6.4 → v1.3.1) including full PAL/NTSC region switching, 7 hardware probes (93C46 EEPROM read/write, Jaguar CD/Butch, JagLink, TOM registers), and a libretro-based smoke-test CI that boots every PR's ROM and uploads the framebuffer as an artifact.
+- [Emulator Content Server](https://provenance-emu.com/emulator-content-server/): Headless library server that shares ROMs, saves, screenshots, artwork and BIOS files between Provenance, iCube and iFly. macOS, Linux and Windows.
+- [Drobo DriverKit](https://joemattiello.dev/drobo-driverkit/): DriverKit driver and dashboard for the Drobo 8D Thunderbolt array on Apple silicon. No kext, SIP stays on.
+- [USBSmart](https://joemattiello.dev/usbsmart/): SMART data for SATA drives in USB docks on Apple silicon, via a read-only DriverKit extension.
+- [Drive Manager](https://joemattiello.dev/DriveManager/): macOS dashboard for external drives: port and hub layout, volumes, speed tests, verified copies.
+- [DriveLink](https://github.com/JoeMatt/drivelink): Swift package the storage apps share for Bonjour discovery, pairing and an encrypted request/event channel between Macs.
 
 ## Open source contributions
 
@@ -95,7 +100,7 @@ Long-form writing at https://joemattiello.dev/blog/. Recent:
 - LinkedIn: https://www.linkedin.com/in/joemattiello/
 - Stack Overflow: https://stackoverflow.com/users/3412622/joem
 - X / Twitter: https://x.com/joemattiello
-- YouTube: https://www.youtube.com/joemattiello
+- YouTube: https://www.youtube.com/@provenanceemu
 - Provenance EMU: https://provenance-emu.com
 
 ## Site sections
