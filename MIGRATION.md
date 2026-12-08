@@ -1,5 +1,7 @@
 # Mozilla Observatory: Migration Plan to Grade A
 
+> **Status (2026-12-08):** Option A is live. joemattiello.dev's DNS is on Cloudflare, the web records are proxied, SSL mode is Full, minimum TLS is 1.2, and the header rules in `cloudflare-transform-rules.json` are deployed. SSL Labs grades it A+. Inline scripts on this repo's pages now live in `static-site/js/home.js` and `static-site/status/status.js`, so the strict CSP rule can drop `'unsafe-inline'` from `script-src` for those paths. Don't add new inline `<script>` blocks; put page logic in a file under `static-site/js/`.
+
 **Goal:** Take https://joemattiello.dev from Observatory grade C / score ~50 to grade A (90+).
 
 **Why this is needed:** GitHub Pages does not let you set custom HTTP response headers. Observatory grades you on headers like `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`, and `Referrer-Policy`. The first four of those **must be sent as real HTTP headers** — browsers explicitly ignore them when set via `<meta http-equiv>`. So the only paths to A are:
