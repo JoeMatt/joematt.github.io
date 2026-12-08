@@ -5,6 +5,9 @@ Dir.chdir(File.expand_path('..', __dir__))
 pages = Dir['static-site/preview/*/index.html'].sort
 errors = []
 errors << 'no preview pages found' if pages.empty?
+%w[bento tabs reel].each do |name|
+  errors << "missing static-site/preview/#{name}/index.html" unless File.exist?("static-site/preview/#{name}/index.html")
+end
 
 pages.each do |page|
   html = File.read(page)
