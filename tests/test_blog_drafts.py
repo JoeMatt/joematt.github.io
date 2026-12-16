@@ -125,6 +125,18 @@ class FakeGitHub:
         return {"number": 7, "html_url": f"https://github.com/{SITE}/pull/7"}
 
 
+class PagedGitHub(FakeGitHub):
+    """Serves list routes one page at a time, the way the real API does."""
+
+    def get(self, path, params=None, token=None):
+        value = super().get(path, params, token)
+        if isinstance(value, list) and params and "page" in params:
+            size = params["per_page"]
+            start = (params["page"] - 1) * size
+            return value[start:start + size]
+        return value
+
+
 def standard_routes():
     routes = {
         "/repos/example/core/releases": RELEASES,
@@ -251,6 +263,64 @@ class EventTests(unittest.TestCase):
         self.assertEqual(pulls[50].slug, "example-core-pr-50")
         self.assertEqual(pulls[50].facts["additions"], 3000)
         self.assertEqual(pulls[50].facts["merge_commit"][:7], "0123456")
+
+    def test_blog_label_picks_a_pull_request_from_any_author(self):
+        routes = standard_routes()
+        routes["/repos/example/core/pulls"] = PULLS + [
+            pull(58, "Contributor work worth a post", "2026-12-13T09:00:00Z",
+                 login="stranger", labels=["blog"]),
+            pull(59, "Contributor work marked private", "2026-12-13T09:00:00Z",
+                 login="stranger", labels=["blog", "no-blog"]),
+        ]
+        routes["/repos/example/core/pulls/58"] = {
+            "additions": 4, "deletions": 1, "changed_files": 1, "commits": 1}
+        events, _, gh, _ = self.collect(routes)
+        numbers = sorted(event.number for event in events if event.kind == "pull_request")
+        self.assertEqual(numbers, [50, 52, 58])
+        fetched = [path for path, _, _ in gh.gets]
+        self.assertNotIn("/repos/example/core/pulls/55", fetched, "size never counts for a stranger")
+
+    def test_pull_requests_are_read_past_the_first_page(self):
+        busy = [dict(pull(1000 + n, "Closed unmerged", None), updated_at="2026-12-15T09:00:00Z")
+                for n in range(bd.PAGE_SIZE)]
+        wanted = dict(pull(50, "Rewrite the DSP core", "2026-12-12T09:00:00Z"),
+                      updated_at="2026-12-12T09:00:00Z")
+        old = [dict(pull(2000 + n, "Old", "2026-09-01T09:00:00Z"), updated_at="2026-09-01T09:00:00Z")
+               for n in range(bd.PAGE_SIZE * 2)]
+        routes = standard_routes()
+        routes["/repos/example/core/pulls"] = busy + [wanted] + old
+        gh = PagedGitHub(routes)
+        events, failed = bd.collect_events(CONFIG, gh, NOW, 14, quiet())
+        self.assertEqual(failed, 0)
+        self.assertEqual([e.number for e in events if e.kind == "pull_request"], [50])
+        pages = [params["page"] for path, params, _ in gh.gets if path == "/repos/example/core/pulls"]
+        self.assertEqual(pages, [1, 2], "stops at the first page that ends before the window")
+
+    def test_releases_are_read_past_a_page_of_nightlies(self):
+        nightlies = [release(f"nightly-{n}", "2026-12-15T10:00:00Z", prerelease=True)
+                     for n in range(bd.PAGE_SIZE)]
+        routes = standard_routes()
+        routes["/repos/example/core/releases"] = nightlies + RELEASES
+        gh = PagedGitHub(routes)
+        events, _ = bd.collect_events(CONFIG, gh, NOW, 14, quiet())
+        releases = [e for e in events if e.kind == "release"]
+        self.assertEqual([e.tag for e in releases], ["v2.0.0"])
+        self.assertEqual(releases[0].facts["previous_tag"], "v1.9.0")
+
+    def test_listing_stops_at_the_page_limit_with_a_warning(self):
+        nightlies = [release(f"nightly-{n}", "2026-12-15T10:00:00Z", prerelease=True)
+                     for n in range(bd.PAGE_SIZE * 3)]
+        routes = standard_routes()
+        routes["/repos/example/core/releases"] = nightlies
+        gh = PagedGitHub(routes)
+        log = quiet()
+        with mock.patch.object(bd, "MAX_PAGES", 2):
+            events, failed = bd.collect_events(CONFIG, gh, NOW, 14, log)
+        self.assertEqual(failed, 0)
+        self.assertFalse([e for e in events if e.kind == "release"])
+        self.assertTrue(any("stopped after 2 pages" in w for w in log.warnings))
+        pages = [params["page"] for path, params, _ in gh.gets if path == "/repos/example/core/releases"]
+        self.assertEqual(pages, [1, 2])
 
     def test_pull_requests_off_by_default(self):
         config = json.loads(json.dumps(CONFIG))
