@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "provenance-pr-4012",
+  "title": "Provenance's Gambatte core moves to gambatte-core and Core-Gambatte v0.2.0",
+  "dek": "PR #4012 drops Gambatte's vendored 2014-era engine for the gambatte-core fork. It touches 146 files across 3 commits, with 135 lines added and 29,222 deleted.",
+  "date": "2026-12-15",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "iOS",
+    "tvOS"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/Provenance",
+    "kind": "pull_request",
+    "pull_request": 4012,
+    "url": "https://github.com/Provenance-Emu/Provenance/pull/4012"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 3,
+    "files": 146,
+    "additions": 135,
+    "deletions": 29222,
+    "merge_commit": "9cec6ccf39f4c58bcee0ff6cba135da8255be56c"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "WARN",
+    "words": 243,
+    "em_dashes": 0,
+    "sentence_stddev": 4.7
+  },
+  "generated": "2026-12-16"
+}
