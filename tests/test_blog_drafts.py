@@ -18,9 +18,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import os
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -28,6 +30,18 @@ sys.path.insert(0, str(REPO / "scripts"))
 import blog_drafts as bd  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+
+# What a GitHub Actions runner sets. The script reads these, so the tests must not inherit them.
+RUNNER_ENV = ("GITHUB_REPOSITORY", "GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY", "GITHUB_TOKEN", "GH_TOKEN",
+              "ANTHROPIC_API_KEY", "BLOG_SOURCES_TOKEN", "BLOG_DRAFTS_MODEL")
+
+
+def setUpModule():
+    patcher = mock.patch.dict(os.environ)
+    patcher.start()
+    for name in RUNNER_ENV:
+        os.environ.pop(name, None)
+    unittest.addModuleCleanup(patcher.stop)
 SITE = "example/site"
 
 CONFIG = {
@@ -435,6 +449,16 @@ class ScanDryRunTests(RootCase):
     def test_all_sources_failing_is_an_error(self):
         status, _, _ = self.scan(FakeGitHub({f"/repos/{SITE}/pulls": []}))
         self.assertEqual(status, 1)
+
+    def test_site_repo_comes_from_the_runner_when_set(self):
+        routes = standard_routes()
+        del routes[f"/repos/{SITE}/pulls"]
+        routes["/repos/fork/site/pulls"] = []
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "fork/site"}):
+            status, gh, _ = self.scan(FakeGitHub(routes), max_drafts=1)
+        self.assertEqual(status, 0)
+        heads = [params["head"] for path, params, _ in gh.gets if path == "/repos/fork/site/pulls"]
+        self.assertEqual(heads[0], "fork:blog-draft/example-core-2-0-0")
 
     def test_source_filter(self):
         self.scan(only="someone/else")
