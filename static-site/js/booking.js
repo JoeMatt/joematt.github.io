@@ -1,8 +1,12 @@
 // Cal.com booking for joemattiello.dev.
 //
 // Every booking CTA is a plain link to its Cal.com page, so it works with no
-// JavaScript at all. This file upgrades any <a data-cal-link="user/event"> into
+// JavaScript at all. This file upgrades any <a data-book-link="user/event"> into
 // an inline scheduler inside #book-panel.
+//
+// The attribute is deliberately not Cal's own data-cal-link: embed.js listens
+// for clicks on [data-cal-link] and opens its modal, which would stack a second
+// scheduler on top of this one.
 //
 // Cal's embed script is third-party, so nothing is fetched until the visitor
 // shows intent (hover, focus, touch or click). If the script or its frame is
@@ -13,7 +17,7 @@
     var CAL_ORIGIN = 'https://app.cal.com';
     var EMBED_SRC = CAL_ORIGIN + '/embed/embed.js';
 
-    var links = document.querySelectorAll('a[data-cal-link]');
+    var links = document.querySelectorAll('a[data-book-link]');
     var panel = document.getElementById('book-panel');
     if (!links.length || !panel) return;
 
@@ -52,7 +56,7 @@
         var waiting = active;
         closePanel();
         if (waiting) {
-            track('booking_open', { booking_type: namespaceFor(waiting.getAttribute('data-cal-link')), method: 'link' });
+            track('booking_open', { booking_type: namespaceFor(waiting.getAttribute('data-book-link')), method: 'link' });
             window.location.assign(waiting.href);
         }
     }
@@ -148,9 +152,9 @@
     }
 
     function open(link) {
-        var calLink = link.getAttribute('data-cal-link');
+        var calLink = link.getAttribute('data-book-link');
         active = link;
-        title.textContent = link.getAttribute('data-cal-title') || 'Pick a time';
+        title.textContent = link.getAttribute('data-book-label') || 'Pick a time';
         fallback.href = link.href;
         panel.hidden = false;
         warm(calLink);
@@ -168,7 +172,7 @@
     });
 
     Array.prototype.forEach.call(links, function (link) {
-        var calLink = link.getAttribute('data-cal-link');
+        var calLink = link.getAttribute('data-book-link');
         var onIntent = function () { warm(calLink); };
         link.addEventListener('pointerenter', onIntent, { once: true });
         link.addEventListener('focus', onIntent, { once: true });
