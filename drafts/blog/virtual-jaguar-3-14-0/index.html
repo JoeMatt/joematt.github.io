@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="blog-draft" content="true">
+<title>Virtual Jaguar v3.14.0: sharp pixels, live JERRY timers, GameDrive SD timing · Joseph Mattiello</title>
+<meta name="description" content="v3.14.0 shipped on 2026-12-07 with 30 commits since v3.13.1, touching 79 files (+3,078 / −182). The picture stays sharp with smoothing off, JERRY timers count down when read, and homebrew developers get two new opt-in diagnostics.">
+<link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-3-14-0/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Virtual Jaguar v3.14.0: sharp pixels, live JERRY timers, GameDrive SD timing">
+<meta property="og:description" content="v3.14.0 shipped on 2026-12-07 with 30 commits since v3.13.1, touching 79 files (+3,078 / −182). The picture stays sharp with smoothing off, JERRY timers count down when read, and homebrew developers get two new opt-in diagnostics.">
+<meta property="og:url" content="https://joemattiello.dev/blog/virtual-jaguar-3-14-0/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="Joseph Mattiello">
+<meta property="article:tag" content="Open Source">
+<meta property="article:tag" content="Emulation">
+<meta property="article:tag" content="Atari Jaguar">
+<meta property="article:tag" content="libretro">
+
+<!-- JSON-LD: Article -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Virtual Jaguar v3.14.0: sharp pixels, live JERRY timers, GameDrive SD timing",
+    "datePublished": "2026-12-07",
+    "author": { "@id": "https://joemattiello.dev/#person" },
+    "publisher": { "@id": "https://joemattiello.dev/#person" },
+    "url": "https://joemattiello.dev/blog/virtual-jaguar-3-14-0/"
+}
+</script>
+
+<link rel="icon" href="/favicon.ico">
+<style>
+/* Self-hosted fonts */
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-500.woff2') format('woff2');
+}
+
+:root {
+    --bg-deep: #06070b;
+    --bg-base: #0b0d12;
+    --bg-surface: #11141a;
+    --bg-card: #171b23;
+    --bg-card-hover: #1c2029;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-glow: rgba(0,229,153,0.15);
+    --accent-green: #00e599;
+    --accent-green-dim: #00b377;
+    --accent-cyan: #00c2ff;
+    --accent-amber: #f0a030;
+    --accent-pink: #ff4088;
+    --text-primary: #e4e6ea;
+    --text-secondary: #b3b6bc;
+    --text-muted: #555960;
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    font-size: 17px;
+}
+a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; border-bottom: 1px solid rgba(0,229,153,0.25); }
+a:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 5%, rgba(0,229,153,0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0,194,255,0.04) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+/* Nav */
+nav.top {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(6,7,11,0.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-brand { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); }
+.nav-brand a { color: var(--text-primary); border-bottom: none; }
+.nav-brand .at { color: var(--accent-green); }
+.nav-brand .crumb { color: var(--text-muted); margin: 0 0.4rem; }
+.nav-brand .here { color: var(--accent-green); }
+.nav-back {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav-back { border-bottom: 1px solid var(--border-subtle); }
+.nav-back:hover { border-color: var(--border-glow); color: var(--accent-green); }
+
+/* Article header */
+header.article-head {
+    padding: 4rem 0 2rem;
+}
+.byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.byline .author { color: var(--accent-green); }
+.byline .author a { color: var(--accent-green); border-bottom: none; }
+.byline .divider { color: var(--text-muted); }
+h1.headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+.dek {
+    font-size: 1.18rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+}
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.head-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 1rem 0 0;
+}
+
+/* Article body */
+article.body {
+    padding: 2rem 0 3rem;
+}
+article.body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+article.body h2 .num {
+    color: var(--accent-green);
+    font-size: 0.8em;
+    margin-right: 0.5rem;
+    font-weight: 400;
+}
+article.body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 2rem 0 0.85rem;
+    color: var(--text-primary);
+}
+article.body p {
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+article.body p code, article.body li code, article.body td code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    color: var(--accent-green);
+}
+article.body ul, article.body ol {
+    margin: 0 0 1.5rem 1.5rem;
+    color: var(--text-primary);
+}
+article.body li { margin-bottom: 0.5rem; }
+article.body strong { color: var(--text-primary); font-weight: 600; }
+article.body em { color: var(--text-primary); font-style: italic; }
+article.body blockquote {
+    border-left: 3px solid var(--accent-green);
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+article.body pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+article.body pre code {
+    font-family: var(--font-mono);
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+article.body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+article.body th, article.body td {
+    padding: 0.55rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+article.body th {
+    background: var(--bg-card);
+    color: var(--accent-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+}
+article.body td.num, article.body th.num { text-align: right; font-variant-numeric: tabular-nums; }
+article.body tr.total td { background: var(--bg-card); color: var(--text-primary); font-weight: 700; border-top: 1px solid var(--border-glow); }
+.callout {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin: 1.75rem 0;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+}
+.callout strong { color: var(--accent-cyan); }
+.section-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 3rem 0 0;
+}
+
+/* About author */
+.about-author {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.25rem 2.5rem;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.about-author::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+}
+.about-author h3 {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-green);
+    margin-bottom: 0.85rem;
+}
+.about-author .author-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+.about-author p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.about-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.about-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.about-cta:hover { border-color: var(--border-glow); color: var(--accent-green); }
+.about-cta.primary {
+    background: var(--accent-green);
+    color: var(--bg-deep);
+    border-color: var(--accent-green);
+    font-weight: 700;
+}
+.about-cta.primary:hover { background: #33edb3; color: var(--bg-deep); }
+
+/* Article footer nav */
+.article-foot-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.article-foot-nav a { color: var(--text-secondary); border-bottom: none; }
+.article-foot-nav a:hover { color: var(--accent-green); }
+
+/* Footer */
+footer.page {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+footer.page p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+footer.page a { color: var(--text-secondary); border-bottom: none; }
+footer.page a:hover { color: var(--accent-green); }
+
+@media (max-width: 700px) {
+    body { font-size: 16px; }
+    h1.headline { font-size: 1.7rem; }
+    .about-author { padding: 1.75rem 1.5rem; }
+    article.body pre { font-size: 0.78rem; padding: 1rem; }
+    article.body table { font-size: 0.78rem; }
+    article.body th, article.body td { padding: 0.45rem 0.55rem; }
+}
+</style>
+    <!-- Google Analytics 4 (G-M7RHED399Z) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script src="/js/ga.js"></script>
+</head>
+<body>
+<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-3-14-0</code>.</div>
+<nav class="top">
+    <div class="container-wide nav-row">
+        <div class="nav-brand">
+            <a href="/">joe<span class="at">@</span>mattiello</a>
+            <span class="crumb">/</span>
+            <a href="/blog/" style="color:var(--text-secondary);border-bottom:none">blog</a>
+            <span class="crumb">/</span>
+            <span class="here">virtual-jaguar-3-14-0</span>
+        </div>
+        <a href="/blog/" class="nav-back">← All posts</a>
+    </div>
+</nav>
+
+<header class="article-head">
+    <div class="container">
+        <div class="byline">
+            <span class="author">By <a href="/">Joseph Mattiello</a></span>
+            <span class="divider">·</span>
+            <span>2026-12-07</span>
+            <span class="divider">·</span>
+            <span>4 min read</span>
+        </div>
+        <h1 class="headline">Virtual Jaguar v3.14.0: sharp pixels, live JERRY timers, GameDrive SD timing</h1>
+        <p class="dek">v3.14.0 shipped on 2026-12-07 with 30 commits since v3.13.1, touching 79 files (+3,078 / −182). The picture stays sharp with smoothing off, JERRY timers count down when read, and homebrew developers get two new opt-in diagnostics.</p>
+        <div class="tags-row">
+            <span class="tag">Open Source</span>
+            <span class="tag">Emulation</span>
+            <span class="tag">Atari Jaguar</span>
+            <span class="tag">libretro</span>
+        </div>
+        <div class="head-rule"></div>
+    </div>
+</header>
+
+<main>
+<article class="body">
+<div class="container">
+
+<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
+<strong>Editor notes. Removed on publish.</strong>
+<ul>
+    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.14.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.14.0</a>, shipped 2026-12-07.</li>
+    <li>Numbers from the GitHub API on 2026-12-16: 30 commits, 79 files, +3,078 / -182, compared against v3.13.1.</li>
+    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
+    <li>Voice lint on the post text: WARN: 0 em-dashes / 665 words, stddev 5.6, 1 violation. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
+    <li>WARN sentence stddev: sentence-length stddev 5.6 (threshold 6.0)</li>
+</ul>
+</aside>
+
+<!-- post-body:begin -->
+<p><a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.14.0" target="_blank" rel="noopener">v3.14.0</a> is out. It adds 30 commits on top of v3.13.1 (<a href="https://github.com/libretro/virtualjaguar-libretro/compare/v3.13.1...v3.14.0" target="_blank" rel="noopener">full compare</a>).</p>
+
+<h2>The picture is sharp again</h2>
+
+<p>The game image now follows the scaling filter setting. With smoothing off, or with integer scaling on, it uses nearest-neighbour sampling. Before this release, the UI renderer's linear sampler blurred the image no matter what the setting said.</p>
+
+<p>A new install with no saved shader choice starts with shaders off, so the default picture is unfiltered. A preset you selected keeps its own filtering (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1236" target="_blank" rel="noopener">#1236</a>, <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1237" target="_blank" rel="noopener">#1237</a>).</p>
+
+<p>The app also accepts <code>--alpine</code>. JagStudio's <code>build.bat</code> passes that flag, and until now the app exited with an unknown-option error. It now launches and boots without the BIOS for that run, the same as Alpine mode in the original Virtual Jaguar (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1228" target="_blank" rel="noopener">#1228</a>, <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1245" target="_blank" rel="noopener">#1245</a>).</p>
+
+<h2>JERRY timers count down</h2>
+
+<p>Reads of the JERRY PIT registers (<code>$F10036</code>-<code>$F1003D</code>) used to return the programmed reload values. They now return the live counts. Code that times itself with a JERRY timer sees the counter move, as it does on a real Jaguar (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1226" target="_blank" rel="noopener">#1226</a>, <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1227" target="_blank" rel="noopener">#1227</a>).</p>
+
+<p>If you leave the new options off, this is the only change to the emulated machine.</p>
+
+<h2>Hardware hazard checks</h2>
+
+<p><code>virtualjaguar_hw_hazards</code> is under Diagnostics. Off by default.</p>
+
+<p><em>Warn</em> logs code that the Atari documentation calls unreliable but that the core would otherwise run cleanly. It logs each place once. <em>Strict</em> also makes the core behave the way the console does. The checks:</p>
+
+<ul>
+    <li>A flags store in a taken jump's delay slot that switches the GPU/DSP register bank (JTRM v8 p.140).</li>
+    <li>An indexed load/store in a jump's delay slot with interrupts enabled. This one is logged only (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1233" target="_blank" rel="noopener">#1233</a>).</li>
+    <li>GameDrive calls that hang the real cart: <code>GD_FileRead</code> into an unaligned buffer or past the end of the file, <code>GD_FileOpen</code> with five files already open, and a second <code>GD_DebugString</code> with nothing reading USB. Strict halts the 68000 at that point, the same as the cart (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1235" target="_blank" rel="noopener">#1235</a>).</li>
+</ul>
+
+<h2>GameDrive SD timing</h2>
+
+<p><code>virtualjaguar_jgd_sd_timing</code> is also off by default. With it on, <code>GD_FileOpen</code>, <code>GD_FileSeek</code>, <code>GD_FileRead</code> and <code>GD_FileWrite</code> take the time measured on an NTSC console's GameDrive. Reads run at about 305 KB/s, and interrupts keep running during the call. With it off, those calls complete at once, as before (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1242" target="_blank" rel="noopener">#1242</a>).</p>
+
+<p>Savestates do not store a pending wait. Loading a state, including through run-ahead and rewind, finishes the current call at once. A reset no longer carries a pending wait into the next call.</p>
+
+<p>There is also a native 68000 C debugger sample in <code>tools/jaguar-toolchain/native-c/</code>. It builds with the GNU m68k cross-tools and has a <code>make smoke</code> breakpoint check (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1230" target="_blank" rel="noopener">#1230</a>). The README and the website now link to JagStudio (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1229" target="_blank" rel="noopener">#1229</a>).</p>
+
+<h2>Platforms</h2>
+
+<p>The Windows ARM64 core now links with explicit PE exports and picks its SIMD tests by the compiler's target. Its package contains only the DLL and its symbols (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1225" target="_blank" rel="noopener">#1225</a>).</p>
+
+<p>CI now builds the core for Switch 2 (libounce). This release has no Switch 2 download (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1241" target="_blank" rel="noopener">#1241</a>).</p>
+
+<p>On macOS, the standalone app installs from the <a href="https://github.com/Provenance-Emu/homebrew-virtualjaguar" target="_blank" rel="noopener">project tap</a>:</p>
+
+<pre><code>brew tap Provenance-Emu/virtualjaguar
+brew trust --cask Provenance-Emu/virtualjaguar/virtualjaguar
+brew install --cask Provenance-Emu/virtualjaguar/virtualjaguar</code></pre>
+
+<p>All 70 release assets meet their expected signing state. Each one carries a GitHub build-provenance attestation that names the commit and the workflow run that built it. The checksum list is signed with the project release key.</p>
+
+<h2>What I checked</h2>
+
+<p>Core options and v17 savestates carry over from 3.13.1.</p>
+
+<p>I regenerated the cart boot matrix (155 titles) and the CD boot matrix (28 cases) on this release's build. No title moved backward against v3.13.1, and none moved forward.</p>
+
+<p>I also ran the audio checks by hand against the private ROM set, and they pass. Skyhammer and Iron Soldier 2 play without clipping, and Iron Soldier 1 has audio.</p>
+
+<p>The public regression set passes on Linux x86_64, Linux aarch64 and macOS arm64. That set covers jagniccc and yarc, and checks pixels, determinism, frameskip, savestate and rewind.</p>
+
+<p>Sparkle and WinSparkle self-update support remains opt-in. None of this release's downloads include an updater. No commercial games are included, so you need to supply your own game files.</p>
+
+<p>Release: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.14.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.14.0</a>.</p>
+<!-- post-body:end -->
+
+<div class="section-rule"></div>
+
+<aside class="about-author">
+    <h3>About the author</h3>
+    <div class="author-name">Joseph Mattiello</div>
+    <p>L4 Mobile Engineer on Wayfair&rsquo;s App Infrastructure team. Maintainer of <a href="https://github.com/libretro/virtualjaguar-libretro" target="_blank" rel="noopener">virtualjaguar-libretro</a> and creator of <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance EMU</a> &mdash; 6,300 stars, 79 contributors, on the App Store since January 2025. 17+ years iOS, three US patents (Sense Networks, acquired twice), former Director of iOS Platform at NewsCorp. Based in NYC. Currently considering 1&ndash;2 consulting engagements for Q3 2026.</p>
+    <div class="about-cta-row">
+        <a href="/consulting/" class="about-cta primary">Consulting →</a>
+        <a href="/" class="about-cta">About</a>
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="about-cta">GitHub</a>
+        <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener" class="about-cta">LinkedIn</a>
+    </div>
+</aside>
+
+<nav class="article-foot-nav">
+    <a href="/blog/virtual-jaguar-3-0-0/">← Previous: Virtual Jaguar libretro v3.0.0</a>
+    <a href="/blog/">All posts →</a>
+</nav>
+
+</div>
+</article>
+</main>
+
+<footer class="page">
+    <div class="container-wide">
+        <p>← <a href="/">Back to joemattiello.dev</a> · <a href="/blog/">Blog index</a> · <a href="/status/">Site status</a> · <a href="/consulting/">Consulting</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
