@@ -27,6 +27,10 @@ The live portfolio and blog are maintained in `static-site/`. Run `make preview`
 - **OG images**: 1200x630 cards live under `static-site/blog/<slug>/`; `og:image` and `twitter:image` both reference the same file.
 - **Cloudflare**: `cloudflare-transform-rules.json` and `MIGRATION.md` document the Mozilla Observatory C → A migration path that's pending.
 
+## Blog draft automation
+
+`.github/workflows/blog-drafts.yml` runs `scripts/blog_drafts.py scan` daily. It opens one draft PR per new release or notable merged PR in the repos listed in `data/blog-sources.json`, with a draft under `drafts/blog/<slug>/`. Drafts never deploy: only `static-site/` is published, and the Pages workflow runs `blog_drafts.py guard` first. Promote a reviewed draft with `python3 scripts/blog_drafts.py publish <slug>`. Details in `docs/blog-automation.md`. Tests: `make test`.
+
 ## Hard rules
 
 - **Voice-lint every blog post before commit.** Joe's commit messages reference voice-lint stats (`5 em-dashes / 2786 words, stddev 11.3, 0 violations`) — that's the standard. Use the `voice-check` skill in `personal-os/.claude/skills/voice-check/`.

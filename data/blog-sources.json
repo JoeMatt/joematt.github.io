@@ -1,0 +1,65 @@
+{
+  "site_repo": "JoeMatt/joematt.github.io",
+  "base_branch": "master",
+  "lookback_days": 14,
+  "max_drafts_per_run": 3,
+  "pr_authors": ["JoeMatt"],
+  "skip_release_patterns": ["daily", "nightly", "alpha", "beta", "\\brc\\d*\\b", "preview", "testflight"],
+  "pull_request_defaults": {
+    "labels": ["blog"],
+    "skip_labels": ["no-blog"],
+    "min_changed_lines": 2000
+  },
+  "sources": [
+    {
+      "repo": "Provenance-Emu/Provenance",
+      "name": "Provenance",
+      "slug": "provenance",
+      "tags": ["Open Source", "Emulation", "iOS", "tvOS"],
+      "releases": true,
+      "pull_requests": true
+    },
+    {
+      "repo": "Provenance-Emu/iCube",
+      "name": "iCube",
+      "slug": "icube",
+      "tags": ["Emulation", "GameCube", "Wii", "Metal"],
+      "releases": true,
+      "pull_requests": true
+    },
+    {
+      "repo": "JoeMatt/iFly-releases",
+      "name": "iFly",
+      "slug": "ifly",
+      "tags": ["Emulation", "Dreamcast", "Metal"],
+      "releases": true,
+      "pull_requests": false
+    },
+    {
+      "repo": "JoeMatt/iFly",
+      "name": "iFly",
+      "slug": "ifly",
+      "tags": ["Emulation", "Dreamcast", "Metal"],
+      "enabled": false,
+      "token_env": "BLOG_SOURCES_TOKEN",
+      "releases": false,
+      "pull_requests": true
+    },
+    {
+      "repo": "libretro/virtualjaguar-libretro",
+      "name": "Virtual Jaguar libretro",
+      "slug": "virtual-jaguar",
+      "tags": ["Open Source", "Emulation", "Atari Jaguar", "libretro"],
+      "releases": true,
+      "pull_requests": true
+    },
+    {
+      "repo": "JoeMatt/atari_jaguar_240p_test_suite",
+      "name": "Jaguar 240p Test Suite",
+      "slug": "jaguar-240p-suite",
+      "tags": ["Atari Jaguar", "Homebrew", "Test Suite"],
+      "releases": true,
+      "pull_requests": true
+    }
+  ]
+}

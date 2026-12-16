@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Refuse to deploy a draft post
+        run: python3 scripts/blog_drafts.py guard
+
       - name: Refresh public project directory
         env:
           GH_TOKEN: ${{ github.token }}
