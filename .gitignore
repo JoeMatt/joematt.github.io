@@ -4,3 +4,4 @@
 /_site
 /.hugo_build.lock
 .superpowers/
+__pycache__/

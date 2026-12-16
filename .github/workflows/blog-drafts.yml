@@ -1,0 +1,107 @@
+name: Blog Drafts
+
+# Watches releases and notable merged PRs in the repos listed in
+# data/blog-sources.json and opens one draft pull request per event with a
+# draft post under drafts/blog/. Nothing here writes to static-site/, so
+# nothing here can publish. See docs/blog-automation.md.
+
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Write drafts to an artifact only. No branch, no pull request.
+        type: boolean
+        default: false
+      lookback_days:
+        description: How many days back to look. Empty uses data/blog-sources.json.
+        type: string
+        default: ''
+      source:
+        description: Only this source, by slug or owner/repo. Empty scans all.
+        type: string
+        default: ''
+      prose:
+        description: auto uses Claude when ANTHROPIC_API_KEY is set, else facts only.
+        type: choice
+        options: [auto, facts, claude]
+        default: auto
+  pull_request:
+    paths:
+      - 'scripts/blog_drafts.py'
+      - 'scripts/blog_templates/**'
+      - 'scripts/voice-lint.py'
+      - 'data/blog-sources.json'
+      - 'tests/**'
+      - 'static-site/blog/index.html'
+      - 'static-site/sitemap.xml'
+      - 'static-site/llms.txt'
+      - '.github/workflows/blog-drafts.yml'
+
+concurrency:
+  group: blog-drafts-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+  scan:
+    name: Draft posts
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      # Both optional. Without them the run is facts only and skips private sources.
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      BLOG_SOURCES_TOKEN: ${{ secrets.BLOG_SOURCES_TOKEN }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+      SOURCE: ${{ inputs.source }}
+      PROSE: ${{ inputs.prose }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the Anthropic SDK
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python3 -m pip install --quiet 'anthropic>=2,<3'
+
+      - name: Scan and draft
+        run: |
+          args=(scan --prose "${PROSE:-auto}")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$LOOKBACK_DAYS" ]; then args+=(--lookback-days "$LOOKBACK_DAYS"); fi
+          if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
+          python3 scripts/blog_drafts.py "${args[@]}"
+
+      - name: Upload dry-run drafts
+        if: always() && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-drafts
+          path: drafts/blog/
+          if-no-files-found: ignore
