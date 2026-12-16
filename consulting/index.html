@@ -564,6 +564,57 @@ p.section-lede {
     margin-right: auto;
 }
 
+.hero-actions { margin: -0.5rem 0 0; }
+
+/* Booking panel (filled in by /js/booking.js) */
+.book-panel {
+    margin-top: 2rem;
+    text-align: left;
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    scroll-margin-top: 1.5rem;
+}
+.book-panel[hidden], .book-embed[hidden] { display: none; }
+.book-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+.book-panel-head h4 {
+    margin: 0 auto 0 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    outline: none;
+}
+.book-panel-head a { color: var(--accent-green); }
+.book-panel-head button {
+    font: inherit;
+    color: var(--text-secondary);
+    background: none;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+}
+.book-panel-head button:hover { color: var(--text-primary); border-color: var(--border-glow); }
+.bottom-cta .book-status {
+    margin: 0;
+    max-width: none;
+    padding: 1.25rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+.book-status:empty { display: none; }
+.book-embed { width: 100%; min-height: 560px; overflow: auto; }
+
 /* Footer */
 footer.page {
     padding: 2.5rem 0;
@@ -586,6 +637,8 @@ footer.page a { color: var(--text-secondary); }
     <!-- Google Analytics 4 (G-M7RHED399Z) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
     <script src="/js/ga.js"></script>
+    <!-- Cal.com booking: upgrades every data-cal-link into the inline scheduler in #book -->
+    <script defer src="/js/booking.js?v=1"></script>
 </head>
 <body>
 
@@ -605,6 +658,7 @@ footer.page a { color: var(--text-secondary); }
         <div class="hero-tag"><span class="pulse"></span> Considering 1–2 engagements for Q3 2026</div>
         <h1 class="title">iOS engineering meets <span class="accent">AI infrastructure</span>.</h1>
         <p class="lede">Four ways in, ranked from briefest to deepest. Strategy session for a senior outside read on what to build. Audit for a structured 3-week assessment. Retainer for recurring eyes on your AI roadmap. Fractional CTO for the leadership seat itself. For growth-stage and mid-market teams that need someone who's already shipped AI in production, not someone learning on your codebase.</p>
+        <p class="hero-actions"><a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" class="offer-cta" data-cal-link="joseph-mattiello/intro" data-cal-title="15-minute intro call">Book a free 15-min intro →</a></p>
     </div>
 </header>
 
@@ -615,13 +669,16 @@ footer.page a { color: var(--text-secondary); }
         <div class="section-label">Service ladder</div>
         <h2 class="section-title">Four tiers, priced for the senior buyer</h2>
         <p class="section-lede">Strategy fee credits against any deeper engagement. Pilots are fixed-price. Retainer and fractional are recurring with a defined exit.</p>
-        <div class="callout" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-cyan); border-radius: 8px; padding: 1rem 1.4rem; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--text-secondary);"><strong style="color: var(--accent-cyan);">First time?</strong> Book a free 15-minute intro call at <a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" style="color: var(--accent-green); border-bottom: 1px solid rgba(0,229,153,0.3);">cal.com/joseph-mattiello/intro</a>. We figure out fit, recommended tier, and whether the paid Strategy session is worth your time before you book it.</div>
+        <div class="callout" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-cyan); border-radius: 8px; padding: 1rem 1.4rem; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--text-secondary);"><strong style="color: var(--accent-cyan);">First time?</strong> Book a free 15-minute intro call at <a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" data-cal-link="joseph-mattiello/intro" data-cal-title="15-minute intro call" style="color: var(--accent-green); border-bottom: 1px solid rgba(0,229,153,0.3);">cal.com/joseph-mattiello/intro</a>. We figure out fit, recommended tier, and whether the paid Strategy session is worth your time before you book it.</div>
         <div class="engagements" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
 
             <div class="engagement">
                 <div class="engagement-meta">$1,800 · 90 min · 1:1 video</div>
                 <div class="engagement-name">Strategy session</div>
                 <p class="engagement-desc">Senior outside read on your AI opportunity. Eight-question intake before the call, 90-minute working session, written 1-2 page memo within 48 hours. Memo covers the 3-5 LLM-applicable workflows in your business, rough cost-to-build per workflow, the do-nothing-baseline cost, the recommended first project, and the engagement shape that fits next. The $1,800 credits against any subsequent engagement booked within 30 days.</p>
+                <!-- Strategy stays on email until cal.com/joseph-mattiello/strategy loads and takes payment.
+                     To switch: set href="https://cal.com/joseph-mattiello/strategy", add target="_blank" rel="noopener",
+                     data-cal-link="joseph-mattiello/strategy" and data-cal-title="Strategy session". booking.js does the rest. -->
                 <a href="mailto:mail@joemattiello.com?subject=Strategy%20session%20%E2%80%94%20inquiry&amp;body=Hi%20Joe%2C%0A%0AI'd%20like%20to%20book%20a%20Strategy%20session.%0A%0ACompany%2Fcontext%3A%20%5Bdescribe%5D%0AThe%20highest-priority%20AI%20question%20I%20want%20answered%20in%2090%20minutes%3A%20%5Bdescribe%5D%0A%0ATimezone%2Favailability%3A%20%5B%5D%0A%0AThanks%2C%0A%5Bname%5D" class="offer-cta-secondary" style="display:inline-block;margin-top:0.85rem;">Book →</a>
             </div>
 
@@ -835,7 +892,7 @@ footer.page a { color: var(--text-secondary); }
         <h2 class="section-title">Answers to the questions every prospect asks</h2>
         <div class="deliv">
             <ul>
-                <li><strong>Where do most engagements start?</strong> Either a free 15-min intro call (<a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener">cal.com/joseph-mattiello/intro</a>) for first-fit checks, or directly at the Strategy session ($1,800) once fit is clear. Strategy produces a written 1-2 page memo with a recommended next step; the fee credits against any deeper engagement booked within 30 days.</li>
+                <li><strong>Where do most engagements start?</strong> Either a free 15-min intro call (<a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" data-cal-link="joseph-mattiello/intro" data-cal-title="15-minute intro call">cal.com/joseph-mattiello/intro</a>) for first-fit checks, or directly at the Strategy session ($1,800) once fit is clear. Strategy produces a written 1-2 page memo with a recommended next step; the fee credits against any deeper engagement booked within 30 days.</li>
                 <li><strong>How is this priced?</strong> Strategy is flat-fee. Audit is fixed-fee, 50% upfront / 50% on delivery. Retainer and fractional are billed monthly. Standard MSA + SOW for any engagement above the Strategy tier.</li>
                 <li><strong>What if my codebase is huge?</strong> The $25K–$35K Audit range covers up to ~250k LoC of in-scope code. Above that we scope a custom engagement on a 30-minute call.</li>
                 <li><strong>Do you sign NDAs?</strong> Yes. Standard mutual NDA before any code access. I can sign yours or send mine.</li>
@@ -850,12 +907,23 @@ footer.page a { color: var(--text-secondary); }
     </section>
 
     <!-- Bottom CTA -->
-    <section class="bottom-cta">
+    <section class="bottom-cta" id="book">
         <h3>Want to talk?</h3>
-        <p>Most engagements start with a Strategy session ($1,800, 90 minutes, written memo). Send a short note about your team, the AI question you're trying to answer, and any timing constraints. Reply within 48 hours with the right tier of engagement and the next opening on the calendar.</p>
-        <a href="mailto:mail@joemattiello.com?subject=Consulting%20inquiry&amp;body=Hi%20Joe%2C%0A%0ACompany%2Fcontext%3A%20%5B%5D%0AAI%20question%20I%27m%20trying%20to%20answer%3A%20%5B%5D%0AWhich%20tier%20looks%20like%20the%20right%20fit%20%28Strategy%20%2F%20Audit%20%2F%20Retainer%20%2F%20Fractional%29%3A%20%5B%5D%0ATiming%2Furgency%3A%20%5B%5D%0A%0AThanks%2C%0A%5Bname%5D" class="offer-cta">
-            Email mail@joemattiello.com →
+        <p>Start with a free 15-minute intro call. We figure out fit and the right tier before anything paid. Prefer email? Send a short note about your team, the AI question you're trying to answer, and any timing constraints. Reply within 48 hours.</p>
+        <a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" class="offer-cta" data-cal-link="joseph-mattiello/intro" data-cal-title="15-minute intro call">
+            Book a free 15-min intro →
         </a>
+        <span class="offer-cta-secondary">or <a href="mailto:mail@joemattiello.com?subject=Consulting%20inquiry&amp;body=Hi%20Joe%2C%0A%0ACompany%2Fcontext%3A%20%5B%5D%0AAI%20question%20I%27m%20trying%20to%20answer%3A%20%5B%5D%0AWhich%20tier%20looks%20like%20the%20right%20fit%20%28Strategy%20%2F%20Audit%20%2F%20Retainer%20%2F%20Fractional%29%3A%20%5B%5D%0ATiming%2Furgency%3A%20%5B%5D%0A%0AThanks%2C%0A%5Bname%5D">email mail@joemattiello.com</a></span>
+
+        <div id="book-panel" class="book-panel" hidden>
+            <div class="book-panel-head">
+                <h4 data-book-title tabindex="-1">Pick a time</h4>
+                <a data-book-fallback href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener">Open on Cal.com ↗</a>
+                <button type="button" data-book-close>Close ×</button>
+            </div>
+            <p class="book-status" data-book-status role="status"></p>
+            <div data-book-mount></div>
+        </div>
     </section>
 
 </main>
