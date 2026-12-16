@@ -69,6 +69,8 @@ ROBOTS_DRAFT = "noindex, nofollow"
 
 WORDS_PER_MINUTE = 230
 COMPARE_FILE_LIMIT = 300  # GitHub's compare API lists at most this many files.
+PAGE_SIZE = 100
+MAX_PAGES = 10  # Per listing, per source. A warning is logged when this cuts a listing short.
 BOT_NAME = "github-actions[bot]"
 BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -275,11 +277,30 @@ def compare_facts(gh, repo: str, base: str, head: str, token: str | None) -> dic
     return facts
 
 
+def paged(gh, path: str, params: dict, token: str | None, done, log: Log, what: str) -> list:
+    """Read a listing page by page until done(batch, everything_so_far) or the last page."""
+    items: list = []
+    for page in range(1, MAX_PAGES + 1):
+        batch = gh.get(path, {**params, "per_page": PAGE_SIZE, "page": page}, token=token) or []
+        items += batch
+        if len(batch) < PAGE_SIZE or done(batch, items):
+            return items
+    log.warn(f"{what}: stopped after {MAX_PAGES} pages, older entries were not checked")
+    return items
+
+
 def release_events(source: dict, config: dict, gh, cutoff: dt.datetime,
                    token: str | None, log: Log) -> list[Event]:
     repo = source["repo"]
     patterns = config.get("skip_release_patterns", [])
-    releases = gh.get(f"/repos/{repo}/releases", {"per_page": 30}, token=token) or []
+    # Nightlies and pre-releases can fill whole pages. Keep reading until a stable
+    # release from before the window turns up: it proves the window is covered and
+    # it is the tag the oldest release in the window gets compared against.
+    def covered(_batch: list, seen: list) -> bool:
+        return any(is_stable_release(r, patterns) and parse_time(r["published_at"]) < cutoff
+                   for r in seen)
+
+    releases = paged(gh, f"/repos/{repo}/releases", {}, token, covered, log, f"{repo} releases")
     stable = sorted((r for r in releases if is_stable_release(r, patterns)),
                     key=lambda r: r["published_at"], reverse=True)
     events = []
@@ -318,9 +339,15 @@ def pull_request_events(source: dict, config: dict, gh, cutoff: dt.datetime,
     skip = {label.lower() for label in rules.get("skip_labels", [])}
     threshold = int(rules.get("min_changed_lines", 2000))
     authors = {login.lower() for login in config.get("pr_authors", [])}
-    pulls = gh.get(f"/repos/{repo}/pulls",
-                   {"state": "closed", "sort": "updated", "direction": "desc", "per_page": 50},
-                   token=token) or []
+    # Sorted by last update, newest first. A PR is never updated before it merges,
+    # so once a page ends on one last updated before the window, the rest are older.
+    def covered(batch: list, _seen: list) -> bool:
+        stamp = batch[-1].get("updated_at")
+        return bool(stamp) and parse_time(stamp) < cutoff
+
+    pulls = paged(gh, f"/repos/{repo}/pulls",
+                  {"state": "closed", "sort": "updated", "direction": "desc"},
+                  token, covered, log, f"{repo} pull requests")
     events = []
     for pull in pulls:
         if not pull.get("merged_at") or parse_time(pull["merged_at"]) < cutoff:
@@ -329,16 +356,18 @@ def pull_request_events(source: dict, config: dict, gh, cutoff: dt.datetime,
         login = (user.get("login") or "").lower()
         if user.get("type") == "Bot" or login.endswith("[bot]"):
             continue
-        if authors and login not in authors:
-            continue
         labels = {label["name"].lower() for label in pull.get("labels", [])}
         if labels & skip:
+            continue
+        # The label picks a PR whoever opened it. Size only counts for pr_authors.
+        labelled = bool(labels & want)
+        if not labelled and authors and login not in authors:
             continue
         detail = gh.get(f"/repos/{repo}/pulls/{pull['number']}", token=token) or {}
         additions = detail.get("additions")
         deletions = detail.get("deletions")
         changed = (additions or 0) + (deletions or 0)
-        if not (labels & want) and changed < threshold:
+        if not labelled and changed < threshold:
             continue
         facts: dict = {"author": user.get("login", "")}
         for key, value in (("commits", detail.get("commits")), ("files", detail.get("changed_files")),
