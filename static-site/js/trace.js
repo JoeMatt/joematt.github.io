@@ -1,14 +1,15 @@
 // Visitor trace: a movie-style readout in the home page's right gutter that
 // prints what any website can learn about this visitor. Data comes from
 // /js/probes.js (one keyless IP lookup, everything else in the browser).
-// Nothing is stored or sent anywhere else. Wide screens only; see trace.css.
+// Nothing is stored or sent anywhere else. Screens 900px and wider; see trace.css.
 (function () {
     'use strict';
     const pages = window.__pages || (window.__pages = {});
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const VERSION = '1';
+    const VERSION = '2';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const wide = matchMedia('(min-width: 1280px)');
+    const wide = matchMedia('(min-width: 900px)');
+    const overlay = matchMedia('(max-width: 1679px)'); // card over the hero, not the gutter
     const KEY_W = 9;
 
     let played = false;        // typed out once per visit; later visits show the result at once
@@ -195,7 +196,7 @@
     async function trace(ui, run, P) {
         await print(ui, run, null, '> trace --visitor', 'note');
 
-        const ip = await wait(run, P.ip, 'resolving public address…', ui);
+        const ip = await wait(run, P.ip.catch((e) => { P.ipError = e; throw e; }), 'resolving public address…', ui);
         if (ip) {
             ui.tagged.push(await print(ui, run, 'ip', ip.ip));
             const place = [ip.city, ip.region, ip.countryCode || ip.country].filter(Boolean).join(', ');
@@ -208,7 +209,8 @@
             if (ip.isp || ip.asn) ui.tagged.push(await print(ui, run, 'isp', [ip.isp, ip.asn].filter(Boolean).join(' · ')));
             drawCallout(ui);
         } else {
-            await print(ui, run, 'ip', 'lookup failed, offline or blocked', 'warn');
+            const why = P.ipError && P.ipError.message === 'csp' ? 'blocked by site policy' : 'lookup failed, offline or blocked';
+            await print(ui, run, 'ip', why, 'warn');
         }
 
         const b = await settle(P.basics);
@@ -257,9 +259,12 @@
         const ui = build();
         let running = false;
         let run = null;
+        let collapsed = false;   // closed by itself after finishing in card mode
+        let closeTimer = 0;
+        let fadeTimer = 0;
 
         function setCtrl() {
-            if (hiddenByUser) {
+            if (hiddenByUser || collapsed) {
                 ui.ctrl.textContent = 'show trace';
                 ui.ctrl.setAttribute('aria-label', 'Show the visitor trace');
             } else if (running) {
@@ -307,13 +312,35 @@
             ui.panel.dataset.state = located ? 'done' : 'failed';
             ui.status.textContent = located ? 'complete' : 'partial';
             setCtrl();
+            if (overlay.matches) scheduleClose(reduced.matches ? 8000 : 6000);
+        }
+
+        function scheduleClose(ms) {
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => {
+                if (signal.aborted || hiddenByUser || !overlay.matches) return;
+                ui.panel.dataset.state = 'closing';
+                fadeTimer = setTimeout(() => {
+                    if (signal.aborted || ui.panel.dataset.state !== 'closing') return;
+                    ui.panel.hidden = true;
+                    collapsed = true;
+                    setCtrl();
+                }, reduced.matches ? 0 : 1200);
+            }, ms);
         }
 
         ui.ctrl.addEventListener('click', () => {
-            if (hiddenByUser) {
+            clearTimeout(closeTimer);
+            clearTimeout(fadeTimer);
+            if (hiddenByUser || collapsed) {
                 hiddenByUser = false;
-                if (ui.body.childNodes.length) { ui.panel.hidden = false; setCtrl(); requestAnimationFrame(() => drawCallout(ui)); }
-                else start();
+                collapsed = false;
+                if (ui.body.childNodes.length) {
+                    ui.panel.hidden = false;
+                    ui.panel.dataset.state = 'done';
+                    setCtrl();
+                    requestAnimationFrame(() => drawCallout(ui));
+                } else start();
             } else if (running) {
                 if (run) run.fast = true;
             } else {
@@ -331,6 +358,8 @@
 
         signal.addEventListener('abort', () => {
             cancelAnimationFrame(raf);
+            clearTimeout(closeTimer);
+            clearTimeout(fadeTimer);
             ui.panel.remove();
             ui.ctrl.remove();
         });

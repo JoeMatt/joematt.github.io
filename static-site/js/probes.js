@@ -38,6 +38,9 @@
     const ipLookup = once(async function () {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 6000);
+        let cspBlocked = false;
+        const onCsp = (e) => { if (/ipwho\.is/.test(e.blockedURI || '')) cspBlocked = true; };
+        document.addEventListener('securitypolicyviolation', onCsp);
         try {
             const res = await fetch(IP_URL, { signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
             if (!res.ok) throw new Error('lookup returned ' + res.status);
@@ -56,8 +59,13 @@
                 isp: c.isp || c.org || '',
                 timezone: (d.timezone && d.timezone.id) || ''
             };
+        } catch (e) {
+            // A Content-Security-Policy block looks like any network error to fetch.
+            await new Promise((r) => setTimeout(r, 0));
+            throw cspBlocked ? new Error('csp') : e;
         } finally {
             clearTimeout(timer);
+            document.removeEventListener('securitypolicyviolation', onCsp);
         }
     });
 
