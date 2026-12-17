@@ -20,6 +20,8 @@ The live portfolio and blog are maintained in `static-site/`. Run `make preview`
 
 ## Architecture
 
+- Every page shares one shell: the animated background, top nav, ⌘K search and terminal. The nav lives in `static-site/index.html` between `<!-- site-shell -->` markers; edit it there, then run `python3 scripts/sync-shell.py` to copy it into every other page (the Pages workflow also runs it). Shared styles are in `static-site/css/shell.css`.
+- `static-site/js/shell.js` handles in-site navigation: links to other pages of the site swap `#page` in place so the background keeps running, with real URLs and full HTML pages for direct loads. Page scripts register a mount function (`(window.__pages ||= {}).name = function (signal) {...}`) and carry `data-mount="name"` on their `<script>` tag; tie every window or document listener and timer to that signal. Bump the `?v=` query on any script or stylesheet you change, because `_headers` caches them for a year.
 - Blog posts live in `static-site/blog/<slug>/index.html`. Edit the HTML directly.
 - Featured project groups live in `data/project-directory.yml`. Run `ruby scripts/project-directory.rb` to refresh the directory.
 - The Hugo project uses `content/`, `layouts/` and the theme submodules in `themes/`. Run `make serve` for its development server.

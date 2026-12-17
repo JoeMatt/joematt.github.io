@@ -139,7 +139,8 @@ function renderImpact(d) {
     if (ai.workflow_count) set('m-workflows', ai.workflow_count);
 }
 
-(async function loadStatus() {
+// The shared shell (/js/shell.js) calls this each time the status page is shown.
+(window.__pages || (window.__pages = {})).status = async function loadStatus() {
     try {
         const res = await fetch('./data.json', { cache: 'no-store' });
         if (!res.ok) throw new Error('No data.json');
@@ -158,4 +159,4 @@ function renderImpact(d) {
         badge.className = 'badge fail';
         banner.className = 'banner fail';
     }
-})();
+};

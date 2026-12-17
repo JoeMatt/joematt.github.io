@@ -1,7 +1,7 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
 // It never sends anything anywhere: the only request is the same-origin config.
-const VERSION = '1';
+const VERSION = '2';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');
@@ -120,12 +120,10 @@ class SiteTerminal extends HTMLElement {
         lines.forEach((l, i) => setTimeout(() => this.write(l), i * 220));
     }
 
+    // Sections are looked up again after each in-site navigation (the shared
+    // shell fires site:navigate), so the log follows whichever page is shown.
     watchSections() {
-        const sections = (this.config.sections || [])
-            .map((s) => ({ ...s, el: document.getElementById(s.id) }))
-            .filter((s) => s.el);
-        if (!sections.length || !('IntersectionObserver' in window)) return;
-        const byEl = new Map(sections.map((s) => [s.el, s]));
+        let byEl = new Map();
         let current = null;
         const onEntries = (entries) => {
             for (const entry of entries) {
@@ -142,11 +140,22 @@ class SiteTerminal extends HTMLElement {
         // and bottom, so the central band is built from the viewport height in px.
         const observe = () => {
             this.observer && this.observer.disconnect();
+            this.observer = null;
+            const sections = (this.config.sections || [])
+                .map((s) => ({ ...s, el: document.getElementById(s.id) }))
+                .filter((s) => s.el);
+            byEl = new Map(sections.map((s) => [s.el, s]));
+            current = null;
+            if (!sections.length || !('IntersectionObserver' in window)) return;
             const inset = Math.round(window.innerHeight * 0.45);
             this.observer = new IntersectionObserver(onEntries, { rootMargin: `-${inset}px 0px -${inset}px 0px` });
             sections.forEach((s) => this.observer.observe(s.el));
         };
         observe();
+        document.addEventListener('site:navigate', (e) => {
+            this.write(`> cd ${e.detail && e.detail.path || location.pathname}`);
+            observe();
+        });
         let lastHeight = window.innerHeight;
         let timer = 0;
         window.addEventListener('resize', () => {
@@ -164,7 +173,7 @@ class SiteTerminal extends HTMLElement {
             const a = e.target.closest && e.target.closest('a[href]');
             if (!a || (this.panel && this.panel.contains(a))) return;
             const href = a.getAttribute('href');
-            if (href.startsWith('#')) return; // section changes are logged by the observer
+            if (href.startsWith('#') || href.startsWith('/#')) return; // section changes are logged by the observer
             let label = href;
             try {
                 const u = new URL(a.href);

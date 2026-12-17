@@ -11,7 +11,9 @@
 // Cal's embed script is third-party, so nothing is fetched until the visitor
 // shows intent (hover, focus, touch or click). If the script or its frame is
 // blocked (CSP, content blocker, offline), the link keeps working as a link.
-(function () {
+// The shared shell (/js/shell.js) calls this each time the page is shown,
+// with a signal that fires when the visitor navigates away.
+(window.__pages || (window.__pages = {})).booking = function (signal) {
     'use strict';
 
     var CAL_ORIGIN = 'https://app.cal.com';
@@ -169,7 +171,7 @@
     document.addEventListener('securitypolicyviolation', function (e) {
         var uri = e.blockedURI || '';
         if (uri.indexOf(CAL_ORIGIN) === 0 || uri.indexOf('https://cal.com') === 0) block();
-    });
+    }, { signal: signal });
 
     Array.prototype.forEach.call(links, function (link) {
         var calLink = link.getAttribute('data-book-link');
@@ -192,4 +194,4 @@
         closePanel();
         if (opener) opener.focus();
     });
-})();
+};

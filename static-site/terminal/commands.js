@@ -3,10 +3,19 @@ const sectionLabels = (t) => (t.config.sections || []).map((s) => s.label);
 const projectSlugs = (t) => (t.config.projects || []).map((p) => p.slug);
 const pad = (s, n) => (s.length >= n ? s + ' ' : s + ' '.repeat(n - s.length));
 
-function findSection(t, name) {
+function sectionFor(t, name) {
     const q = (name || '').toLowerCase().replace(/^~\//, '').replace(/\/$/, '');
-    const s = (t.config.sections || []).find((x) => x.label === q || x.id === q);
+    return (t.config.sections || []).find((x) => x.label === q || x.id === q) || null;
+}
+function findSection(t, name) {
+    const s = sectionFor(t, name);
     return s ? document.getElementById(s.id) : null;
+}
+// Sections live on the home page. From any other page, go there first.
+function goHome(hash) {
+    const href = '/' + (hash ? '#' + hash : '');
+    if (window.__site && window.__site.navigate) window.__site.navigate(href);
+    else location.assign(href);
 }
 
 export const commands = [
@@ -34,9 +43,10 @@ export const commands = [
         name: 'ls',
         summary: 'list page sections',
         run(args, t) {
-            const labels = sectionLabels(t).filter((l) => findSection(t, l));
+            const here = sectionLabels(t).filter((l) => findSection(t, l));
+            const labels = here.length ? here : sectionLabels(t);
             t.print(labels.map((l) => l + '/').join('  '));
-            t.print(t.dim('cd <section> to jump there'));
+            t.print(t.dim(here.length ? 'cd <section> to jump there' : 'cd <section> to jump there on the home page'));
         },
     },
     {
@@ -46,10 +56,14 @@ export const commands = [
         run(args, t) {
             const name = args[0];
             if (!name || name === '~' || name === '..' || name === '/') {
+                if (location.pathname !== '/') { t.close(); goHome(); return; }
                 window.scrollTo({ top: 0, behavior: t.reduced() ? 'auto' : 'smooth' });
                 return;
             }
-            if (!t.goTo(findSection(t, name))) t.print(`cd: no such section: ${name}. Try `, t.accent('ls'));
+            if (t.goTo(findSection(t, name))) return;
+            const s = sectionFor(t, name);
+            if (s && location.pathname !== '/') { t.close(); goHome(s.id); return; }
+            t.print(`cd: no such section: ${name}. Try `, t.accent('ls'));
         },
     },
     {
