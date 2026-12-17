@@ -10,7 +10,7 @@
     const root = document.querySelector('[data-page="security"]');
     if (!root) return;
 
-    const PROBES = '/js/probes.js?v=4';
+    const PROBES = '/js/probes.js?v=5';
     const RANGE_URL = 'https://api.pwnedpasswords.com/range/';
 
     function loadProbes() {

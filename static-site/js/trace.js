@@ -6,7 +6,7 @@
     'use strict';
     const pages = window.__pages || (window.__pages = {});
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const VERSION = '4';
+    const VERSION = '5';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const wide = matchMedia('(min-width: 900px)');
     const overlay = matchMedia('(max-width: 1679px)'); // card over the hero, not the gutter
