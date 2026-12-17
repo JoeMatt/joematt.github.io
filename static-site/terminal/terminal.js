@@ -1,14 +1,18 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
 // It never sends anything anywhere: the only request is the same-origin config.
-const VERSION = '2';
+const VERSION = '3';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');
+// Below this width the side margin is too narrow for the log, so the latest
+// line peeks out of the >_ button for a moment instead of sitting behind content.
+const roomy = matchMedia('(min-width: 1704px)');
 const MAX_LINES = 12;
 const CRT_KEY = 'st-crt';
 const BOOT_KEY = 'st-booted';
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
 
 function isEditable(el) {
@@ -89,35 +93,67 @@ class SiteTerminal extends HTMLElement {
         this.button.setAttribute('aria-haspopup', 'dialog');
         this.button.title = 'Open terminal ( ` )';
         this.button.textContent = '>_';
+        this.peek = document.createElement('span');
+        this.peek.className = 'st-peek';
+        this.peek.setAttribute('aria-hidden', 'true');
+        this.button.appendChild(this.peek);
         this.button.addEventListener('click', () => this.open());
         document.body.appendChild(this.button);
     }
 
     // Lines are batched into one animation frame and the oldest element is
-    // reused, so the log never holds more than MAX_LINES nodes.
+    // reused, so the log never holds more than MAX_LINES nodes. While the boot
+    // lines type out, other lines wait so they don't land in the middle.
     write(text) {
         if (!this.log || !desktop.matches) return;
         this.queue.push(text);
-        if (!this.frame) this.frame = requestAnimationFrame(() => this.flush());
+        if (!this.frame && !this.booting) this.frame = requestAnimationFrame(() => this.flush());
     }
 
     flush() {
         this.frame = 0;
-        for (const text of this.queue.splice(0)) {
-            let line = this.lines.length >= MAX_LINES ? this.lines.shift() : document.createElement('div');
-            line.className = 'st-line';
-            line.textContent = text;
-            this.log.appendChild(line);
-            this.lines.push(line);
+        for (const text of this.queue.splice(0)) this.addLine(text);
+    }
+
+    addLine(text) {
+        const line = this.lines.length >= MAX_LINES ? this.lines.shift() : document.createElement('div');
+        line.className = 'st-line';
+        line.textContent = text;
+        this.log.appendChild(line);
+        this.lines.push(line);
+        this.showPeek(text);
+        return line;
+    }
+
+    showPeek(text) {
+        if (!this.peek || roomy.matches || !text) return;
+        this.peek.textContent = text;
+        this.button.classList.add('st-peeking');
+        clearTimeout(this.peekTimer);
+        this.peekTimer = setTimeout(() => this.button.classList.remove('st-peeking'), 2600);
+    }
+
+    async typeLine(text) {
+        const line = this.addLine('');
+        this.showPeek(text);
+        for (let i = 1; i <= text.length; i++) {
+            line.textContent = text.slice(0, i);
+            await wait(18);
         }
     }
 
-    boot() {
+    async boot() {
         let booted = false;
         try { booted = !!sessionStorage.getItem(BOOT_KEY); sessionStorage.setItem(BOOT_KEY, '1'); } catch (e) {}
         const lines = (this.config.boot || []);
-        if (booted || reduced.matches) { lines.slice(-1).forEach((l) => this.write(l)); return; }
-        lines.forEach((l, i) => setTimeout(() => this.write(l), i * 220));
+        if (booted || reduced.matches || !desktop.matches) { lines.slice(-1).forEach((l) => this.write(l)); return; }
+        this.booting = true;
+        try {
+            for (const l of lines) { await this.typeLine(l); await wait(140); }
+        } finally {
+            this.booting = false;
+            if (this.queue.length && !this.frame) this.frame = requestAnimationFrame(() => this.flush());
+        }
     }
 
     // Sections are looked up again after each in-site navigation (the shared
