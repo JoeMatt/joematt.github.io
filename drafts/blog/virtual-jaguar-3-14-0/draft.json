@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-3-14-0",
+  "title": "Virtual Jaguar v3.14.0: sharp pixels, live JERRY timers, GameDrive SD timing",
+  "dek": "v3.14.0 shipped on 2026-12-07 with 30 commits since v3.13.1, touching 79 files (+3,078 / −182). The picture stays sharp with smoothing off, JERRY timers count down when read, and homebrew developers get two new opt-in diagnostics.",
+  "date": "2026-12-07",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "release",
+    "tag": "v3.14.0",
+    "url": "https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.14.0"
+  },
+  "facts": {
+    "previous_tag": "v3.13.1",
+    "commits": 30,
+    "compare_url": "https://github.com/libretro/virtualjaguar-libretro/compare/v3.13.1...v3.14.0",
+    "files": 79,
+    "additions": 3078,
+    "deletions": 182
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "WARN",
+    "words": 665,
+    "em_dashes": 0,
+    "sentence_stddev": 5.6
+  },
+  "generated": "2026-12-16"
+}
