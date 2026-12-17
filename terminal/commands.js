@@ -194,7 +194,7 @@ export const commands = [
         summary: 'Do the Math',
         run(args, t) {
             t.pre('  ATARI JAGUAR\n  64-BIT\n  DO THE MATH.');
-            t.print('Play it in your browser: ', t.link('Virtual Jaguar', 'https://jaguar.provenance-emu.com/app.html'));
+            t.print('Play it in your browser: ', t.link('Virtual Jaguar', 'https://virtualjaguar.org/app.html'));
         },
     },
     {
