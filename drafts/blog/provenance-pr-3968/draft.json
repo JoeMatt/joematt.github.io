@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "provenance-pr-3968",
+  "title": "Provenance moves library sharing to ContinuityKit 2.0",
+  "dek": "PR #3968 replaces three sharing listeners with one TLS listener and one `_pvcontinuity._tcp` advert. 4 commits, 74 files, 1,752 lines added and 6,909 deleted.",
+  "date": "2026-12-07",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "iOS",
+    "tvOS"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/Provenance",
+    "kind": "pull_request",
+    "pull_request": 3968,
+    "url": "https://github.com/Provenance-Emu/Provenance/pull/3968"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 4,
+    "files": 74,
+    "additions": 1752,
+    "deletions": 6909,
+    "merge_commit": "331ac903d8d9ac6b1771d6fb41289a4d8612891e"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "WARN",
+    "words": 424,
+    "em_dashes": 0,
+    "sentence_stddev": 5.5
+  },
+  "generated": "2026-12-17"
+}
