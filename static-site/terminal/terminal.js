@@ -1,0 +1,203 @@
+// <site-terminal>: a dim navigation log in the bottom-left corner that can
+// open into a real prompt. Passive layer only; the shell loads on first open.
+// It never sends anything anywhere: the only request is the same-origin config.
+const VERSION = '1';
+const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const desktop = matchMedia('(min-width: 900px)');
+const MAX_LINES = 12;
+const CRT_KEY = 'st-crt';
+const BOOT_KEY = 'st-booted';
+
+const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
+
+function isEditable(el) {
+    if (!el) return false;
+    const tag = el.tagName;
+    return el.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
+function loadCss() {
+    if (document.querySelector('link[data-site-terminal]')) return Promise.resolve();
+    return new Promise((resolve) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = asset('./terminal.css');
+        link.dataset.siteTerminal = '';
+        link.onload = link.onerror = () => resolve();
+        document.head.appendChild(link);
+    });
+}
+
+export function setCrt(on) {
+    let el = document.querySelector('.st-crt');
+    if (on && !el) {
+        el = document.createElement('div');
+        el.className = 'st-crt';
+        el.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(el);
+    } else if (!on && el) {
+        el.remove();
+    }
+    document.documentElement.classList.toggle('st-crt-on', !!on);
+    try { on ? localStorage.setItem(CRT_KEY, '1') : localStorage.removeItem(CRT_KEY); } catch (e) {}
+}
+
+class SiteTerminal extends HTMLElement {
+    connectedCallback() {
+        this.config = null;
+        this.lines = [];
+        this.queue = [];
+        this.frame = 0;
+        this.shell = null;
+        this.shellLoading = null;
+        this.onKey = this.onKey.bind(this);
+        document.addEventListener('keydown', this.onKey);
+        idle(() => this.start());
+    }
+
+    disconnectedCallback() {
+        document.removeEventListener('keydown', this.onKey);
+        this.observer && this.observer.disconnect();
+    }
+
+    async start() {
+        await loadCss();
+        try {
+            const res = await fetch(this.getAttribute('config') || '/terminal.config.json', { credentials: 'same-origin' });
+            this.config = await res.json();
+        } catch (e) {
+            this.config = { sections: [], projects: [], links: {}, boot: [] };
+        }
+        try { if (localStorage.getItem(CRT_KEY)) setCrt(true); } catch (e) {}
+        this.render();
+        this.watchSections();
+        this.watchLinks();
+        this.boot();
+    }
+
+    render() {
+        this.log = document.createElement('div');
+        this.log.className = 'st-log';
+        this.log.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(this.log);
+
+        this.button = document.createElement('button');
+        this.button.type = 'button';
+        this.button.className = 'st-button';
+        this.button.setAttribute('aria-label', 'Open terminal');
+        this.button.setAttribute('aria-haspopup', 'dialog');
+        this.button.title = 'Open terminal ( ` )';
+        this.button.textContent = '>_';
+        this.button.addEventListener('click', () => this.open());
+        document.body.appendChild(this.button);
+    }
+
+    // Lines are batched into one animation frame and the oldest element is
+    // reused, so the log never holds more than MAX_LINES nodes.
+    write(text) {
+        if (!this.log || !desktop.matches) return;
+        this.queue.push(text);
+        if (!this.frame) this.frame = requestAnimationFrame(() => this.flush());
+    }
+
+    flush() {
+        this.frame = 0;
+        for (const text of this.queue.splice(0)) {
+            let line = this.lines.length >= MAX_LINES ? this.lines.shift() : document.createElement('div');
+            line.className = 'st-line';
+            line.textContent = text;
+            this.log.appendChild(line);
+            this.lines.push(line);
+        }
+    }
+
+    boot() {
+        let booted = false;
+        try { booted = !!sessionStorage.getItem(BOOT_KEY); sessionStorage.setItem(BOOT_KEY, '1'); } catch (e) {}
+        const lines = (this.config.boot || []);
+        if (booted || reduced.matches) { lines.slice(-1).forEach((l) => this.write(l)); return; }
+        lines.forEach((l, i) => setTimeout(() => this.write(l), i * 220));
+    }
+
+    watchSections() {
+        const sections = (this.config.sections || [])
+            .map((s) => ({ ...s, el: document.getElementById(s.id) }))
+            .filter((s) => s.el);
+        if (!sections.length || !('IntersectionObserver' in window)) return;
+        const byEl = new Map(sections.map((s) => [s.el, s]));
+        let current = null;
+        this.observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const s = byEl.get(entry.target);
+                if (!s || s === current) continue;
+                current = s;
+                const max = document.documentElement.scrollHeight - innerHeight;
+                const pct = max > 0 ? Math.round((scrollY / max) * 100) : 0;
+                this.write(`> cd ~/${s.label}  [${pct}%]`);
+            }
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        sections.forEach((s) => this.observer.observe(s.el));
+    }
+
+    watchLinks() {
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest && e.target.closest('a[href]');
+            if (!a || (this.panel && this.panel.contains(a))) return;
+            const href = a.getAttribute('href');
+            if (href.startsWith('#')) return; // section changes are logged by the observer
+            let label = href;
+            try {
+                const u = new URL(a.href);
+                if (u.protocol === 'mailto:') label = 'mail';
+                else label = u.origin === location.origin ? u.pathname : u.host + u.pathname.replace(/\/$/, '');
+            } catch (e) {}
+            this.write(`> open ${label}${a.target === '_blank' ? ' (new tab)' : ''}`);
+        }, { capture: true, passive: true });
+        document.addEventListener('toggle', (e) => {
+            const d = e.target;
+            if (d && d.classList && d.classList.contains('drawer') && d.open) {
+                const label = d.querySelector('.drawer-label');
+                if (label) this.write(`> expand ${label.textContent.trim().toLowerCase().replace(/\s+/g, '-')}`);
+            }
+        }, true);
+    }
+
+    onKey(e) {
+        if (this.isOpen()) return;
+        if (e.key !== '`' && e.key !== '~') return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+        if (isEditable(document.activeElement)) return;
+        const search = document.getElementById('searchOverlay');
+        if (search && search.classList.contains('open')) return;
+        e.preventDefault();
+        this.open();
+    }
+
+    isOpen() { return !!(this.shell && this.shell.isOpen()); }
+
+    async open() {
+        if (!this.shell) {
+            if (!this.shellLoading) {
+                this.shellLoading = Promise.all([loadCss(), import(asset('./shell.js'))]).then(([, mod]) => {
+                    const host = this;
+                    this.shell = mod.createShell(this, {
+                        get config() { return host.config || { sections: [], projects: [], links: {}, resume: {}, whoami: [], fortunes: [] }; },
+                        asset,
+                        setCrt,
+                        crtOn: () => !!document.querySelector('.st-crt'),
+                    });
+                    this.panel = this.shell.panel;
+                });
+            }
+            await this.shellLoading;
+        }
+        this.write('> open terminal');
+        this.shell.open(document.activeElement);
+    }
+
+    close() { this.shell && this.shell.close(); }
+}
+
+if (!customElements.get('site-terminal')) customElements.define('site-terminal', SiteTerminal);

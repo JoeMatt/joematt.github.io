@@ -1,0 +1,200 @@
+// Command registry. Each command: name, aliases, summary, hidden, run(args, t, line), complete(t).
+const sectionLabels = (t) => (t.config.sections || []).map((s) => s.label);
+const projectSlugs = (t) => (t.config.projects || []).map((p) => p.slug);
+const pad = (s, n) => (s.length >= n ? s + ' ' : s + ' '.repeat(n - s.length));
+
+function findSection(t, name) {
+    const q = (name || '').toLowerCase().replace(/^~\//, '').replace(/\/$/, '');
+    const s = (t.config.sections || []).find((x) => x.label === q || x.id === q);
+    return s ? document.getElementById(s.id) : null;
+}
+
+export const commands = [
+    {
+        name: 'help',
+        summary: 'list commands; help <cmd> for detail',
+        complete: (t) => t.commands.filter((c) => !c.hidden).map((c) => c.name).concat('--all'),
+        run(args, t) {
+            const all = args[0] === '--all';
+            if (args[0] && !all) {
+                const c = findCommand(args[0].toLowerCase(), []);
+                if (!c) return t.print(`help: no such command: ${args[0]}`);
+                t.print(t.accent(c.name), ` ${c.summary}`);
+                if (c.aliases) t.print(t.dim(`aliases: ${c.aliases.join(', ')}`));
+                return;
+            }
+            t.commands.filter((c) => all || !c.hidden).forEach((c) => {
+                t.print(t.accent(pad(c.name, 10)), c.hidden ? t.dim(c.summary) : c.summary);
+            });
+            if (!all) t.print(t.dim('there may be more. help --all'));
+        },
+    },
+    { name: 'clear', summary: 'clear the screen (or Ctrl+L)', run: (a, t) => t.clear() },
+    {
+        name: 'ls',
+        summary: 'list page sections',
+        run(args, t) {
+            const labels = sectionLabels(t).filter((l) => findSection(t, l));
+            t.print(labels.map((l) => l + '/').join('  '));
+            t.print(t.dim('cd <section> to jump there'));
+        },
+    },
+    {
+        name: 'cd',
+        summary: 'jump to a section: cd experience',
+        complete: sectionLabels,
+        run(args, t) {
+            const name = args[0];
+            if (!name || name === '~' || name === '..' || name === '/') {
+                window.scrollTo({ top: 0, behavior: t.reduced() ? 'auto' : 'smooth' });
+                return;
+            }
+            if (!t.goTo(findSection(t, name))) t.print(`cd: no such section: ${name}. Try `, t.accent('ls'));
+        },
+    },
+    {
+        name: 'projects',
+        summary: 'list projects; open <project> to visit one',
+        run(args, t) {
+            const list = t.config.projects || [];
+            const w = Math.max(...list.map((p) => p.slug.length), 4) + 2;
+            list.forEach((p) => t.print(t.accent(pad(p.slug, w)), p.line));
+            t.print(t.dim('open <project> to go to its card or site'));
+        },
+    },
+    {
+        name: 'open',
+        summary: 'open <project>: its card on this page, or its site',
+        complete: projectSlugs,
+        run(args, t) {
+            const q = (args[0] || '').toLowerCase();
+            const p = (t.config.projects || []).find((x) => x.slug === q || x.name.toLowerCase() === q);
+            if (!p) return t.print(`open: no such project: ${args[0] || ''}. Try `, t.accent('projects'));
+            const card = p.cardId && document.getElementById(p.cardId);
+            if (card) {
+                t.goTo(card);
+                t.print(`${p.name}: `, t.link(p.url.replace(/^https?:\/\//, ''), p.url));
+            } else {
+                t.print(`opening ${p.name} in a new tab`);
+                t.openUrl(p.url);
+            }
+        },
+    },
+    {
+        name: 'resume',
+        summary: 'a short resume, plus the ncurses version',
+        run(args, t) {
+            const r = t.config.resume || {};
+            (r.lines || []).forEach((l) => t.print(l));
+            if (r.clone) { t.print(''); t.print(t.dim('# the full thing runs in your terminal:')); t.pre(r.clone); }
+            if (r.pdf) t.print('PDF: ', t.link('releases', r.pdf));
+        },
+    },
+    {
+        name: 'github',
+        summary: 'open GitHub; github <repo> opens a repo',
+        run(args, t) {
+            const links = t.config.links || {};
+            const base = links.github || 'https://github.com/JoeMatt';
+            const repo = (args[0] || '').replace(/[^\w.-]/g, '');
+            const url = repo ? `https://github.com/${links.githubUser || 'JoeMatt'}/${repo}` : base;
+            t.print('opening ', t.link(url.replace('https://', ''), url));
+            t.openUrl(url);
+        },
+    },
+    {
+        name: 'contact',
+        summary: 'how to reach Joe',
+        run(args, t) {
+            const l = t.config.links || {};
+            if (l.email) t.print('email    ', t.link(l.email, `mailto:${l.email}`));
+            if (l.linkedin) t.print('linkedin ', t.link('in/joemattiello', l.linkedin));
+            if (l.github) t.print('github   ', t.link(l.github.replace('https://', ''), l.github));
+        },
+    },
+    {
+        name: 'hire',
+        summary: 'consulting: strategy, audits, retainers',
+        run(args, t) {
+            const l = t.config.links || {};
+            t.print('Consulting offer: ', t.link('/consulting/', l.consulting || '/consulting/', false));
+            if (l.email) t.print('Or write: ', t.link(l.email, `mailto:${l.email}`));
+        },
+    },
+    { name: 'whoami', summary: 'who is this', run: (a, t) => (t.config.whoami || []).forEach((l) => t.print(l)) },
+    {
+        name: 'history',
+        summary: 'commands you typed',
+        run(args, t) { t.history.forEach((h, i) => t.print(t.dim(String(i + 1).padStart(3) + '  '), h)); },
+    },
+    { name: 'exit', aliases: ['quit', 'logout'], summary: 'close the terminal', run: (a, t) => t.close() },
+
+    // Easter eggs, listed only by help --all.
+    {
+        name: 'crt',
+        hidden: true,
+        summary: 'toggle a CRT filter (remembered)',
+        complete: () => ['on', 'off'],
+        run(args, t) {
+            const on = args[0] === 'on' ? true : args[0] === 'off' ? false : !t.crtOn();
+            t.setCrt(on);
+            t.print(on ? 'CRT on. Degauss with `crt off`.' : 'CRT off.');
+        },
+    },
+    {
+        name: 'scan',
+        aliases: ['nmap'],
+        hidden: true,
+        summary: 'what your browser tells every website',
+        async run(args, t) {
+            const mod = await import(t.asset('./scan.js'));
+            await mod.runScan(t);
+        },
+    },
+    {
+        name: 'sudo',
+        hidden: true,
+        summary: 'try it',
+        run: (a, t) => t.print('Nice try. This incident will be reported to /dev/null.'),
+    },
+    {
+        name: 'rm',
+        hidden: true,
+        summary: 'rm -rf /',
+        async run(args, t, line) {
+            if (!/-\w*r\w*f|-\w*f\w*r/.test(line)) return t.print('rm: nothing here is yours to delete.');
+            const bar = t.print('');
+            const steps = t.reduced() ? [20] : [1, 4, 7, 10, 13, 16, 19, 20];
+            t.busy(true);
+            for (const n of steps) {
+                bar.textContent = `deleting / [${'#'.repeat(n)}${'.'.repeat(20 - n)}] ${n * 5}%`;
+                if (!t.reduced()) await new Promise((r) => setTimeout(r, 140));
+            }
+            t.busy(false);
+            t.print('Just kidding.');
+        },
+    },
+    {
+        name: 'jaguar',
+        hidden: true,
+        summary: 'Do the Math',
+        run(args, t) {
+            t.pre('  ATARI JAGUAR\n  64-BIT\n  DO THE MATH.');
+            t.print('Play it in your browser: ', t.link('Virtual Jaguar', 'https://jaguar.provenance-emu.com/app.html'));
+        },
+    },
+    {
+        name: 'fortune',
+        hidden: true,
+        summary: 'a random line',
+        run(args, t) {
+            const f = t.config.fortunes || [];
+            t.print(f.length ? f[Math.floor(Math.random() * f.length)] : 'Reply hazy, try again.');
+        },
+    },
+];
+
+export function findCommand(name, args) {
+    if (name === 'nmap' && args[0] && args[0] !== 'localhost' && args[0] !== '127.0.0.1') return null;
+    return commands.find((c) => c.name === name || (c.aliases && c.aliases.includes(name)));
+}
