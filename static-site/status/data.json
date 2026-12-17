@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-12-17T05:14:25Z",
-  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/49981895247",
+  "last_updated": "2026-12-17T05:18:41Z",
+  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/49982500734",
   "html_check": {
     "passed": true,
     "error_count": 0
   },
   "lighthouse": {
-    "performance": 56,
+    "performance": 86,
     "accessibility": 93,
     "best_practices": 93,
     "seo": 100,
-    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797484455200-86221.report.html"
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797484713472-44745.report.html"
   },
   "observatory": {
     "grade": "A+",
@@ -21,7 +21,7 @@
   },
   "oss_impact": {
     "total_stars": 28944,
-    "total_prs_merged": 2384,
+    "total_prs_merged": 2385,
     "total_contributors": 83,
     "provenance_stars": 6439,
     "provenance_downloads": 421522,
