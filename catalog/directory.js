@@ -1,14 +1,3 @@
-const projectMenu = document.querySelector('#project-menu');
-document.addEventListener('click', event => {
-    if (!projectMenu.contains(event.target) || event.target.closest('a')) projectMenu.open = false;
-});
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && projectMenu.open) {
-        projectMenu.open = false;
-        projectMenu.querySelector('summary').focus();
-    }
-});
-
 // GitHub linguist colors for the languages in the snapshot.
 const languageColors = {
     'C': '#555555', 'C++': '#f34b7d', 'C#': '#178600', 'Swift': '#F05138', 'Objective-C': '#438eff',
@@ -19,6 +8,7 @@ const languageColors = {
 };
 
 async function loadDirectory() {
+    if (!document.querySelector('#repo-results')) return;
     const response = await fetch('/catalog/repositories.json');
     if (!response.ok) throw new Error('Repository snapshot unavailable');
     const { projects, date } = await response.json();
@@ -123,4 +113,7 @@ async function loadDirectory() {
     document.querySelector('#repo-directory').hidden = false;
     document.querySelector('#repo-fallback').hidden = true;
 }
-loadDirectory().catch(error => console.warn(error.message));
+// The shared shell (/js/shell.js) calls this each time the home page is shown.
+(window.__pages || (window.__pages = {})).directory = function () {
+    loadDirectory().catch(error => console.warn(error.message));
+};

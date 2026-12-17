@@ -8,6 +8,10 @@
 <meta name="description" content="Live operational status for joemattiello.dev — Lighthouse, security headers, link check, and open-source impact metrics. Audited on every deploy.">
 <link rel="canonical" href="https://joemattiello.dev/status/">
 <link rel="icon" href="/favicon.ico">
+<!-- shell-head -->
+<link rel="stylesheet" href="/css/shell.css?v=1">
+<link rel="stylesheet" href="/catalog/directory.css?v=2">
+<!-- /shell-head -->
 <style>
 /* Self-hosted fonts (replaces Google Fonts) */
 @font-face {
@@ -115,16 +119,6 @@ a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; }
 a:hover { color: var(--accent-cyan); }
 
 /* Subtle background grain */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-        radial-gradient(circle at 20% 0%, rgba(0,229,153,0.04) 0%, transparent 40%),
-        radial-gradient(circle at 80% 100%, rgba(0,194,255,0.03) 0%, transparent 40%);
-    pointer-events: none;
-    z-index: 0;
-}
 
 .container {
     max-width: 1080px;
@@ -135,7 +129,7 @@ body::before {
 }
 
 /* Top nav */
-nav.top {
+.page-crumbs {
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--border-subtle);
     background: rgba(6,7,11,0.85);
@@ -499,8 +493,43 @@ footer.page a { color: var(--text-secondary); }
     <script src="/js/ga.js"></script>
 </head>
 <body>
+<!-- site-shell -->
+<div class="site-bg" id="siteBg" aria-hidden="true"><canvas id="siteCanvas"></canvas></div>
+<nav id="nav">
+    <a class="nav-logo" href="/" aria-label="joemattiello.dev home">joe<span>@</span>mattiello <span>~$</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#about">About</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://jaguar.provenance-emu.com/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="/#projects">Featured projects</a><a href="/#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://jaguar.provenance-emu.com/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
+        </div></details></li>
+        <li><a href="/#impact">Impact</a></li>
+        <li><a href="/consulting/">Hire</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/blog/">Writing</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#opensource">Open Source</a></li>
+        <li><a href="/#press">Recognition</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#beyond">Life</a></li>
+    </ul>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search <kbd>⌘K</kbd>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<!-- /site-shell -->
 
-<nav class="top">
+<div id="page" data-page="status">
+
+<div class="page-crumbs">
     <div class="container nav-row">
         <div class="nav-brand">
             <a href="/">joe<span class="at">@</span>mattiello</a>
@@ -509,7 +538,7 @@ footer.page a { color: var(--text-secondary); }
         </div>
         <a href="/" class="nav-back">← Back to site</a>
     </div>
-</nav>
+</div>
 
 <header class="page">
     <div class="container">
@@ -627,7 +656,32 @@ footer.page a { color: var(--text-secondary); }
     </div>
 </footer>
 
-<script src="/status/status.js"></script>
+</div><!-- /page -->
 
+<!-- site-search -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+        <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search skills, companies, projects..." autocomplete="off" spellcheck="false">
+            <span class="search-esc" id="searchClose">ESC</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> go to section</span>
+            <span><kbd>esc</kbd> close</span>
+        </div>
+    </div>
+</div>
+<!-- /site-search -->
+
+<script src="/status/status.js?v=2" data-mount="status"></script>
+
+<!-- shell-tail -->
+<site-terminal config="/terminal.config.json"></site-terminal>
+<script type="module" src="/terminal/terminal.js?v=2"></script>
+<script defer src="/js/shell.js?v=1"></script>
+<!-- /shell-tail -->
 </body>
 </html>
