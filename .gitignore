@@ -5,3 +5,4 @@
 /.hugo_build.lock
 .superpowers/
 __pycache__/
+tests/terminal/node_modules/

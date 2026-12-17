@@ -1,0 +1,70 @@
+{
+  "prompt": "guest@joemattiello.dev:~$",
+  "boot": [
+    "joemattiello.dev shell v0.1",
+    "mounting ~/joe ... ok",
+    "loading case studies ... ok",
+    "press ` for a prompt"
+  ],
+  "sections": [
+    { "id": "hero", "label": "home" },
+    { "id": "glance", "label": "glance" },
+    { "id": "impact", "label": "case-studies" },
+    { "id": "projects", "label": "projects" },
+    { "id": "experience", "label": "experience" },
+    { "id": "press", "label": "recognition" },
+    { "id": "testimonials", "label": "testimonials" },
+    { "id": "about", "label": "about" },
+    { "id": "skills", "label": "skills" },
+    { "id": "opensource", "label": "open-source" },
+    { "id": "faq", "label": "faq" },
+    { "id": "education", "label": "education" },
+    { "id": "beyond", "label": "life" }
+  ],
+  "projects": [
+    { "slug": "provenance", "name": "Provenance", "line": "Multi-system emulator for iOS, tvOS and macOS", "url": "https://provenance-emu.com" },
+    { "slug": "icube", "name": "iCube", "line": "GameCube and Wii emulator for Apple devices", "url": "https://icube-emu.com", "cardId": "project-icube" },
+    { "slug": "ifly", "name": "iFly", "line": "Dreamcast emulator for Apple devices", "url": "https://ifly-emu.com", "cardId": "project-ifly" },
+    { "slug": "virtual-jaguar", "name": "Virtual Jaguar", "line": "Atari Jaguar emulator, libretro core", "url": "https://jaguar.provenance-emu.com/app.html", "cardId": "cs-virtual-jaguar" },
+    { "slug": "jaguar-240p", "name": "Jaguar 240p Test Suite", "line": "Video test suite for the Atari Jaguar", "url": "https://github.com/JoeMatt/atari_jaguar_240p_test_suite" },
+    { "slug": "ecs", "name": "Emulator Content Server", "line": "Self-hosted ROM library server", "url": "https://provenance-emu.com/emulator-content-server/", "cardId": "project-ecs" },
+    { "slug": "drobo-driverkit", "name": "Drobo DriverKit", "line": "Drobo support on Apple silicon", "url": "https://joemattiello.dev/drobo-driverkit/", "cardId": "project-drobo-driverkit" },
+    { "slug": "usbsmart", "name": "USBSmart", "line": "SMART data for USB drives on macOS", "url": "https://joemattiello.dev/usbsmart/", "cardId": "project-usbsmart" },
+    { "slug": "drivemanager", "name": "DriveManager", "line": "Drive management for macOS", "url": "https://joemattiello.dev/DriveManager/", "cardId": "project-drive-manager" },
+    { "slug": "drivelink", "name": "DriveLink", "line": "Swift package for pairing Macs for remote storage", "url": "https://github.com/JoeMatt/drivelink", "cardId": "project-drivelink" },
+    { "slug": "sidestore", "name": "SideStore", "line": "Sideloading for iOS (admin)", "url": "https://sidestore.io" },
+    { "slug": "hero", "name": "Hero Transitions", "line": "UIKit transition library (admin)", "url": "https://github.com/HeroTransitions/Hero" },
+    { "slug": "rxrealm", "name": "RxRealm", "line": "RxSwift bindings for Realm (admin)", "url": "https://github.com/RxSwiftCommunity/RxRealm" },
+    { "slug": "rxreachability", "name": "RxReachability", "line": "RxSwift network reachability (admin)", "url": "https://github.com/RxSwiftCommunity/RxReachability" }
+  ],
+  "links": {
+    "github": "https://github.com/JoeMatt",
+    "githubUser": "JoeMatt",
+    "linkedin": "https://www.linkedin.com/in/joemattiello/",
+    "email": "mail@joemattiello.com",
+    "consulting": "/consulting/",
+    "blog": "/blog/"
+  },
+  "resume": {
+    "lines": [
+      "Joseph Mattiello",
+      "Engineering Leader & Mobile Architect",
+      "",
+      "> writing iOS apps since before the App Store",
+      "> 3 patents, 29k+ GitHub stars, 17 years deep",
+      "> admin of Hero (22k stars) + creator of Provenance (6k stars)",
+      "> wrote the camera, mic, and MIDI drivers in RetroArch for Apple"
+    ],
+    "clone": "git clone https://github.com/JoeMatt/joseph.mattiello.resume.git && cd joseph.mattiello.resume && swift run",
+    "pdf": "https://github.com/JoeMatt/joseph.mattiello.resume/releases"
+  },
+  "whoami": [
+    "Joseph Mattiello: Engineering Leader & Mobile Architect.",
+    "iOS engineering meets AI infrastructure. Try `projects` or `hire`."
+  ],
+  "fortunes": [
+    "writing iOS apps since before the App Store",
+    "building emulators that run on Apple Silicon without JIT",
+    "wrench on an M2 CS and spin records when AFK"
+  ]
+}

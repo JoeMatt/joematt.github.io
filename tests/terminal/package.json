@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node terminal.test.mjs && REDUCE=1 node terminal.test.mjs" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

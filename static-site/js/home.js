@@ -264,6 +264,8 @@ document.querySelectorAll('.skill-item[data-projects]').forEach(item => {
 
 // ===== UNIVERSAL SEARCH =====
 const searchIndex = [
+    // Actions
+    { title: 'Open terminal', desc: 'A real prompt: help, projects, resume, github. Shortcut: ` (backtick)', section: '', icon: '>_', category: 'Actions', action: 'terminal' },
     // Sections
     { title: 'About', desc: '17+ years, engineering leader, mobile architect', section: 'about', icon: '👤', category: 'Sections' },
     { title: 'Featured Projects', desc: 'Provenance, Virtual Jaguar, iCube, iFly, Content Server, Mac storage drivers', section: 'projects', icon: '🚀', category: 'Sections' },
@@ -418,7 +420,7 @@ function renderResults(query) {
     for (const [cat, items] of Object.entries(grouped)) {
         html += `<div class="search-section-label">${cat}</div>`;
         items.forEach(item => {
-            html += `<div class="search-result" data-idx="${idx}" data-section="${item.section}" ${item.url ? `data-url="${item.url}"` : ''}>
+            html += `<div class="search-result" data-idx="${idx}" data-section="${item.section}" ${item.url ? `data-url="${item.url}"` : ''} ${item.action ? `data-action="${item.action}"` : ''}>
                 <div class="search-result-icon">${item.icon}</div>
                 <div class="search-result-text">
                     <h4>${highlightMatch(item.title, q)}</h4>
@@ -441,6 +443,12 @@ function renderResults(query) {
 }
 
 function navigateResult(el) {
+    if (el.dataset.action === 'terminal') {
+        closeSearch();
+        const term = document.querySelector('site-terminal');
+        if (term && term.open) term.open();
+        return;
+    }
     if (el.dataset.url) {
         window.open(el.dataset.url, '_blank');
     } else {
