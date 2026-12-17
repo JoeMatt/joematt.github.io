@@ -10,7 +10,7 @@
     const root = document.querySelector('[data-page="security"]');
     if (!root) return;
 
-    const PROBES = '/js/probes.js?v=3';
+    const PROBES = '/js/probes.js?v=4';
     const RANGE_URL = 'https://api.pwnedpasswords.com/range/';
 
     function loadProbes() {
@@ -115,8 +115,8 @@
         if (signal.aborted) return;
         if (fp) {
             set('fp', fp.id, 'warn', 'Built from ' + fp.sources + ' signals. It stays the same after you clear cookies or open a private window.');
-            set('canvas', fp.canvas || 'blocked', fp.canvas ? 'warn' : 'ok', fp.canvas ? 'How your graphics stack draws a hidden image.' : 'Canvas reading was blocked or randomised.');
-            set('audio', fp.audioHash || 'blocked', fp.audioHash ? 'warn' : 'ok', fp.audioHash ? 'How your audio stack renders a silent test tone.' : 'Audio reading was blocked or randomised.');
+            set('canvas', fp.canvas || 'not read', fp.canvas ? 'warn' : 'ok', fp.canvas ? 'How your graphics stack draws a hidden image.' : 'Not read: canvas was blocked, randomised or unavailable.');
+            set('audio', fp.audioHash || 'not read', fp.audioHash ? 'warn' : 'ok', fp.audioHash ? 'How your audio stack renders a silent test tone.' : 'Not read: audio was blocked, randomised or unavailable.');
             set('gpu', fp.gpu || 'hidden', fp.gpu ? 'warn' : 'ok', fp.gpu ? 'Your graphics card, read through WebGL.' : 'WebGL did not name the graphics card.');
             set('fonts', fp.fonts == null ? 'unknown' : fp.fonts + ' found', 'info', 'Checked against a fixed list of common fonts.');
             set('hw', [fp.cores ? fp.cores + ' cores' : null, fp.memory ? fp.memory + ' GB' : null].filter(Boolean).join(' · ') || 'hidden', 'info', 'Memory is rounded by the browser.');
@@ -137,8 +137,11 @@
         return Array.from(new Uint8Array(buf), (x) => x.toString(16).padStart(2, '0')).join('').toUpperCase();
     }
 
+    let checkSeq = 0; // only the newest check may write a verdict
+
     async function checkPassword(e) {
         e.preventDefault();
+        const seq = ++checkSeq;
         const pw = input.value;
         if (!pw) { out.dataset.tone = 'info'; out.textContent = 'Type a password first.'; input.focus(); return; }
         if (!window.crypto || !crypto.subtle) { out.dataset.tone = 'warn'; out.textContent = 'This browser cannot hash here (it needs HTTPS and Web Crypto).'; return; }
@@ -156,7 +159,7 @@
                 const [s, n] = line.trim().split(':');
                 if (s === suffix) { count = parseInt(n, 10) || 0; break; }
             }
-            if (signal.aborted) return;
+            if (signal.aborted || seq !== checkSeq) return;
             if (count) {
                 out.dataset.tone = 'bad';
                 out.textContent = 'Found in known breaches ' + count.toLocaleString() + ' times. Stop using it anywhere you still do.';
@@ -165,7 +168,7 @@
                 out.textContent = 'Not found in known breaches. That does not make it strong, only not leaked yet.';
             }
         } catch (err) {
-            if (signal.aborted) return;
+            if (signal.aborted || seq !== checkSeq) return;
             out.dataset.tone = 'warn';
             out.textContent = 'The check could not reach Pwned Passwords. Try again in a moment.';
         }
