@@ -117,14 +117,23 @@
         const c = result.components || {};
         const val = (k) => (c[k] && c[k].error === undefined ? c[k].value : undefined);
         const hash = (v) => (v === undefined ? null : window.FingerprintJS.murmurX64Hash128(JSON.stringify(v)).slice(0, 8));
+        // FingerprintJS reports a canvas it could not read as 'unsupported',
+        // 'skipped' or 'unstable', and audio it could not read as a negative
+        // status code. Those are not readings, so they get no hash.
+        const cv = val('canvas');
+        const canvasRead = !!cv && typeof cv === 'object' &&
+            !['unsupported', 'skipped', 'unstable'].includes(cv.geometry) &&
+            !['unsupported', 'skipped', 'unstable'].includes(cv.text);
+        const au = val('audio');
+        const audioRead = typeof au === 'number' && au > 0;
         const gl = val('webGlBasics');
         const fonts = val('fonts');
         return {
             id: result.visitorId,
             confidence: result.confidence ? result.confidence.score : null,
-            canvas: hash(val('canvas')),
-            audio: val('audio'),
-            audioHash: hash(val('audio')),
+            canvas: canvasRead ? hash(cv) : null,
+            audio: audioRead ? au : null,
+            audioHash: audioRead ? hash(au) : null,
             gpu: gl && typeof gl === 'object' ? (gl.rendererUnmasked || gl.renderer || null) : null,
             fonts: Array.isArray(fonts) ? fonts.length : null,
             cores: val('hardwareConcurrency') || null,
