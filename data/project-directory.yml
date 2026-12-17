@@ -4,7 +4,7 @@ Emulators:
   - {name: Provenance, repo: Provenance-Emu/Provenance, icon: "/img/previews/provenance-icon.webp", website: "https://provenance-emu.com", tags: [iOS, tvOS, macOS, multi-system]}
   - {name: iCube, repo: Provenance-Emu/iCube, icon: "/img/previews/icube.webp", website: "https://icube-emu.com", description: GameCube and Wii emulator for Apple devices., tags: [GameCube, Wii, Metal]}
   - {name: iFly, repo: JoeMatt/iFly-releases, icon: "/img/previews/ifly.webp", website: "https://ifly-emu.com", description: Dreamcast emulator for Apple devices., tags: [Dreamcast, Metal]}
-  - {name: Virtual Jaguar, repo: libretro/virtualjaguar-libretro, website: "https://jaguar.provenance-emu.com/app.html", tags: [Atari Jaguar, libretro]}
+  - {name: Virtual Jaguar, repo: libretro/virtualjaguar-libretro, website: "https://virtualjaguar.org/app.html", tags: [Atari Jaguar, libretro]}
   - {name: Jaguar 240p Test Suite, repo: JoeMatt/atari_jaguar_240p_test_suite, icon: "/img/logos/dir-jag240p.webp", tags: [Atari Jaguar, homebrew, test suite]}
 Storage & drivers:
   - {name: Drobo DriverKit, repo: JoeMatt/drobo-driverkit, icon: "/img/logos/dir-drobo.webp", website: "https://joemattiello.dev/drobo-driverkit/", tags: [macOS, Thunderbolt]}

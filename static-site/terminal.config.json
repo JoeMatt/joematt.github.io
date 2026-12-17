@@ -25,7 +25,7 @@
     { "slug": "provenance", "name": "Provenance", "line": "Multi-system emulator for iOS, tvOS and macOS", "url": "https://provenance-emu.com" },
     { "slug": "icube", "name": "iCube", "line": "GameCube and Wii emulator for Apple devices", "url": "https://icube-emu.com", "cardId": "project-icube" },
     { "slug": "ifly", "name": "iFly", "line": "Dreamcast emulator for Apple devices", "url": "https://ifly-emu.com", "cardId": "project-ifly" },
-    { "slug": "virtual-jaguar", "name": "Virtual Jaguar", "line": "Atari Jaguar emulator, libretro core", "url": "https://jaguar.provenance-emu.com/app.html", "cardId": "cs-virtual-jaguar" },
+    { "slug": "virtual-jaguar", "name": "Virtual Jaguar", "line": "Atari Jaguar emulator, libretro core", "url": "https://virtualjaguar.org/app.html", "cardId": "cs-virtual-jaguar" },
     { "slug": "jaguar-240p", "name": "Jaguar 240p Test Suite", "line": "Video test suite for the Atari Jaguar", "url": "https://github.com/JoeMatt/atari_jaguar_240p_test_suite" },
     { "slug": "ecs", "name": "Emulator Content Server", "line": "Self-hosted ROM library server", "url": "https://provenance-emu.com/emulator-content-server/", "cardId": "project-ecs" },
     { "slug": "drobo-driverkit", "name": "Drobo DriverKit", "line": "Drobo support on Apple silicon", "url": "https://joemattiello.dev/drobo-driverkit/", "cardId": "project-drobo-driverkit" },
