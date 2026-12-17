@@ -24,11 +24,10 @@
 .st-line:nth-last-child(n+7) { opacity: 0.3; }
 .st-line:nth-last-child(n+9) { display: none; }
 
-@media (max-width: 1279px) {
-    .st-log { height: calc(3 * 16.5px); }
-    .st-line:nth-last-child(n+4) { display: none; }
-}
-@media (max-width: 899px) {
+/* The log only shows where the side margin can hold it (about 228px at
+   1704px wide). Narrower, it would sit behind the content, so the newest line
+   peeks out of the >_ button for a moment instead. */
+@media (max-width: 1703px) {
     .st-log { display: none; }
 }
 
@@ -47,7 +46,23 @@
     opacity: 0.7;
     cursor: pointer;
     transition: opacity 0.2s, border-color 0.2s;
+    display: flex; align-items: center; gap: 0;
+    max-width: calc(100vw - 32px);
 }
+.st-peek {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-secondary, #8c919a);
+    opacity: 0;
+    transition: max-width 0.35s ease, opacity 0.2s, margin 0.35s ease;
+}
+.st-button.st-peeking { opacity: 1; }
+.st-button.st-peeking .st-peek { max-width: 300px; margin-left: 9px; opacity: 1; }
 .st-button:hover, .st-button:focus-visible, .st-button[aria-expanded="true"] { opacity: 1; border-color: var(--accent-green, #00e599); }
 .st-button:focus-visible { outline: 2px solid var(--accent-green, #00e599); outline-offset: 2px; }
 
@@ -60,21 +75,34 @@
     height: 340px;
     display: flex;
     flex-direction: column;
-    background: rgba(8, 10, 14, 0.96);
+    background: #0a0c10;
+    isolation: isolate;
     border: 1px solid rgba(0, 229, 153, 0.25);
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
     color: var(--text-primary, #e4e6ea);
     font: 13px/1.45 var(--font-mono, ui-monospace, monospace);
     overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    transform-origin: bottom left;
+    transition: opacity 0.16s ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.st-panel.is-in { opacity: 1; transform: none; }
 .st-panel[hidden] { display: none; }
+/* Title bar matches the resume demo window: traffic lights, centered title. */
 .st-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 6px 8px 6px 12px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 5px 6px 5px 12px;
+    background: #1c1c1e;
     border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
-    color: var(--text-secondary, #8c919a); font-size: 11px;
+    color: var(--text-muted, #8c919a); font-size: 11px;
 }
+.st-dots { display: flex; gap: 6px; flex: none; }
+.st-dots span { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.st-dots span:nth-child(2) { background: #febc2e; }
+.st-dots span:nth-child(3) { background: #28c840; }
+.st-title { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-close {
     background: none; border: 0; color: inherit; font: inherit; font-size: 16px; line-height: 1;
     width: 26px; height: 26px; border-radius: 4px; cursor: pointer;
@@ -135,7 +163,7 @@
 .st-crt {
     position: fixed; inset: 0; z-index: 9998; pointer-events: none;
     background:
-        repeating-linear-gradient(to bottom, rgba(0,0,0,0.22) 0, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px),
         radial-gradient(ellipse at center, rgba(0,229,153,0.04) 0%, transparent 60%, rgba(0,0,0,0.55) 100%);
     animation: st-flicker 4s steps(2) infinite;
 }
@@ -143,5 +171,5 @@
 
 @media (prefers-reduced-motion: reduce) {
     .st-crt { animation: none; }
-    .st-button { transition: none; }
+    .st-button, .st-peek, .st-panel { transition: none; }
 }

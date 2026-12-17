@@ -1,6 +1,6 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=2';
+import { commands, findCommand } from './commands.js?v=3';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -25,7 +25,10 @@ export function createShell(host, ctx) {
     panel.hidden = true;
 
     const bar = el('div', 'st-bar');
-    bar.append(el('span', 'st-title', 'guest@joemattiello.dev: ~ (zsh)'));
+    const dots = el('span', 'st-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(el('span'), el('span'), el('span'));
+    bar.append(dots, el('span', 'st-title', 'guest@joemattiello.dev: ~ (zsh)'));
     const closeBtn = el('button', 'st-close', '×');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Close terminal');
@@ -196,6 +199,10 @@ export function createShell(host, ctx) {
         if (!panel.hidden) { input.focus({ preventScroll: true }); return; }
         returnFocus = from && from !== document.body ? from : null;
         panel.hidden = false;
+        panel.classList.remove('is-in');
+        // Fade and lift in; skipped under reduced motion. Closing is instant.
+        if (reduced.matches) panel.classList.add('is-in');
+        else requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-in')));
         host.button && host.button.setAttribute('aria-expanded', 'true');
         document.documentElement.classList.add('st-open');
         fitViewport();
@@ -209,6 +216,7 @@ export function createShell(host, ctx) {
     function close() {
         if (panel.hidden) return;
         panel.hidden = true;
+        panel.classList.remove('is-in');
         host.button && host.button.setAttribute('aria-expanded', 'false');
         document.documentElement.classList.remove('st-open');
         const target = returnFocus && document.contains(returnFocus) ? returnFocus : host.button;

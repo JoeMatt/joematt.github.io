@@ -26,21 +26,23 @@ Choices that differ from the plan's build spec, on purpose:
 - **The passive log sits at `z-index: -1`**, behind in-flow content and above the page background, so it reads as a watermark. It shows only where nothing is painted over it.
 - **The panel has `data-clarity-mask`**, so Microsoft Clarity session replays don't record the scan output. Without it, "Nothing was sent" would not be true on this page.
 
-## Best finished by GPT in a real browser
+## Real-browser polish (Dec 17)
 
-Do these through a Claude Code session on the Mac, in this order. Keep to the
-limits: this branch and the draft PR only; no merge, no deploy.
+Done and checked live in Chrome at 1440 and 500 wide:
 
-1. **Look at it.** `make preview`, open http://127.0.0.1:8000 at 1440x900, 1280x800 and 390x844. Nobody has seen it rendered yet.
-2. **Passive log placement.** At 1440 wide the left margin is only ~120px, so the log is clamped to 200px and runs behind the content edge. Decide: keep the watermark overlap, shrink the font, or show it only from ~1600px. Check it isn't hidden behind the hero, which paints its own background.
-3. **Boot and typing feel.** Lines currently appear every 220ms with no per-character typing. Add a typing effect if it feels flat (skip it under reduced motion).
-4. **Panel styling.** Match the existing `.demo-window` look (traffic-light dots, title bar), tune colours, shadow and the open/close transition. Respect `prefers-reduced-motion`.
-5. **Scan box on narrow screens.** The box is 60 columns on desktop and 44 under 600px. Check that it doesn't scroll sideways at 390px; tighten the columns if it does.
-6. **CRT filter.** Tune scanline density, vignette and a faint glow. Keep it one overlay element with no `backdrop-filter`.
-7. **Phone sheet.** On a real iPhone: the sheet sits above the keyboard (`visualViewport`), the chips row scrolls, the input doesn't zoom, the `>_` button clears the home indicator.
-8. **Native caret blink.** Under reduced motion the caret still blinks (OS-controlled). A custom block cursor would fix it if that matters.
-9. **Real-browser tests.** Port `tests/terminal/terminal.test.mjs` to Playwright and add what jsdom can't check: `elementFromPoint` over the log returns the page, no horizontal scroll at 390px, axe-core on the open panel, zero network requests during `scan`, Lighthouse delta.
-10. **Bundle size.** Today, unminified and gzipped: entry 2.8 KB, shell plus commands 5.5 KB, scan 1.8 KB, CSS 1.9 KB. The plan's budgets are 4 KB and 15 KB, so keep polish inside them.
+- **Passive log placement.** The log shows only from 1704px wide, where the margin holds it. Narrower, the newest line peeks out of the `>_` button for about 2.6 s.
+- **Boot typing.** Boot lines type out per character on the first visit of a session; other lines wait until boot ends. Skipped under reduced motion.
+- **Panel styling.** Title bar with traffic-light dots like `.demo-window`, solid background, fade-and-lift open (instant under reduced motion), instant close.
+- **Scan.** Adds canvas-id (local hash), storage-quota, pdf-viewer and automation rows; Chromium-only builds now report a browser name.
+- **CRT.** Lighter scanlines; still one overlay, no `backdrop-filter`.
+- **Bundle size.** Entry 3.5 KB gz, shell plus commands 5.8 KB, scan 2.4 KB, CSS 2.3 KB.
+
+Still open:
+
+- **Phone sheet on a real iPhone** (keyboard, chips, no zoom, home indicator).
+- **Native caret** still blinks under reduced motion (OS-controlled).
+- **Playwright tests** and axe-core on the open panel.
+- **One source for ⌘K and the terminal.** The palette has richer entries than the config, so merging needs a content call.
 
 ## Hub refresh: needs Joe first
 
