@@ -76,8 +76,8 @@
             try {
                 const v = await uad.getHighEntropyValues(['platformVersion', 'fullVersionList']);
                 const brand = (v.fullVersionList || uad.brands || []).find((b) => !/not.a.brand|chromium/i.test(b.brand));
-                const ver = brand ? brand.version.split('.')[0] : '';
-                return { browser: brand ? (brand.brand + ' ' + ver).trim() : 'unknown', os: (uad.platform + ' ' + (v.platformVersion || '')).trim() };
+                // Some browsers report no brands at all; fall back to the UA string then.
+                if (brand) return { browser: brand.brand + ' ' + brand.version.split('.')[0], os: (uad.platform + ' ' + (v.platformVersion || '')).trim() };
             } catch (e) { /* fall through to the UA string */ }
         }
         const ua = navigator.userAgent;
