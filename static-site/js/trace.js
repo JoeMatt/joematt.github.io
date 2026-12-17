@@ -6,7 +6,7 @@
     'use strict';
     const pages = window.__pages || (window.__pages = {});
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const VERSION = '3';
+    const VERSION = '4';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const wide = matchMedia('(min-width: 900px)');
     const overlay = matchMedia('(max-width: 1679px)'); // card over the hero, not the gutter
@@ -258,8 +258,7 @@
         return !!ip;
     }
 
-    pages.trace = function (signal) {
-        if (!wide.matches) return;
+    function mount(signal) {
         const ui = build();
         let running = false;
         let run = null;
@@ -354,6 +353,23 @@
             }
         }, { signal });
 
+        // Crossing the card breakpoint after the trace has finished: a card
+        // closes itself; going back to the gutter brings a closed card back.
+        overlay.addEventListener('change', () => {
+            if (signal.aborted || running || hiddenByUser || !ui.body.childNodes.length) return;
+            if (overlay.matches) {
+                if (!collapsed && !ui.panel.hidden) scheduleClose(reduced.matches ? 8000 : 6000);
+            } else {
+                clearTimeout(closeTimer);
+                clearTimeout(fadeTimer);
+                collapsed = false;
+                ui.panel.hidden = false;
+                ui.panel.dataset.state = 'done';
+                setCtrl();
+                requestAnimationFrame(() => drawCallout(ui));
+            }
+        }, { signal });
+
         let raf = 0;
         window.addEventListener('resize', () => {
             cancelAnimationFrame(raf);
@@ -381,5 +397,16 @@
             else if ('requestIdleCallback' in window) requestIdleCallback(() => setTimeout(go, 600), { timeout: 2000 });
             else setTimeout(go, 1200);
         });
+    }
+
+    pages.trace = function (signal) {
+        if (wide.matches) { mount(signal); return; }
+        // Loaded narrow: mount once the window is widened past the breakpoint.
+        const onWide = () => {
+            if (!wide.matches || signal.aborted) return;
+            wide.removeEventListener('change', onWide);
+            mount(signal);
+        };
+        wide.addEventListener('change', onWide, { signal });
     };
 })();
