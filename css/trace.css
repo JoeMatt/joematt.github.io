@@ -1,0 +1,114 @@
+/* Visitor trace: the home page's right-gutter readout, mirroring the
+   terminal log in the left gutter. It sits behind the content (z -1) like a
+   watermark; only the small button in the corner takes clicks. Wide screens
+   only, where the gutter has room. */
+
+.vt {
+    position: fixed;
+    right: 16px;
+    top: 84px;
+    z-index: -1;
+    width: clamp(220px, calc((100vw - 1200px) / 2 - 24px), 340px);
+    max-height: calc(100vh - 140px);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    font: 11px/16.5px var(--font-mono, ui-monospace, monospace);
+    color: var(--accent-green, #00e599);
+    opacity: 0.85;
+    transition: opacity 1.2s ease;
+}
+.vt[data-state="done"] { opacity: 0.4; }
+.vt[hidden] { display: none; }
+
+.vt-head {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary, #8c919a);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+.vt-head b { color: var(--accent-green, #00e599); font-weight: 500; }
+.vt-status::before { content: '● '; }
+.vt[data-state="running"] .vt-status::before { animation: vt-blink 1s steps(2) infinite; }
+.vt[data-state="failed"] .vt-status { color: var(--accent-amber, #f0a030); }
+
+.vt-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 229, 153, 0.18);
+    margin-bottom: 8px;
+}
+.vt-grid { stroke: rgba(0, 229, 153, 0.12); stroke-width: 0.5; fill: none; }
+.vt-grid-eq { stroke: rgba(0, 229, 153, 0.28); }
+.vt-hair { stroke: rgba(0, 229, 153, 0.45); stroke-width: 0.5; stroke-dasharray: 2 3; }
+.vt-ring { fill: none; stroke: rgba(0, 229, 153, 0.35); stroke-width: 0.6; }
+.vt-wedge { fill: rgba(0, 229, 153, 0.14); }
+.vt-edge { stroke: var(--accent-green, #00e599); stroke-width: 0.8; }
+.vt-pin { fill: var(--accent-green, #00e599); }
+.vt-pulse { fill: none; stroke: var(--accent-green, #00e599); stroke-width: 0.8; opacity: 0; }
+.vt-crosshair { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.vt[data-located] .vt-pulse { animation: vt-pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+
+.vt-body { position: relative; }
+.vt-line { white-space: pre; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
+.vt-line .k { color: var(--text-secondary, #8c919a); }
+.vt-line.dim { color: var(--text-secondary, #8c919a); }
+.vt-line.warn { color: var(--accent-amber, #f0a030); }
+.vt-line.note { color: var(--text-primary, #e4e6ea); }
+.vt-caret::after { content: '▌'; animation: vt-blink 1s steps(2) infinite; }
+
+.vt-callout {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+.vt-callout polyline {
+    fill: none;
+    stroke: var(--accent-green, #00e599);
+    stroke-width: 1;
+    stroke-linejoin: miter;
+    transition: stroke-dashoffset 0.9s ease-out;
+}
+.vt-callout rect { fill: var(--accent-green, #00e599); }
+
+.vt-ctrl {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+    background: rgba(11, 13, 18, 0.75);
+    color: var(--accent-green, #00e599);
+    font: 700 11px/1 var(--font-mono, ui-monospace, monospace);
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+.vt-ctrl:hover, .vt-ctrl:focus-visible { opacity: 1; border-color: var(--accent-green, #00e599); }
+.vt-ctrl:focus-visible { outline: 2px solid var(--accent-green, #00e599); outline-offset: 2px; }
+
+@media (max-width: 1279px) {
+    .vt, .vt-ctrl { display: none; }
+}
+
+@keyframes vt-blink { 50% { opacity: 0; } }
+@keyframes vt-pulse {
+    0% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vt, .vt-crosshair, .vt-callout polyline { transition: none; }
+    .vt-status::before, .vt-caret::after, .vt[data-located] .vt-pulse { animation: none; }
+}
