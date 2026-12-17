@@ -127,7 +127,7 @@ class SiteTerminal extends HTMLElement {
         if (!sections.length || !('IntersectionObserver' in window)) return;
         const byEl = new Map(sections.map((s) => [s.el, s]));
         let current = null;
-        this.observer = new IntersectionObserver((entries) => {
+        const onEntries = (entries) => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
                 const s = byEl.get(entry.target);
@@ -137,8 +137,26 @@ class SiteTerminal extends HTMLElement {
                 const pct = max > 0 ? Math.round((scrollY / max) * 100) : 0;
                 this.write(`> cd ~/${s.label}  [${pct}%]`);
             }
-        }, { rootMargin: '-45% 0px -45% 0px' });
-        sections.forEach((s) => this.observer.observe(s.el));
+        };
+        // rootMargin percentages resolve against the root's width, even for top
+        // and bottom, so the central band is built from the viewport height in px.
+        const observe = () => {
+            this.observer && this.observer.disconnect();
+            const inset = Math.round(window.innerHeight * 0.45);
+            this.observer = new IntersectionObserver(onEntries, { rootMargin: `-${inset}px 0px -${inset}px 0px` });
+            sections.forEach((s) => this.observer.observe(s.el));
+        };
+        observe();
+        let lastHeight = window.innerHeight;
+        let timer = 0;
+        window.addEventListener('resize', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (window.innerHeight === lastHeight) return;
+                lastHeight = window.innerHeight;
+                observe();
+            }, 200);
+        }, { passive: true });
     }
 
     watchLinks() {

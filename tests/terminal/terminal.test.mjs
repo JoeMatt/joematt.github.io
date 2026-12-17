@@ -22,7 +22,8 @@ const w = dom.window;
 const reduce = process.env.REDUCE === '1';
 w.matchMedia = (q) => ({ matches: q.includes('reduce') ? reduce : q.includes('min-width: 900px') ? true : false, addEventListener() {} });
 w.requestIdleCallback = (fn) => setTimeout(fn, 0);
-w.IntersectionObserver = class { observe() {} disconnect() {} };
+const ioOptions = [];
+w.IntersectionObserver = class { constructor(cb, o) { ioOptions.push(o); } observe() {} disconnect() {} };
 w.HTMLElement.prototype.scrollIntoView = function () { scrolled.push(this.id); };
 w.scrollTo = () => {};
 const scrolled = [];
@@ -48,6 +49,9 @@ const log = doc.querySelector('.st-log');
 assert.ok(log, 'passive log rendered');
 assert.equal(log.getAttribute('aria-hidden'), 'true');
 assert.ok(doc.querySelector('.st-button'), 'button rendered');
+// Percent root margins resolve against width, so the band must be pixels from the height.
+const inset = Math.round(w.innerHeight * 0.45);
+assert.equal(ioOptions.at(-1)?.rootMargin, `-${inset}px 0px -${inset}px 0px`, 'section band uses height in px');
 assert.deepEqual(requests, ['/terminal.config.json'], 'only the config was fetched');
 await sleep(1500);
 
