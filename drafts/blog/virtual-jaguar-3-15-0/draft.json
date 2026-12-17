@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-3-15-0",
+  "title": "Virtual Jaguar v3.15.0: DRAM timing measured on a real NTSC Jaguar",
+  "dek": "v3.15.0 adds an experimental third DRAM Timing setting, *Measured*, with bus costs fitted to probe cartridges run on one NTSC console. 28 commits across 32 files (+1,513/−256); with the option off, all 160 ROMs in the private corpus match 3.14.0 frame for frame over 600 frames.",
+  "date": "2026-12-08",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "release",
+    "tag": "v3.15.0",
+    "url": "https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.15.0"
+  },
+  "facts": {
+    "previous_tag": "v3.14.0",
+    "commits": 28,
+    "compare_url": "https://github.com/libretro/virtualjaguar-libretro/compare/v3.14.0...v3.15.0",
+    "files": 32,
+    "additions": 1513,
+    "deletions": 256
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 981,
+    "em_dashes": 0,
+    "sentence_stddev": 7.9
+  },
+  "generated": "2026-12-16"
+}

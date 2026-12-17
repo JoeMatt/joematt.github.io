@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="blog-draft" content="true">
+<title>Virtual Jaguar v3.15.0: DRAM timing measured on a real NTSC Jaguar · Joseph Mattiello</title>
+<meta name="description" content="v3.15.0 adds an experimental third DRAM Timing setting, *Measured*, with bus costs fitted to probe cartridges run on one NTSC console. 28 commits across 32 files (+1,513/−256); with the option off, all 160 ROMs in the private corpus match 3.14.0 frame for frame over 600 frames.">
+<link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-3-15-0/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Virtual Jaguar v3.15.0: DRAM timing measured on a real NTSC Jaguar">
+<meta property="og:description" content="v3.15.0 adds an experimental third DRAM Timing setting, *Measured*, with bus costs fitted to probe cartridges run on one NTSC console. 28 commits across 32 files (+1,513/−256); with the option off, all 160 ROMs in the private corpus match 3.14.0 frame for frame over 600 frames.">
+<meta property="og:url" content="https://joemattiello.dev/blog/virtual-jaguar-3-15-0/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Joseph Mattiello">
+<meta property="article:tag" content="Open Source">
+<meta property="article:tag" content="Emulation">
+<meta property="article:tag" content="Atari Jaguar">
+<meta property="article:tag" content="libretro">
+
+<!-- JSON-LD: Article -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Virtual Jaguar v3.15.0: DRAM timing measured on a real NTSC Jaguar",
+    "datePublished": "2026-12-08",
+    "author": { "@id": "https://joemattiello.dev/#person" },
+    "publisher": { "@id": "https://joemattiello.dev/#person" },
+    "url": "https://joemattiello.dev/blog/virtual-jaguar-3-15-0/"
+}
+</script>
+
+<link rel="icon" href="/favicon.ico">
+<style>
+/* Self-hosted fonts */
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-500.woff2') format('woff2');
+}
+
+:root {
+    --bg-deep: #06070b;
+    --bg-base: #0b0d12;
+    --bg-surface: #11141a;
+    --bg-card: #171b23;
+    --bg-card-hover: #1c2029;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-glow: rgba(0,229,153,0.15);
+    --accent-green: #00e599;
+    --accent-green-dim: #00b377;
+    --accent-cyan: #00c2ff;
+    --accent-amber: #f0a030;
+    --accent-pink: #ff4088;
+    --text-primary: #e4e6ea;
+    --text-secondary: #b3b6bc;
+    --text-muted: #555960;
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    font-size: 17px;
+}
+a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; border-bottom: 1px solid rgba(0,229,153,0.25); }
+a:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 5%, rgba(0,229,153,0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0,194,255,0.04) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+/* Nav */
+nav.top {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(6,7,11,0.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-brand { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); }
+.nav-brand a { color: var(--text-primary); border-bottom: none; }
+.nav-brand .at { color: var(--accent-green); }
+.nav-brand .crumb { color: var(--text-muted); margin: 0 0.4rem; }
+.nav-brand .here { color: var(--accent-green); }
+.nav-back {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav-back { border-bottom: 1px solid var(--border-subtle); }
+.nav-back:hover { border-color: var(--border-glow); color: var(--accent-green); }
+
+/* Article header */
+header.article-head {
+    padding: 4rem 0 2rem;
+}
+.byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.byline .author { color: var(--accent-green); }
+.byline .author a { color: var(--accent-green); border-bottom: none; }
+.byline .divider { color: var(--text-muted); }
+h1.headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+.dek {
+    font-size: 1.18rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+}
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.head-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 1rem 0 0;
+}
+
+/* Article body */
+article.body {
+    padding: 2rem 0 3rem;
+}
+article.body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+article.body h2 .num {
+    color: var(--accent-green);
+    font-size: 0.8em;
+    margin-right: 0.5rem;
+    font-weight: 400;
+}
+article.body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 2rem 0 0.85rem;
+    color: var(--text-primary);
+}
+article.body p {
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+article.body p code, article.body li code, article.body td code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    color: var(--accent-green);
+}
+article.body ul, article.body ol {
+    margin: 0 0 1.5rem 1.5rem;
+    color: var(--text-primary);
+}
+article.body li { margin-bottom: 0.5rem; }
+article.body strong { color: var(--text-primary); font-weight: 600; }
+article.body em { color: var(--text-primary); font-style: italic; }
+article.body blockquote {
+    border-left: 3px solid var(--accent-green);
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+article.body pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+article.body pre code {
+    font-family: var(--font-mono);
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+article.body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+article.body th, article.body td {
+    padding: 0.55rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+article.body th {
+    background: var(--bg-card);
+    color: var(--accent-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+}
+article.body td.num, article.body th.num { text-align: right; font-variant-numeric: tabular-nums; }
+article.body tr.total td { background: var(--bg-card); color: var(--text-primary); font-weight: 700; border-top: 1px solid var(--border-glow); }
+.callout {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin: 1.75rem 0;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+}
+.callout strong { color: var(--accent-cyan); }
+.section-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 3rem 0 0;
+}
+
+/* About author */
+.about-author {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.25rem 2.5rem;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.about-author::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+}
+.about-author h3 {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-green);
+    margin-bottom: 0.85rem;
+}
+.about-author .author-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+.about-author p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.about-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.about-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.about-cta:hover { border-color: var(--border-glow); color: var(--accent-green); }
+.about-cta.primary {
+    background: var(--accent-green);
+    color: var(--bg-deep);
+    border-color: var(--accent-green);
+    font-weight: 700;
+}
+.about-cta.primary:hover { background: #33edb3; color: var(--bg-deep); }
+
+/* Article footer nav */
+.article-foot-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.article-foot-nav a { color: var(--text-secondary); border-bottom: none; }
+.article-foot-nav a:hover { color: var(--accent-green); }
+
+/* Footer */
+footer.page {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+footer.page p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+footer.page a { color: var(--text-secondary); border-bottom: none; }
+footer.page a:hover { color: var(--accent-green); }
+
+@media (max-width: 700px) {
+    body { font-size: 16px; }
+    h1.headline { font-size: 1.7rem; }
+    .about-author { padding: 1.75rem 1.5rem; }
+    article.body pre { font-size: 0.78rem; padding: 1rem; }
+    article.body table { font-size: 0.78rem; }
+    article.body th, article.body td { padding: 0.45rem 0.55rem; }
+}
+</style>
+    <!-- Google Analytics 4 (G-M7RHED399Z) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script src="/js/ga.js"></script>
+</head>
+<body>
+<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-3-15-0</code>.</div>
+<nav class="top">
+    <div class="container-wide nav-row">
+        <div class="nav-brand">
+            <a href="/">joe<span class="at">@</span>mattiello</a>
+            <span class="crumb">/</span>
+            <a href="/blog/" style="color:var(--text-secondary);border-bottom:none">blog</a>
+            <span class="crumb">/</span>
+            <span class="here">virtual-jaguar-3-15-0</span>
+        </div>
+        <a href="/blog/" class="nav-back">← All posts</a>
+    </div>
+</nav>
+
+<header class="article-head">
+    <div class="container">
+        <div class="byline">
+            <span class="author">By <a href="/">Joseph Mattiello</a></span>
+            <span class="divider">·</span>
+            <span>2026-12-08</span>
+            <span class="divider">·</span>
+            <span>5 min read</span>
+        </div>
+        <h1 class="headline">Virtual Jaguar v3.15.0: DRAM timing measured on a real NTSC Jaguar</h1>
+        <p class="dek">v3.15.0 adds an experimental third DRAM Timing setting, *Measured*, with bus costs fitted to probe cartridges run on one NTSC console. 28 commits across 32 files (+1,513/−256); with the option off, all 160 ROMs in the private corpus match 3.14.0 frame for frame over 600 frames.</p>
+        <div class="tags-row">
+            <span class="tag">Open Source</span>
+            <span class="tag">Emulation</span>
+            <span class="tag">Atari Jaguar</span>
+            <span class="tag">libretro</span>
+        </div>
+        <div class="head-rule"></div>
+    </div>
+</header>
+
+<main>
+<article class="body">
+<div class="container">
+
+<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
+<strong>Editor notes. Removed on publish.</strong>
+<ul>
+    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.15.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.15.0</a>, shipped 2026-12-08.</li>
+    <li>Numbers from the GitHub API on 2026-12-16: 28 commits, 32 files, +1,513 / -256, compared against v3.14.0.</li>
+    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
+    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 981 words, stddev 7.9, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
+</ul>
+</aside>
+
+<!-- post-body:begin -->
+<p>Virtual Jaguar v3.15.0 shipped on 2026-12-08. The main change is a new value for an existing core option, <code>virtualjaguar_dram_timing=measured</code>. It is experimental and off by default. With it off, emulation is the same as 3.14.0.</p>
+
+<p>The existing <em>enabled</em> setting charges bus time from the documented DRAM cycle lengths. <em>Measured</em> replaces those numbers with costs fitted to bus-probe cartridges run on one NTSC console. slaapliedje contributed it in <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1243" target="_blank" rel="noopener">#1243</a>, and <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1246" target="_blank" rel="noopener">#1246</a> reviewed and extended it.</p>
+
+<h2>What Measured charges for</h2>
+
+<ul>
+    <li>A 68000 bus cycle costs by where it goes. Cartridge ROM goes by ROMSPEED. DRAM goes by fetch, read or write, plus a penalty when the cycle changes DRAM row.</li>
+    <li>A taken branch pays for the prefetch it throws away.</li>
+    <li>A blit stalls the 68000 for its measured duration. A fill takes about 2.2 system clocks a phrase, a copy takes 11.4, and a copy that also reads its destination takes 13.7. The GPU waits out a running blit. None of this needs Blitter Timing turned on.</li>
+    <li>GPU and DSP accesses to ROM and DRAM take 68000 bus time. Those processors read the horizontal counter and the timers at their own position in the frame.</li>
+</ul>
+
+<h2>Bus priority and Tempest 2000</h2>
+
+<p>Review of <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1246" target="_blank" rel="noopener">#1246</a> found places where Measured mode didn't follow the console's bus priorities. That work is tracked in <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1254" target="_blank" rel="noopener">#1254</a>.</p>
+
+<p>One of them had a visible symptom. On the hardware's priority list, the 68000 outranks the GPU and the blitter from an interrupt request until its handler writes INT2. Before the fix, bus time owed for a blit or for GPU/DSP traffic could hold the handler off. Tempest 2000's title sequence ran no 68000 interrupt at all on 243 of 800 frames. The picture tore because the handler that rebuilds the display list was starved. The owed time is now paid after the handler, every frame gets its interrupt, and the picture is whole.</p>
+
+<p>The rest of that pass:</p>
+
+<ul>
+    <li>A running blit no longer advances through bus time taken by the object processor, refresh and GPU/DSP traffic in the same scanline half. That time was being counted twice against the 68000.</li>
+    <li>A blit the GPU starts in the middle of the 68000's time slice stalls the 68000 from that moment, not from its next slice.</li>
+    <li>A taken <code>Bcc</code> or <code>DBcc</code> whose target is its own fall-through address pays for the prefetch like any other taken branch.</li>
+    <li>A blit with A2 as its destination (DSTA2) is timed with A2's phrase mode and pixel size, not A1's.</li>
+</ul>
+
+<h2>Limits</h2>
+
+<p>The constants come from one NTSC console. PAL is not fitted.</p>
+
+<p>Like <em>enabled</em>, Measured switches DSP Idle-Loop Fast-Forward off and costs performance. It is a setting for timing investigation, not a recommended default.</p>
+
+<h2>Reset</h2>
+
+<p>A console reset now clears the 68000 bus-stall debt that DRAM Timing and Blitter Timing keep. A blit or object-processor charge still owed when the reset arrived could hold the 68000 off the start of the new boot by up to a field. With both options off there is never any debt, so nothing changes there.</p>
+
+<h2>Tests and packaging</h2>
+
+<ul>
+    <li>The 68000 PC profiler that came in with the Measured work, <code>VJ_PCPROF</code>, now compiles only into trace builds (<code>make TEST_EXPORTS=1</code>). Its tables, about 1.5 MB, are no longer in the shipped core.</li>
+    <li>With Measured timing, the cart boot probe reported rejected carts as still running (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1253" target="_blank" rel="noopener">#1253</a>). In that mode the boot ROM's interrupt handler is slow enough that every frame ends inside it. The probe now finds the reject halt by looking for the halt loop in the 68000's recent program counters. The bug was in the probe, not the emulation.</li>
+    <li>New unit tests cover who pays for a blit in Measured mode, the DSTA2 blit units, the interrupt-priority flag and its place in the savestate.</li>
+    <li>GL qualification now accepts colour-adjustment presets whose default parameters are identity (color-mangler, image-adjustment) rendering the same picture as shaders off. Since 3.14.0 samples the game image nearest-neighbour, that is the correct result. It had failed the Linux run of the 3.14.0 release build (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/1250" target="_blank" rel="noopener">#1250</a>). The two test-pattern presets join that list because they pass the picture through at their default selector.</li>
+</ul>
+
+<h2>Downloads</h2>
+
+<p>There are builds for macOS, Windows, Linux, Android, iOS/tvOS, Raspberry Pi, Switch, PS Vita and Emscripten. Depending on the platform, you get a standalone app, a libretro core or both. Everything is on the <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.15.0" target="_blank" rel="noopener">release page</a>, and the full diff is in the <a href="https://github.com/libretro/virtualjaguar-libretro/compare/v3.14.0...v3.15.0" target="_blank" rel="noopener">compare view</a>.</p>
+
+<p>All 70 assets meet their expected signing state. Each one carries a GitHub build-provenance attestation that names the commit and workflow run that built it. Sparkle and WinSparkle self-update support stays opt-in, and these downloads don't include an updater. No commercial games are included.</p>
+
+<h2>Compatibility</h2>
+
+<p>Core options carry over from 3.14.0. Savestates stay at v17. States from 3.14.0 load. States written by 3.15.0 end with an extra block that holds the Measured mode's bus position and interrupt priority, so run-ahead, rewind and netplay stay deterministic in that mode.</p>
+
+<p>The cart boot matrix (155 titles) and the CD boot matrix (28 cases) were regenerated on this build. No title moved backward against v3.14.0, and none moved forward.</p>
+
+<p>The hand-run audio checks against the private ROM set pass at the default setting and with DRAM Timing set to Measured. Skyhammer and Iron Soldier 2 play without clipping, and Iron Soldier 1's audio is present. With DRAM Timing disabled, all 160 ROMs of the private corpus produce the same picture and sound as the 3.14.0 build, frame for frame over 600 frames.</p>
+
+<p>Measured mode is slower to get going. Carts the boot ROM accepts start later than at the default setting, at frame 761 instead of 492 for one title. Tempest 2000's title sequence draws a new picture every fourth field, where the default setting draws one every field. Neither figure has been compared with a console.</p>
+
+<p>Release: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.15.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.15.0</a>.</p>
+<!-- post-body:end -->
+
+<div class="section-rule"></div>
+
+<aside class="about-author">
+    <h3>About the author</h3>
+    <div class="author-name">Joseph Mattiello</div>
+    <p>L4 Mobile Engineer on Wayfair&rsquo;s App Infrastructure team. Maintainer of <a href="https://github.com/libretro/virtualjaguar-libretro" target="_blank" rel="noopener">virtualjaguar-libretro</a> and creator of <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance EMU</a> &mdash; 6,300 stars, 79 contributors, on the App Store since January 2025. 17+ years iOS, three US patents (Sense Networks, acquired twice), former Director of iOS Platform at NewsCorp. Based in NYC. Currently considering 1&ndash;2 consulting engagements for Q3 2026.</p>
+    <div class="about-cta-row">
+        <a href="/consulting/" class="about-cta primary">Consulting →</a>
+        <a href="/" class="about-cta">About</a>
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="about-cta">GitHub</a>
+        <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener" class="about-cta">LinkedIn</a>
+    </div>
+</aside>
+
+<nav class="article-foot-nav">
+    <a href="/blog/virtual-jaguar-3-0-0/">← Previous: Virtual Jaguar libretro v3.0.0</a>
+    <a href="/blog/">All posts →</a>
+</nav>
+
+</div>
+</article>
+</main>
+
+<footer class="page">
+    <div class="container-wide">
+        <p>← <a href="/">Back to joemattiello.dev</a> · <a href="/blog/">Blog index</a> · <a href="/status/">Site status</a> · <a href="/consulting/">Consulting</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
