@@ -1,7 +1,8 @@
 /* Visitor trace: the home page's right-gutter readout, mirroring the
    terminal log in the left gutter. It sits behind the content (z -1) like a
-   watermark; only the small button in the corner takes clicks. Wide screens
-   only, where the gutter has room. */
+   watermark; only the small button in the corner takes clicks. Where the
+   gutter is too narrow (900-1679px) it shows as a card over the top right of
+   the hero instead and closes itself a few seconds after it finishes. */
 
 .vt {
     position: fixed;
@@ -19,6 +20,7 @@
     transition: opacity 1.2s ease;
 }
 .vt[data-state="done"] { opacity: 0.4; }
+.vt[data-state="closing"] { opacity: 0; }
 .vt[hidden] { display: none; }
 
 .vt-head {
@@ -98,7 +100,21 @@
 .vt-ctrl:hover, .vt-ctrl:focus-visible { opacity: 1; border-color: var(--accent-green, #00e599); }
 .vt-ctrl:focus-visible { outline: 2px solid var(--accent-green, #00e599); outline-offset: 2px; }
 
-@media (max-width: 1279px) {
+@media (max-width: 1679px) {
+    .vt {
+        z-index: 850;
+        width: 300px;
+        padding: 10px 12px 12px;
+        background: rgba(6, 7, 11, 0.94);
+        border: 1px solid rgba(0, 229, 153, 0.25);
+        border-radius: 6px;
+        opacity: 1;
+    }
+    .vt[data-state="done"], .vt[data-state="failed"] { opacity: 1; }
+    .vt[data-state="closing"] { opacity: 0; }
+    .vt-line { padding-right: 20px; }
+}
+@media (max-width: 899px) {
     .vt, .vt-ctrl { display: none; }
 }
 
