@@ -48,6 +48,7 @@ These are content calls, so they wait for his word:
 
 - **RasterLab on the hub.** Not on the site yet. Add it to `data/project-directory.yml` (Apps group) and the terminal config once it's public in the App Store.
 - **Fortunes.** `terminal.config.json` reuses the hero's typed lines as placeholders. The plan says Joe writes his own.
-- **One source for ⌘K and the terminal.** The palette still has its own list in `home.js`. Moving both to `terminal.config.json` (or a shared JSON) removes the duplication.
+- **One source for ⌘K and the terminal.** The palette still has its own list in `js/shell.js`. Moving both to `terminal.config.json` (or a shared JSON) removes the duplication.
 - **josephmattiello.dev.** No DNS or redirect was touched. If it should redirect here, that's a registrar or Cloudflare change for Joe.
-- **Cache busting.** `static-site/_headers` marks `*.js` immutable for a year (where Cloudflare applies it), but `home.js` has no version query, so returning visitors may keep the old palette. The terminal files use `?v=1`: on every change bump `VERSION` in `terminal.js`, the query in `index.html` and the `commands.js?v=` import in `shell.js` together.
+- **Cache busting.** `static-site/_headers` marks `*.js` immutable for a year (where Cloudflare applies it), so every script and stylesheet carries a `?v=` query. The terminal files use `?v=2`: on every change bump `VERSION` in `terminal.js`, the query in the `shell-tail` block of `index.html` (then run `scripts/sync-shell.py`) and the `commands.js?v=` import in `terminal/shell.js` together.
+- **⌘K search** now lives in `js/shell.js` and works on every page; its list is still separate from `terminal.config.json`.
