@@ -112,3 +112,4 @@ Long-form writing at https://joemattiello.dev/blog/. Recent:
 - [Patents and recognition](https://joemattiello.dev/#press)
 - [Consulting offer](https://joemattiello.dev/consulting/)
 - [Site status / live audit](https://joemattiello.dev/status/)
+- [Privacy self-check: what your browser gives away](https://joemattiello.dev/security/)

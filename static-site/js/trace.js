@@ -6,7 +6,7 @@
     'use strict';
     const pages = window.__pages || (window.__pages = {});
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const VERSION = '2';
+    const VERSION = '3';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const wide = matchMedia('(min-width: 900px)');
     const overlay = matchMedia('(max-width: 1679px)'); // card over the hero, not the gutter
@@ -109,7 +109,11 @@
 
         const ctrl = el('button', 'vt-ctrl');
         ctrl.type = 'button';
-        return { panel, status, map, body, callout, ctrl, tagged: [] };
+        const more = el('a', 'vt-ctrl vt-more');
+        more.href = '/security/';
+        more.textContent = 'full check ›';
+        more.setAttribute('aria-label', 'Open the full privacy self-check');
+        return { panel, status, map, body, callout, ctrl, more, tagged: [] };
     }
 
     function drawCallout(ui) {
@@ -362,12 +366,13 @@
             clearTimeout(fadeTimer);
             ui.panel.remove();
             ui.ctrl.remove();
+            ui.more.remove();
         });
 
         loadCss().then(() => {
             if (signal.aborted) return;
             ui.panel.hidden = hiddenByUser;
-            document.body.append(ui.panel, ui.ctrl);
+            document.body.append(ui.panel, ui.ctrl, ui.more);
             setCtrl();
             if (hiddenByUser) return;
             // Let the hero settle first; the trace is the second thing to happen.

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>What your browser gives away | Joseph Mattiello</title>
+<meta name="description" content="A privacy self-check that runs in your browser: what any site can see about you, how unique your fingerprint is, and whether a password shows up in known breaches. Nothing is stored.">
+<link rel="canonical" href="https://joemattiello.dev/security/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What your browser gives away — joemattiello.dev">
+<meta property="og:description" content="A privacy self-check that runs in your browser: IP and location, fingerprint, tracking signals and a breached-password check. Nothing is stored.">
+<meta property="og:url" content="https://joemattiello.dev/security/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- shell-head -->
+<link rel="stylesheet" href="/css/shell.css?v=1">
+<link rel="stylesheet" href="/catalog/directory.css?v=2">
+<!-- /shell-head -->
+<style>
+/* Self-hosted fonts (replaces Google Fonts) */
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-500.woff2') format('woff2');
+}
+
+:root {
+    --bg-deep: #06070b;
+    --bg-base: #0b0d12;
+    --bg-surface: #11141a;
+    --bg-card: #171b23;
+    --bg-card-hover: #1c2029;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-glow: rgba(0,229,153,0.15);
+
+    --accent-green: #00e599;
+    --accent-green-dim: #00b377;
+    --accent-cyan: #00c2ff;
+    --accent-amber: #f0a030;
+    --accent-pink: #ff4088;
+    --accent-red: #ff4d6d;
+
+    --text-primary: #e4e6ea;
+    --text-secondary: #8c919a;
+    --text-muted: #555960;
+
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-cyan); }
+
+/* Subtle background grain */
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Top nav */
+.page-crumbs {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(6,7,11,0.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.nav-brand {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+}
+.nav-brand a { color: var(--text-primary); }
+.nav-brand .at { color: var(--accent-green); }
+.nav-brand .crumb { color: var(--text-muted); margin: 0 0.4rem; }
+.nav-brand .here { color: var(--accent-green); }
+.nav-back {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav-back:hover {
+    border-color: var(--border-glow);
+    color: var(--accent-green);
+}
+
+/* Header */
+header.page {
+    padding: 4rem 0 2.5rem;
+}
+.section-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.85rem;
+}
+h1.title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+p.lede {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.7;
+}
+
+
+/* Self-check */
+.sc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-green);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.sc-btn {
+    font: 700 0.78rem/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    color: var(--accent-green);
+    background: transparent;
+    border: 1px solid rgba(0,229,153,0.35);
+    border-radius: 6px;
+    padding: 0 1rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+.sc-btn:hover { border-color: var(--accent-green); }
+.sc-btn:focus-visible, .sc-field input:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+.sc-group { margin-bottom: 2.75rem; }
+.sc-group h2 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.75rem;
+}
+.sc-group > p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 680px;
+    margin-bottom: 1rem;
+}
+.sc-list { border-top: 1px solid var(--border-subtle); }
+.sc-row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0.2rem;
+    padding: 0.8rem 0 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+}
+.sc-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 1.15rem;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+.sc-row[data-tone="ok"]::before { background: var(--accent-green); }
+.sc-row[data-tone="warn"]::before { background: var(--accent-amber); }
+.sc-row[data-tone="bad"]::before { background: var(--accent-red); }
+.sc-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding-top: 0.1rem;
+}
+.sc-value {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+.sc-row[data-tone="pending"] .sc-value { color: var(--text-muted); }
+.sc-row[data-tone="bad"] .sc-value { color: var(--accent-red); }
+.sc-note {
+    grid-column: 2;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+.sc-note:empty { display: none; }
+.sc-field {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 0.75rem;
+}
+.sc-field input {
+    flex: 1 1 260px;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    font: 0.9rem var(--font-mono);
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+}
+.sc-field input:disabled { opacity: 0.5; cursor: not-allowed; }
+.sc-field label { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
+.sc-result {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    min-height: 1.4em;
+}
+.sc-result[data-tone="ok"] { color: var(--accent-green); }
+.sc-result[data-tone="warn"] { color: var(--accent-amber); }
+.sc-result[data-tone="bad"] { color: var(--accent-red); }
+.sc-small { font-size: 0.85rem; color: var(--text-muted); max-width: 680px; }
+.sc-small + .sc-small { margin-top: 0.5rem; }
+
+/* Footer */
+footer.page {
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 4rem;
+    text-align: center;
+}
+footer.page p {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+footer.page a { color: var(--text-secondary); }
+
+@media (max-width: 600px) {
+    h1.title { font-size: 2rem; }
+    .sc-row { grid-template-columns: 1fr; padding-left: 0.9rem; }
+    .sc-note { grid-column: 1; }
+}
+</style>
+
+<!-- Analytics scaffolding: uncomment + fill in IDs after signup
+<script defer data-domain="joemattiello.dev" src="https://plausible.io/js/script.js"></script>
+-->
+    <!-- Google Analytics 4 (G-M7RHED399Z) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script src="/js/ga.js"></script>
+</head>
+<body>
+<!-- site-shell -->
+<div class="site-bg" id="siteBg" aria-hidden="true"><canvas id="siteCanvas"></canvas></div>
+<nav id="nav">
+    <a class="nav-logo" href="/" aria-label="joemattiello.dev home">joe<span>@</span>mattiello <span>~$</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#about">About</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://jaguar.provenance-emu.com/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="/#projects">Featured projects</a><a href="/#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://jaguar.provenance-emu.com/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
+        </div></details></li>
+        <li><a href="/#impact">Impact</a></li>
+        <li><a href="/consulting/">Hire</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/blog/">Writing</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#opensource">Open Source</a></li>
+        <li><a href="/#press">Recognition</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#beyond">Life</a></li>
+    </ul>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search <kbd>⌘K</kbd>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<!-- /site-shell -->
+
+<div id="page" data-page="security">
+
+<div class="page-crumbs">
+    <div class="container nav-row">
+        <div class="nav-brand">
+            <a href="/">joe<span class="at">@</span>mattiello</a>
+            <span class="crumb">/</span>
+            <span class="here">security</span>
+        </div>
+        <a href="/" class="nav-back">← Back to site</a>
+    </div>
+</div>
+
+<header class="page">
+    <div class="container">
+        <div class="section-label">Privacy self-check</div>
+        <h1 class="title">What your browser gives away</h1>
+        <p class="lede">Every site you open can read the things below without asking. This page reads them the same way and shows you the result. It runs in your browser and saves nothing.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="sc-bar">
+        <span id="sc-status" role="status" aria-live="polite">Running checks…</span>
+        <button type="button" class="sc-btn" id="sc-rerun">Run again</button>
+    </div>
+
+    <section class="sc-group">
+        <h2>Network</h2>
+        <p>Your public address is the one thing every server sees. One lookup to ipwho.is turns it into a rough location and network name.</p>
+        <div class="sc-list">
+        <div class="sc-row" data-key="ip" data-tone="pending"><span class="sc-label">IP address</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="loc" data-tone="pending"><span class="sc-label">Location</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="isp" data-tone="pending"><span class="sc-label">Network</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="tz" data-tone="pending"><span class="sc-label">Time zone</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        </div>
+    </section>
+
+    <section class="sc-group">
+        <h2>Fingerprint</h2>
+        <p>Small differences in how your browser draws, plays sound and reports hardware add up to an ID that survives clearing cookies. FingerprintJS (open source, MIT) computes it here.</p>
+        <div class="sc-list">
+        <div class="sc-row" data-key="fp" data-tone="pending"><span class="sc-label">Visitor ID</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="canvas" data-tone="pending"><span class="sc-label">Canvas</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="audio" data-tone="pending"><span class="sc-label">Audio</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="gpu" data-tone="pending"><span class="sc-label">Graphics</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="fonts" data-tone="pending"><span class="sc-label">Fonts</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="hw" data-tone="pending"><span class="sc-label">Hardware</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        </div>
+    </section>
+
+    <section class="sc-group">
+        <h2>Tracking signals</h2>
+        <p>What your browser says about tracking, and what it lets through.</p>
+        <div class="sc-list">
+        <div class="sc-row" data-key="dnt" data-tone="pending"><span class="sc-label">Do Not Track</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="gpc" data-tone="pending"><span class="sc-label">Global Privacy Control</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="cookies" data-tone="pending"><span class="sc-label">Cookies</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="blocker" data-tone="pending"><span class="sc-label">Ad blocker</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="webrtc" data-tone="pending"><span class="sc-label">WebRTC</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        </div>
+    </section>
+
+    <section class="sc-group">
+        <h2>Not tested here</h2>
+        <div class="sc-list">
+            <div class="sc-row" data-key="3pc" data-tone="info" data-static><span class="sc-label">Third-party cookies</span><span class="sc-value">not tested</span><span class="sc-note">A real test needs a second website to set and read a cookie, and this page talks to no tracker of its own.</span></div>
+            <div class="sc-row" data-key="unique" data-tone="info" data-static><span class="sc-label">How unique you are</span><span class="sc-value">not measured</span><span class="sc-note">That needs a database of other visitors, which this site does not keep. EFF's <a href="https://coveryourtracks.eff.org/" rel="noopener">Cover Your Tracks</a> measures it.</span></div>
+        </div>
+    </section>
+
+    <section class="sc-group">
+        <h2>Device</h2>
+        <p>Shared with every request, or one line of script away.</p>
+        <div class="sc-list">
+        <div class="sc-row" data-key="browser" data-tone="pending"><span class="sc-label">Browser</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="screen" data-tone="pending"><span class="sc-label">Screen</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="lang" data-tone="pending"><span class="sc-label">Languages</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        <div class="sc-row" data-key="ref" data-tone="pending"><span class="sc-label">Came from</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
+        </div>
+    </section>
+
+    <section class="sc-group" aria-labelledby="pw-h">
+        <h2 id="pw-h">Breached passwords</h2>
+        <p>Check whether a password appears in known data breaches. Your browser hashes it with SHA-1 and sends only the first 5 characters of the hash to Pwned Passwords, which returns every leaked hash that starts the same way. The match happens here. <strong>The password never leaves this page.</strong></p>
+        <form id="pw-form" autocomplete="off">
+            <div class="sc-field">
+                <label for="pw-input">Password</label>
+                <input id="pw-input" type="password" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <button type="submit" class="sc-btn">Check</button>
+            </div>
+        </form>
+        <p class="sc-result" id="pw-result" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="sc-group" aria-labelledby="em-h">
+        <h2 id="em-h">Breached email addresses</h2>
+        <p>Looking up an email address in Have I Been Pwned needs a paid API key, which has to sit on a server, and this site has none. Check your address on <a href="https://haveibeenpwned.com/" rel="noopener">haveibeenpwned.com</a> directly.</p>
+        <div class="sc-field">
+            <label for="em-input">Email address</label>
+            <input id="em-input" type="email" disabled placeholder="Not available here">
+            <button type="button" class="sc-btn" disabled>Check</button>
+        </div>
+    </section>
+
+    <section class="sc-group">
+        <h2>What this page sends</h2>
+        <p class="sc-small">One request to ipwho.is for the address lookup, and, only if you use the password check, the 5-character hash prefix to api.pwnedpasswords.com. Nothing is stored in cookies or local storage, and none of the results above are sent to this site's page-view counter (Google Analytics).</p>
+    </section>
+
+</main>
+
+<footer class="page">
+    <div class="container">
+        <p>Source: <a href="https://github.com/JoeMatt/joematt.github.io/blob/master/static-site/security/security.js" rel="noopener">security.js</a> and <a href="https://github.com/JoeMatt/joematt.github.io/blob/master/static-site/js/probes.js" rel="noopener">probes.js</a> · In the spirit of EFF's Cover Your Tracks</p>
+    </div>
+</footer>
+
+</div><!-- /page -->
+
+<!-- site-search -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+        <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search skills, companies, projects..." autocomplete="off" spellcheck="false">
+            <span class="search-esc" id="searchClose">ESC</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> go to section</span>
+            <span><kbd>esc</kbd> close</span>
+        </div>
+    </div>
+</div>
+<!-- /site-search -->
+
+<script src="/security/security.js?v=1" data-mount="security"></script>
+
+<!-- shell-tail -->
+<site-terminal config="/terminal.config.json"></site-terminal>
+<script type="module" src="/terminal/terminal.js?v=2"></script>
+<script defer src="/js/shell.js?v=1"></script>
+<!-- /shell-tail -->
+</body>
+</html>
