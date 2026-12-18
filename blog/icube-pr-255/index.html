@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<title>iCube moves nearby library sharing to ContinuityKit 2.0 · Joseph Mattiello</title>
+<meta name="description" content="PR #255 puts iCube&#x27;s nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.">
+<link rel="canonical" href="https://joemattiello.dev/blog/icube-pr-255/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="iCube moves nearby library sharing to ContinuityKit 2.0">
+<meta property="og:description" content="PR #255 puts iCube&#x27;s nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.">
+<meta property="og:url" content="https://joemattiello.dev/blog/icube-pr-255/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="Joseph Mattiello">
+<meta property="article:tag" content="Emulation">
+<meta property="article:tag" content="GameCube">
+<meta property="article:tag" content="Wii">
+<meta property="article:tag" content="Metal">
+
+<!-- JSON-LD: Article -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "iCube moves nearby library sharing to ContinuityKit 2.0",
+    "datePublished": "2026-12-07",
+    "author": { "@id": "https://joemattiello.dev/#person" },
+    "publisher": { "@id": "https://joemattiello.dev/#person" },
+    "url": "https://joemattiello.dev/blog/icube-pr-255/"
+}
+</script>
+
+<link rel="icon" href="/favicon.ico">
+<!-- shell-head -->
+<link rel="stylesheet" href="/css/shell.css?v=1">
+<link rel="stylesheet" href="/catalog/directory.css?v=2">
+<!-- /shell-head -->
+<style>
+/* Self-hosted fonts */
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-500.woff2') format('woff2');
+}
+
+:root {
+    --bg-deep: #06070b;
+    --bg-base: #0b0d12;
+    --bg-surface: #11141a;
+    --bg-card: #171b23;
+    --bg-card-hover: #1c2029;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-glow: rgba(0,229,153,0.15);
+    --accent-green: #00e599;
+    --accent-green-dim: #00b377;
+    --accent-cyan: #00c2ff;
+    --accent-amber: #f0a030;
+    --accent-pink: #ff4088;
+    --text-primary: #e4e6ea;
+    --text-secondary: #b3b6bc;
+    --text-muted: #555960;
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    font-size: 17px;
+}
+a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; border-bottom: 1px solid rgba(0,229,153,0.25); }
+a:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+/* Nav */
+.page-crumbs {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(6,7,11,0.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-brand { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); }
+.nav-brand a { color: var(--text-primary); border-bottom: none; }
+.nav-brand .at { color: var(--accent-green); }
+.nav-brand .crumb { color: var(--text-muted); margin: 0 0.4rem; }
+.nav-brand .here { color: var(--accent-green); }
+.nav-back {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav-back { border-bottom: 1px solid var(--border-subtle); }
+.nav-back:hover { border-color: var(--border-glow); color: var(--accent-green); }
+
+/* Article header */
+header.article-head {
+    padding: 4rem 0 2rem;
+}
+.byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.byline .author { color: var(--accent-green); }
+.byline .author a { color: var(--accent-green); border-bottom: none; }
+.byline .divider { color: var(--text-muted); }
+h1.headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+.dek {
+    font-size: 1.18rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+}
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.head-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 1rem 0 0;
+}
+
+/* Article body */
+article.body {
+    padding: 2rem 0 3rem;
+}
+article.body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+article.body h2 .num {
+    color: var(--accent-green);
+    font-size: 0.8em;
+    margin-right: 0.5rem;
+    font-weight: 400;
+}
+article.body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 2rem 0 0.85rem;
+    color: var(--text-primary);
+}
+article.body p {
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+article.body p code, article.body li code, article.body td code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    color: var(--accent-green);
+}
+article.body ul, article.body ol {
+    margin: 0 0 1.5rem 1.5rem;
+    color: var(--text-primary);
+}
+article.body li { margin-bottom: 0.5rem; }
+article.body strong { color: var(--text-primary); font-weight: 600; }
+article.body em { color: var(--text-primary); font-style: italic; }
+article.body blockquote {
+    border-left: 3px solid var(--accent-green);
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+article.body pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+article.body pre code {
+    font-family: var(--font-mono);
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+article.body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+article.body th, article.body td {
+    padding: 0.55rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+article.body th {
+    background: var(--bg-card);
+    color: var(--accent-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+}
+article.body td.num, article.body th.num { text-align: right; font-variant-numeric: tabular-nums; }
+article.body tr.total td { background: var(--bg-card); color: var(--text-primary); font-weight: 700; border-top: 1px solid var(--border-glow); }
+.callout {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin: 1.75rem 0;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+}
+.callout strong { color: var(--accent-cyan); }
+.section-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 3rem 0 0;
+}
+
+/* About author */
+.about-author {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.25rem 2.5rem;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.about-author::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+}
+.about-author h3 {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-green);
+    margin-bottom: 0.85rem;
+}
+.about-author .author-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+.about-author p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.about-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.about-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.about-cta:hover { border-color: var(--border-glow); color: var(--accent-green); }
+.about-cta.primary {
+    background: var(--accent-green);
+    color: var(--bg-deep);
+    border-color: var(--accent-green);
+    font-weight: 700;
+}
+.about-cta.primary:hover { background: #33edb3; color: var(--bg-deep); }
+
+/* Article footer nav */
+.article-foot-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.article-foot-nav a { color: var(--text-secondary); border-bottom: none; }
+.article-foot-nav a:hover { color: var(--accent-green); }
+
+/* Footer */
+footer.page {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+footer.page p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+footer.page a { color: var(--text-secondary); border-bottom: none; }
+footer.page a:hover { color: var(--accent-green); }
+
+@media (max-width: 700px) {
+    body { font-size: 16px; }
+    h1.headline { font-size: 1.7rem; }
+    .about-author { padding: 1.75rem 1.5rem; }
+    article.body pre { font-size: 0.78rem; padding: 1rem; }
+    article.body table { font-size: 0.78rem; }
+    article.body th, article.body td { padding: 0.45rem 0.55rem; }
+}
+</style>
+    <!-- Google Analytics 4 (G-M7RHED399Z) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script src="/js/ga.js"></script>
+</head>
+<body>
+<!-- site-shell -->
+<div class="site-bg" id="siteBg" aria-hidden="true"><canvas id="siteCanvas"></canvas></div>
+<nav id="nav">
+    <a class="nav-logo" href="/" aria-label="joemattiello.dev home">joe<span>@</span>mattiello <span>~$</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#about">About</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://virtualjaguar.org/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="/#projects">Featured projects</a><a href="/#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://virtualjaguar.org/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
+        </div></details></li>
+        <li><a href="/#impact">Impact</a></li>
+        <li><a href="/consulting/">Hire</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/blog/">Writing</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#opensource">Open Source</a></li>
+        <li><a href="/#press">Recognition</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#beyond">Life</a></li>
+    </ul>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search <kbd>⌘K</kbd>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<!-- /site-shell -->
+
+<div id="page" data-page="blog-post">
+
+<div class="page-crumbs">
+    <div class="container-wide nav-row">
+        <div class="nav-brand">
+            <a href="/">joe<span class="at">@</span>mattiello</a>
+            <span class="crumb">/</span>
+            <a href="/blog/" style="color:var(--text-secondary);border-bottom:none">blog</a>
+            <span class="crumb">/</span>
+            <span class="here">icube-pr-255</span>
+        </div>
+        <a href="/blog/" class="nav-back">← All posts</a>
+    </div>
+</div>
+
+<header class="article-head">
+    <div class="container">
+        <div class="byline">
+            <span class="author">By <a href="/">Joseph Mattiello</a></span>
+            <span class="divider">·</span>
+            <span>2026-12-07</span>
+            <span class="divider">·</span>
+            <span>3 min read</span>
+        </div>
+        <h1 class="headline">iCube moves nearby library sharing to ContinuityKit 2.0</h1>
+        <p class="dek">PR #255 puts iCube's nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.</p>
+        <div class="tags-row">
+            <span class="tag">Emulation</span>
+            <span class="tag">GameCube</span>
+            <span class="tag">Wii</span>
+            <span class="tag">Metal</span>
+        </div>
+        <div class="head-rule"></div>
+    </div>
+</header>
+
+<main>
+<article class="body">
+<div class="container">
+
+<p><a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">iCube PR #255</a> merged on 2026-12-07 as <code>b5c2b22</code>. Nearby library sharing now runs on ContinuityKit 2.0.0 and its new <code>ContinuityRemoteLibrary</code> product. This is step 6 of Provenance's design spec, <code>docs/superpowers/specs/2026-11-25-one-continuity-package-design.md</code>.</p>
+
+<p>The diff is net negative. More code came out than went in.</p>
+
+<p>Continue this game was already on Continuity v2 (<a href="https://github.com/Provenance-Emu/iCube/issues/201" target="_blank" rel="noopener">#201</a>) and doesn't change here.</p>
+
+<h2>Host side</h2>
+
+<p>The Continuity v2 listener (<code>_pvcontinuity._tcp</code>, over TLS) now serves library browse and copy while Share My Library is on. A paired device gets <code>browse</code> and <code>copy</code> on top of <code>continue</code> and <code>saves</code>, unless its grant is Don't Share.</p>
+
+<p>Ask Per Game prompts on each copy. The manifest request uses the existing respond-async polling, so the prompt can stay up longer than a single request. Same-owner devices, proven through CloudKit, are never asked.</p>
+
+<p>Grants live in <code>ICubeLibraryGrants</code>, keyed by the v2 peer id. One decision covers every app on that device.</p>
+
+<h2>Client side</h2>
+
+<p>iCube browses and copies from nearby devices through ContinuityKit's <code>ContinuityPeerLibrarySource</code>, in <code>ICubeNearbyLibrary</code>. Nearby devices include other iCube installs, and Provenance when it's sharing GameCube or Wii games.</p>
+
+<ul>
+    <li>PIN pairing starts only when the user opens a device.</li>
+    <li>Partial files resume by content hash.</li>
+    <li>Automatic copying runs on the same path.</li>
+    <li>A game counts as present when the library has an entry with the same game id. Disc and revision have to match too.</li>
+</ul>
+
+<h2>What came out</h2>
+
+<ul>
+    <li>PVContinuity's pairing server and library server</li>
+    <li>the Bonjour advertiser and browser</li>
+    <li>the web-server advert sync</li>
+    <li><code>_icube-continuity._tcp</code>, from both Info.plists</li>
+    <li>the read-only browse screen, replaced by the full library screen</li>
+</ul>
+
+<h2>Not in this PR</h2>
+
+<p>PVContinuity is still a dependency. The Emulation Server and RomM paths use its model types: <code>ContinuityLibraryEntry</code>, <code>PullProgress</code> and the trust-store file. A follow-up will move those into iCube and archive PVContinuity.</p>
+
+<p><code>WebServerLifecycleService</code> still observes the continuity session notifications, though nothing posts them anymore. It's harmless and queued for cleanup.</p>
+
+<p>Cross-app saves are spec step 8. As decided, they wait until after the release.</p>
+
+<p>Grants and pairings made on the old wire don't carry over. That's deliberate. There's no compatibility with the old wire.</p>
+
+<h2>Testing</h2>
+
+<p>I didn't build this locally because there was no Xcode where I wrote it. The PR's CI was the compile and test check.</p>
+
+<p>New tests:</p>
+
+<ul>
+    <li><code>ICubeLibraryGrantsTests</code> covers the default grant and persistence. It also checks that scopes follow both the sharing switch and the grant.</li>
+    <li><code>RemoteLibrarySourceTests</code> gets a round trip for the key and disc identity.</li>
+    <li>The Bonjour test now asserts <code>_icube-continuity._tcp</code> is gone.</li>
+</ul>
+
+<p>The manual macOS controller harness, <code>test_continuity_controllers.py</code>, drops the old-wire tests. It now takes PVRemoteLibrary and PVSystems from their packages, the same way ContinuityKit 2 does. I haven't run it.</p>
+
+<p>I still owe a device pass:</p>
+
+<ul>
+    <li>iCube ⇄ iCube, browsing and copying after pairing</li>
+    <li>iCube ⇄ Provenance with GameCube and Wii, the same flow</li>
+    <li>the Ask Per Game prompt</li>
+    <li>automatic copying</li>
+</ul>
+
+<p>Pull request: <a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">Provenance-Emu/iCube#255</a>. Merge commit <code>b5c2b22</code>.</p>
+
+<div class="section-rule"></div>
+
+<aside class="about-author">
+    <h3>About the author</h3>
+    <div class="author-name">Joseph Mattiello</div>
+    <p>L4 Mobile Engineer on Wayfair&rsquo;s App Infrastructure team. Maintainer of <a href="https://github.com/libretro/virtualjaguar-libretro" target="_blank" rel="noopener">virtualjaguar-libretro</a> and creator of <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance EMU</a> &mdash; 6,300 stars, 79 contributors, on the App Store since January 2025. 17+ years iOS, three US patents (Sense Networks, acquired twice), former Director of iOS Platform at NewsCorp. Based in NYC. Currently considering 1&ndash;2 consulting engagements for Q3 2026.</p>
+    <div class="about-cta-row">
+        <a href="/consulting/" class="about-cta primary">Consulting →</a>
+        <a href="/" class="about-cta">About</a>
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="about-cta">GitHub</a>
+        <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener" class="about-cta">LinkedIn</a>
+    </div>
+</aside>
+
+<nav class="article-foot-nav">
+    <a href="/blog/provenance-pr-3968/">← Previous: Provenance moves library sharing to ContinuityKit 2.0</a>
+    <a href="/blog/">All posts →</a>
+</nav>
+
+</div>
+</article>
+</main>
+
+<footer class="page">
+    <div class="container-wide">
+        <p>← <a href="/">Back to joemattiello.dev</a> · <a href="/blog/">Blog index</a> · <a href="/status/">Site status</a> · <a href="/consulting/">Consulting</a></p>
+    </div>
+</footer>
+
+</div><!-- /page -->
+
+<!-- site-search -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+        <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search skills, companies, projects..." autocomplete="off" spellcheck="false">
+            <span class="search-esc" id="searchClose">ESC</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> go to section</span>
+            <span><kbd>esc</kbd> close</span>
+        </div>
+    </div>
+</div>
+<!-- /site-search -->
+
+<!-- shell-tail -->
+<site-terminal config="/terminal.config.json"></site-terminal>
+<script type="module" src="/terminal/terminal.js?v=4"></script>
+<script defer src="/js/shell.js?v=1"></script>
+<!-- /shell-tail -->
+</body>
+</html>

@@ -84,6 +84,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-07 — [iCube moves nearby library sharing to ContinuityKit 2.0](https://joemattiello.dev/blog/icube-pr-255/) — PR #255 puts iCube's nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.
 - 2026-12-07 — [Provenance moves library sharing to ContinuityKit 2.0](https://joemattiello.dev/blog/provenance-pr-3968/) — PR #3968 replaces three sharing listeners with one TLS listener and one `_pvcontinuity._tcp` advert. 4 commits, 74 files, 1,752 lines added and 6,909 deleted.
 - 2026-12-17 — [Virtual Jaguar v3.16.0: recording, streaming, server libraries, and Super Burnout in stereo](https://joemattiello.dev/blog/virtual-jaguar-3-16-0/) — v3.16.0 is 208 commits on top of v3.15.0. The desktop app records and streams gameplay, games on an Emulation Server or RomM server show up as library tabs, and Super Burnout's right audio channel works after being silent in every earlier release.
 - 2026-12-03 — [Provenance moves logging, hashing, handoff and lookup out of the tree](https://joemattiello.dev/blog/provenance-pr-3952/) — [PR #3952](https://github.com/Provenance-Emu/Provenance/pull/3952) swaps in-tree code for published PVLogging, PVHashing, PVLibrarySnapshot and PVLookup packages. 35 commits, 225 files, 1,689 lines added and 16,129 deleted.
