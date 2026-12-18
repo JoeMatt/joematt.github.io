@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "icube-pr-255",
+  "title": "iCube moves nearby library sharing to ContinuityKit 2.0",
+  "dek": "PR #255 puts iCube's nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.",
+  "date": "2026-12-07",
+  "tags": [
+    "Emulation",
+    "GameCube",
+    "Wii",
+    "Metal"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/iCube",
+    "kind": "pull_request",
+    "pull_request": 255,
+    "url": "https://github.com/Provenance-Emu/iCube/pull/255"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 19,
+    "files": 38,
+    "additions": 1013,
+    "deletions": 1895,
+    "merge_commit": "b5c2b2292a2ab06d2ea779211be2ca1292bada37"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 469,
+    "em_dashes": 0,
+    "sentence_stddev": 8.2
+  },
+  "generated": "2026-12-18"
+}
