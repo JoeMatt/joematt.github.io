@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "previews", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8011", "--bind", "127.0.0.1", "--directory", "/Users/jmattiello/Workspace/joematt.github.io/.claude/worktrees/layout-previews/static-site"], "port": 8011 }
+  ]
+}
