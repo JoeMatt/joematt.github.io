@@ -84,6 +84,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-08 — [iCube: each Wii Remote gets a source per role](https://joemattiello.dev/blog/icube-pr-273/) — PR #273 splits Wii Remote input into four roles (buttons, pointer, Remote motion, Nunchuk motion), so an Xbox pad's player can aim and tilt with an attached iPhone. 9 commits, 44 files, +4,149/−971.
 - 2026-12-08 — [iCube #272: the iPhone remote and the Apple TV can now talk to each other](https://joemattiello.dev/blog/icube-pr-272/) — PR #272 adds a control link between the iPhone remote and the Apple TV, along with the remote screen changes that use it. It is 15 commits across 25 files, 3,146 lines added and 17 removed, and has 51 unit tests run on macOS.
 - 2026-12-07 — [iCube moves nearby library sharing to ContinuityKit 2.0](https://joemattiello.dev/blog/icube-pr-255/) — PR #255 puts iCube's nearby library sharing on ContinuityKit 2.0.0: 19 commits across 38 files, 1,013 lines added and 1,895 removed.
 - 2026-12-07 — [Provenance moves library sharing to ContinuityKit 2.0](https://joemattiello.dev/blog/provenance-pr-3968/) — PR #3968 replaces three sharing listeners with one TLS listener and one `_pvcontinuity._tcp` advert. 4 commits, 74 files, 1,752 lines added and 6,909 deleted.
