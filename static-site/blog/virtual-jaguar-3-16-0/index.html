@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Virtual Jaguar v3.16.0: recording, streaming, server libraries, and Super Burnout in stereo · Joseph Mattiello</title>
 <meta name="description" content="v3.16.0 is 208 commits on top of v3.15.0. The desktop app records and streams gameplay, games on an Emulation Server or RomM server show up as library tabs, and Super Burnout&#x27;s right audio channel works after being silent in every earlier release.">
 <link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-3-16-0/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-3-16-0</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,18 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.16.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.16.0</a>, shipped 2026-12-17.</li>
-    <li>Numbers from the GitHub API on 2026-12-17: 208 commits, compared against v3.15.0.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: WARN: 0 em-dashes / 929 words, stddev 5.8, 1 violation. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-    <li>WARN sentence stddev: sentence-length stddev 5.8 (threshold 6.0)</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.16.0" target="_blank" rel="noopener">Virtual Jaguar v3.16.0</a> shipped on 2026-12-17. That's 208 commits since v3.15.0 (<a href="https://github.com/libretro/virtualjaguar-libretro/compare/v3.15.0...v3.16.0" target="_blank" rel="noopener">full diff</a>).</p>
 
 <p>The desktop app can now record gameplay to video and stream it live. Games on your own server appear in the library next to your local ones. In the core, Super Burnout gets its right audio channel back.</p>
@@ -610,7 +597,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Downloads, checksums and signatures for all 70 assets are on the <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.16.0" target="_blank" rel="noopener">release page</a>. Recording reports from Windows, Intel Macs and non-Apple encoders go in <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1278" target="_blank" rel="noopener">#1278</a>.</p>
 
 <p>Release: <a href="https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.16.0" target="_blank" rel="noopener">libretro/virtualjaguar-libretro v3.16.0</a>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
@@ -627,7 +613,7 @@ footer.page a:hover { color: var(--accent-green); }
 </aside>
 
 <nav class="article-foot-nav">
-    <a href="/blog/virtual-jaguar-3-0-0/">← Previous: Virtual Jaguar libretro v3.0.0</a>
+    <a href="/blog/provenance-pr-3952/">← Previous: Provenance moves logging, hashing, handoff and lookup out of the tree</a>
     <a href="/blog/">All posts →</a>
 </nav>
 
