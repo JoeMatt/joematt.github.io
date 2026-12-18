@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Provenance moves logging, hashing, handoff and lookup out of the tree · Joseph Mattiello</title>
 <meta name="description" content="[PR #3952](https://github.com/Provenance-Emu/Provenance/pull/3952) swaps in-tree code for published PVLogging, PVHashing, PVLibrarySnapshot and PVLookup packages. 35 commits, 225 files, 1,689 lines added and 16,129 deleted.">
 <link rel="canonical" href="https://joemattiello.dev/blog/provenance-pr-3952/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish provenance-pr-3952</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">Provenance-Emu/Provenance#3952</a>, shipped 2026-12-03.</li>
-    <li>Numbers from the GitHub API on 2026-12-17: 35 commits, 225 files, +1,689 / -16,129.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 485 words, stddev 6.5, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">PR #3952</a> merged on 2026-12-03 as <code>73e0dadfd7735da5fca7b4be48f1941aed5111f8</code>. Provenance and its core wrappers now pull four shared pieces from public packages instead of carrying their own copies. The diff is 1,689 lines in and 16,129 lines out across 225 files.</p>
 
 <h2>What moved</h2>
@@ -572,7 +560,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>A temporary CrabEMU CI variable still points to a Provenance checkout with the new package layout. Next step is to clear it and verify the default <code>develop</code> path.</p>
 
 <p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">Provenance-Emu/Provenance#3952</a>. Merge commit <code>73e0dad</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
