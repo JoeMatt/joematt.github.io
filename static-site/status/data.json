@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-18T20:24:01Z",
-  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50381000436",
+  "last_updated": "2026-12-18T20:24:49Z",
+  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50381174773",
   "html_check": {
-    "passed": true,
+    "passed": false,
     "error_count": 0
   },
   "lighthouse": {
