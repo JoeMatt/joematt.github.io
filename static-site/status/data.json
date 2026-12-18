@@ -1,25 +1,30 @@
 {
-  "last_updated": "2026-12-18T20:24:49Z",
-  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50381174773",
+  "last_updated": "2026-12-18T20:26:46Z",
+  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50381256653",
   "html_check": {
-    "passed": false,
+    "passed": true,
     "error_count": 0
   },
   "lighthouse": {
-    "performance": 0,
-    "accessibility": 0,
-    "best_practices": 0,
-    "seo": 0,
-    "report_url": ""
+    "performance": 55,
+    "accessibility": 93,
+    "best_practices": 93,
+    "seo": 100,
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797625548767-9915.report.html"
   },
   "observatory": {
     "grade": "A+",
     "score": 130
   },
   "ssl": {
-    "grade": "N/A"
+    "grade": "A+"
   },
   "oss_impact": {
+    "total_stars": 28947,
+    "total_prs_merged": 2441,
+    "total_contributors": 83,
+    "provenance_stars": 6439,
+    "provenance_downloads": 422255,
     "discord_members": 9373
   },
   "ai_pipeline": {
@@ -28,7 +33,7 @@
       "cursor-agent",
       "kimi-agent"
     ],
-    "workflow_count": 9,
+    "workflow_count": 10,
     "models": [
       "Claude Sonnet 4.6",
       "Claude Opus 4.6",
