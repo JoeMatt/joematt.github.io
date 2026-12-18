@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>iCube #272: the iPhone remote and the Apple TV can now talk to each other · Joseph Mattiello</title>
 <meta name="description" content="PR #272 adds a control link between the iPhone remote and the Apple TV, along with the remote screen changes that use it. It is 15 commits across 25 files, 3,146 lines added and 17 removed, and has 51 unit tests run on macOS.">
 <link rel="canonical" href="https://joemattiello.dev/blog/icube-pr-272/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish icube-pr-272</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/Provenance-Emu/iCube/pull/272" target="_blank" rel="noopener">Provenance-Emu/iCube#272</a>, shipped 2026-12-08.</li>
-    <li>Numbers from the GitHub API on 2026-12-18: 15 commits, 25 files, +3,146 / -17.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 1065 words, stddev 6.9, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/Provenance-Emu/iCube/pull/272" target="_blank" rel="noopener">PR #272</a> merged into iCube on 2026-12-08. It adds a control channel between the iPhone remote and the Apple TV, and it changes the remote screen to use it. The merge commit is <code>1432e9c</code>.</p>
 
 <p>This is project 2 of the input routing redesign, specced in <code>docs/superpowers/specs/2026-12-07-input-routing-redesign-design.md</code>. The first commit on the branch is that spec.</p>
@@ -650,7 +638,6 @@ footer.page a:hover { color: var(--accent-green); }
 </ol>
 
 <p>Pull request: <a href="https://github.com/Provenance-Emu/iCube/pull/272" target="_blank" rel="noopener">Provenance-Emu/iCube#272</a>. Merge commit <code>1432e9c</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
@@ -667,7 +654,7 @@ footer.page a:hover { color: var(--accent-green); }
 </aside>
 
 <nav class="article-foot-nav">
-    <a href="/blog/provenance-pr-3968/">← Previous: Provenance moves library sharing to ContinuityKit 2.0</a>
+    <a href="/blog/icube-pr-255/">← Previous: iCube moves nearby library sharing to ContinuityKit 2.0</a>
     <a href="/blog/">All posts →</a>
 </nav>
 
