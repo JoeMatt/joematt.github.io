@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-12-19T23:37:26Z",
-  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50554552118",
+  "last_updated": "2026-12-19T23:38:33Z",
+  "run_url": "https://github.com/JoeMatt/joematt.github.io/actions/runs/50554672435",
   "html_check": {
     "passed": true,
     "error_count": 0
   },
   "lighthouse": {
-    "performance": 81,
+    "performance": 76,
     "accessibility": 93,
     "best_practices": 93,
     "seo": 100,
-    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797723418044-56342.report.html"
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797723499241-17763.report.html"
   },
   "observatory": {
     "grade": "A+",
