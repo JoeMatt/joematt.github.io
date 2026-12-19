@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="image" href="/img/demo-poster.webp" fetchpriority="high">
     <title>Joseph Mattiello — Engineering Leader & Mobile Architect</title>
     <meta name="description" content="Hands-on Engineering Leader and Mobile Architect. 17+ years building iOS apps since before the official SDK. Open source maintainer, AI tooling builder, systems architect.">
     <meta name="author" content="Joseph Mattiello">
@@ -2127,6 +2128,9 @@
             .hero { padding-top: 5.5rem; padding-bottom: 1.5rem; }
             .hero-content { gap: 1.25rem; }
             .hero-text { display: contents; }
+            .hero-badge, .hero h1, .hero-subtitle, .hero-cta-stack {
+                animation: none; opacity: 1; transform: none;
+            }
             .hero-badge { margin-bottom: 0; font-size: 0.65rem; }
             .hero h1 { margin-bottom: 0; font-size: 2.4rem; gap: 0.9rem; }
             .hero h1 .hero-photo { width: 60px; height: 60px; border-radius: 14px; }
@@ -2154,10 +2158,9 @@
     <script src="/js/clarity.js"></script>  (set the project ID in /js/clarity.js; inline scripts are blocked by the CSP)
 
     -->
-    <script defer src="/catalog/directory.js?v=2" data-mount="directory"></script>
     <!-- Google Analytics 4 (G-M7RHED399Z) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
-    <script src="/js/ga.js"></script>
+    <script async fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script defer src="/js/ga.js"></script>
 </head>
 <body>
 
@@ -3013,7 +3016,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-press">
+<details class="drawer" id="drawer-press">
 <summary><span class="drawer-label">Recognition</span><h2 class="drawer-title">Patents, press &amp; impact</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="press">
 
@@ -3253,7 +3256,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-about">
+<details class="drawer" id="drawer-about">
 <summary><span class="drawer-label">About</span><h2 class="drawer-title">17+ years in the trenches</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="about">
     <div class="about-grid">
@@ -3310,7 +3313,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-skills">
+<details class="drawer" id="drawer-skills">
 <summary><span class="drawer-label">Skills</span><h2 class="drawer-title">Technical expertise</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="skills">
     <div class="skills-container reveal" id="skillsContainer">
@@ -3346,7 +3349,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-opensource">
+<details class="drawer" id="drawer-opensource">
 <summary><span class="drawer-label">Open Source</span><h2 class="drawer-title">Project directory</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="opensource">
     <div id="repo-directory" hidden>
@@ -3431,7 +3434,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-faq">
+<details class="drawer" id="drawer-faq">
 <summary><span class="drawer-label">Common questions</span><h2 class="drawer-title">Answers to the things people ask</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="faq">
     <div class="reveal">
@@ -3549,7 +3552,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-education">
+<details class="drawer" id="drawer-education">
 <summary><span class="drawer-label">Education</span><h2 class="drawer-title">Foundation</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="education">
     <div class="education-card reveal">
@@ -3562,7 +3565,7 @@
     </div>
 </section>
 </details>
-<details class="drawer" open id="drawer-beyond">
+<details class="drawer" id="drawer-beyond">
 <summary><span class="drawer-label">Off the Clock</span><h2 class="drawer-title">Beyond code</h2><span class="drawer-toggle" aria-hidden="true">+</span></summary>
 <section id="beyond">
     <div class="reveal">
@@ -3678,7 +3681,8 @@
 </div>
 <!-- /site-search -->
 
-<script src="/js/home.js?v=2" data-mount="home"></script>
+<script defer src="/js/home.js?v=3" data-mount="home"></script>
+<script defer src="/catalog/directory.js?v=3" data-mount="directory"></script>
 <script defer src="/js/trace.js?v=5" data-mount="trace"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>

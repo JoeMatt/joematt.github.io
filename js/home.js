@@ -40,7 +40,9 @@ function typeLoop() {
         setTimeout(typeLoop, 25);
     }
 }
-typeLoop();
+const phone = matchMedia('(max-width: 600px)');
+if (!phone.matches) typeLoop();
+else phone.addEventListener('change', typeLoop, { once: true, signal });
 
 
 // Sections live in <details> drawers. Anything that points into one (nav
@@ -66,7 +68,7 @@ function openFromHash() {
 }
 // Which drawers start open depends on who's visiting. ?for=hire|oss|consulting|all
 // picks a view outright; otherwise the referrer decides, then the visitor's own
-// last choice wins. The HTML ships every drawer open, so no-JS readers see it all.
+// last choice wins. HTML matches the default view. Native summaries work without JS.
 const drawers = [...document.querySelectorAll('details.drawer')];
 const drawerViews = {
     default: ['impact', 'projects', 'experience', 'testimonials'],
@@ -135,10 +137,15 @@ drawers.forEach(d => d.querySelector('summary').addEventListener('click', () => 
 window.addEventListener('hashchange', openFromHash, { signal });
 openFromHash();
 
-// The terminal resume starts once the page is idle, past its empty prompt.
+// Keep the poster until playback is requested on phones and reduced-motion devices.
 const demoVideo = document.querySelector('.hero-demo video');
-if (demoVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (demoVideo) {
+    // Skip the empty prompt on both manual and automatic playback.
     demoVideo.addEventListener('loadedmetadata', () => { demoVideo.currentTime = 8; }, { once: true });
+}
+if (demoVideo && (phone.matches || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData)) {
+    demoVideo.controls = true;
+} else if (demoVideo) {
     // Loop by hand so each pass skips the empty prompt too.
     demoVideo.addEventListener('ended', () => { demoVideo.currentTime = 8; demoVideo.play().catch(() => {}); });
     const play = () => (window.requestIdleCallback || setTimeout)(() => { if (!signal.aborted) demoVideo.play().catch(() => {}); });
