@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Virtual Jaguar libretro: a bus ownership timeline for the debugger · Joseph Mattiello</title>
 <meta name="description" content="PR #1329 records which master owns the Jaguar bus and when, exports a frame of it as CSV or JSON from `vjbench`, and adds a Bus timeline window to the app. 22 commits, 43 files, +4,416/−39.">
 <link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-pr-1329/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-pr-1329</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1329" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1329</a>, shipped 2026-12-18.</li>
-    <li>Numbers from the GitHub API on 2026-12-19: 22 commits, 43 files, +4,416 / -39.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 311 words, stddev 9.8, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/1329" target="_blank" rel="noopener">PR #1329</a> merged on 2026-12-18. It adds an opt-in bus ownership timeline to the debug tooling, with an export path in <code>vjbench</code> and a new window in the app.</p>
 
 <p>The bus profiler already gave totals per master. It didn't say when in the frame each master held the bus. Totals answer how much. They don't answer when.</p>
@@ -569,7 +557,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>This closes <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1325" target="_blank" rel="noopener">#1325</a>, part of <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1315" target="_blank" rel="noopener">#1315</a>. Merging with <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1319" target="_blank" rel="noopener">#1319</a> still needs a follow-up, since both branches carry a similar clock helper and both append to <code>vj_debug_iface</code>.</p>
 
 <p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1329" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1329</a>. Merge commit <code>b428194</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
