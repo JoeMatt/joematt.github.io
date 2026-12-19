@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-pr-1327",
+  "title": "Virtual Jaguar libretro: a per-instruction GPU/DSP trace with a stall column",
+  "dek": "PR #1327 adds an opt-in instruction trace for the Jaguar's GPU and DSP that shows the wait cycles and wait reason on every row. 24 commits, 20 files, +3762/−53.",
+  "date": "2026-12-18",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "pull_request",
+    "pull_request": 1327,
+    "url": "https://github.com/libretro/virtualjaguar-libretro/pull/1327"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 24,
+    "files": 20,
+    "additions": 3762,
+    "deletions": 53,
+    "merge_commit": "f272d3e28077ca88ed26c3542792b8e2edf34224"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 340,
+    "em_dashes": 0,
+    "sentence_stddev": 7.9
+  },
+  "generated": "2026-12-19"
+}
