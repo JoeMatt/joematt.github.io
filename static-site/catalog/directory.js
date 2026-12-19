@@ -7,11 +7,12 @@ const languageColors = {
     'Makefile': '#427819', 'Metal': '#8f14e9', 'Java': '#b07219', 'Kotlin': '#A97BFF', 'Lua': '#000080'
 };
 
-async function loadDirectory() {
+async function loadDirectory(signal) {
     if (!document.querySelector('#repo-results')) return;
-    const response = await fetch('/catalog/repositories.json');
+    const response = await fetch('/catalog/repositories.json', { signal });
     if (!response.ok) throw new Error('Repository snapshot unavailable');
     const { projects, date } = await response.json();
+    if (signal.aborted) return;
     const query = document.querySelector('#repo-query');
     const group = document.querySelector('#repo-group');
     const language = document.querySelector('#repo-language');
@@ -114,6 +115,16 @@ async function loadDirectory() {
     document.querySelector('#repo-fallback').hidden = true;
 }
 // The shared shell (/js/shell.js) calls this each time the home page is shown.
-(window.__pages || (window.__pages = {})).directory = function () {
-    loadDirectory().catch(error => console.warn(error.message));
+(window.__pages || (window.__pages = {})).directory = function (signal) {
+    const drawer = document.getElementById('drawer-opensource');
+    function loadWhenOpen() {
+        if (drawer && !drawer.open) return;
+        drawer?.removeEventListener('toggle', loadWhenOpen);
+        loadDirectory(signal).catch(error => {
+            if (!signal.aborted) console.warn(error.message);
+        });
+    }
+    // Mounted after home.js has applied the visitor’s drawer preferences.
+    drawer?.addEventListener('toggle', loadWhenOpen, { signal });
+    loadWhenOpen();
 };
