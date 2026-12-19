@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-pr-1322",
+  "title": "Virtual Jaguar libretro gets a per-processor hot-spot profiler",
+  "dek": "PR #1322 adds a profiler that reports the top PCs for the 68K, GPU and DSP. 21 commits across 23 files, +2,864/−98 lines.",
+  "date": "2026-12-18",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "pull_request",
+    "pull_request": 1322,
+    "url": "https://github.com/libretro/virtualjaguar-libretro/pull/1322"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 21,
+    "files": 23,
+    "additions": 2864,
+    "deletions": 98,
+    "merge_commit": "a7cfaa204c309305dab2607f9fe384063fc9b4cc"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 194,
+    "em_dashes": 0,
+    "sentence_stddev": 6.7
+  },
+  "generated": "2026-12-19"
+}
