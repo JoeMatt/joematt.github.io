@@ -45,7 +45,13 @@ let audio,
     until = 0,
     slot;
 const pressed = new Map();
-let pendingKeys = 0;
+// Some cartridges poll less often than once per frame. Latch brief button
+// taps independently so a quick Start or A press survives the polling gap.
+const taps = new Uint8Array(9);
+function press(source, key) {
+    pressed.set(source, key);
+    taps[key] = key >= 4 && key <= 7 ? 2 : 6;
+}
 canvas.tabIndex = -1;
 const keymap = {
     ArrowUp: 4,
@@ -122,7 +128,8 @@ function gamepads() {
     }
 }
 function buttons() {
-    let mask = pendingKeys;
+    let mask = 0;
+    for (let k = 0; k < taps.length; k++) if (taps[k]) mask |= 1 << k;
     for (const k of pressed.values()) mask |= 1 << k;
     const controller = Array.from(gamepads()).find((p) => p?.mapping === 'standard');
     if (controller) {
@@ -152,7 +159,7 @@ function tick(now) {
     previous = now;
     if (budget >= 1) {
         while (budget >= 1) {
-            pendingKeys = 0;
+            for (let k = 0; k < taps.length; k++) if (taps[k]) taps[k]--;
             output(core._frame(mask));
             budget--;
         }
@@ -172,7 +179,7 @@ function tick(now) {
 function pause(stop) {
     paused = stop;
     pressed.clear();
-    pendingKeys = 0;
+    taps.fill(0);
     for (const b of pad) b.classList.remove('active');
     cancelAnimationFrame(animation);
     document.body.classList.toggle('running', !stop);
@@ -315,8 +322,7 @@ for (const b of pad) {
     b.onpointerdown = (e) => {
         e.preventDefault();
         b.setPointerCapture(e.pointerId);
-        pendingKeys |= 1 << Number(b.dataset.key);
-        pressed.set(e.pointerId, Number(b.dataset.key));
+        press(e.pointerId, Number(b.dataset.key));
     };
     b.onlostpointercapture = b.onpointerup = b.onpointercancel = (e) => pressed.delete(e.pointerId);
 }
@@ -333,8 +339,7 @@ window.addEventListener('keydown', (e) => {
     if (!(e.code in keymap) || paused) return;
     if (e.code === 'Enter' && e.target.matches('button:focus-visible,summary,a')) return;
     e.preventDefault();
-    pendingKeys |= 1 << keymap[e.code];
-    pressed.set(e.code, keymap[e.code]);
+    if (!e.repeat) press(e.code, keymap[e.code]);
 });
 window.addEventListener('keyup', (e) => pressed.delete(e.code));
 window.addEventListener('blur', () => {

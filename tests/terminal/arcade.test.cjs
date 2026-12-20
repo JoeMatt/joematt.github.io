@@ -78,10 +78,22 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                                 .getImageData(0, 0, 150, 140).data,
                         ).size > 3,
                 );
-                if (phone) await p.getByText('Start', { exact: true }).tap();
-                await p.keyboard.down('Enter');
-                await p.waitForTimeout(100);
-                await p.keyboard.up('Enter');
+                if (phone && i === 2) {
+                    // Flooder's title animates before accepting Start. The gameplay
+                    // palette at the left edge only appears after a successful tap.
+                    await p.waitForTimeout(4000);
+                    await p.getByText('Start', { exact: true }).tap();
+                    await p.waitForFunction(() => {
+                        const pixels = document
+                            .querySelector('canvas')
+                            .getContext('2d')
+                            .getImageData(0, 45, 30, 90).data;
+                        return pixels.some(
+                            (value, k) => k % 4 === 0 && Math.abs(value - pixels[k + 2]) > 100,
+                        );
+                    });
+                } else if (phone) await p.getByText('Start', { exact: true }).tap();
+                else await p.keyboard.press('Enter', { delay: 100 });
                 await p.locator('#save').click();
                 assert.equal(await p.locator('#status').textContent(), 'Saved');
                 await p.locator('#pause').click();
