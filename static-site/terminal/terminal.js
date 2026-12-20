@@ -1,7 +1,7 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
-// It never sends anything anywhere: the only request is the same-origin config.
-const VERSION = '4';
+// It never sends anything anywhere: audio and configuration are served locally.
+const VERSION = '5';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');

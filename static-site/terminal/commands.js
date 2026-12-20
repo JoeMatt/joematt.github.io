@@ -145,6 +145,13 @@ export const commands = [
 
     // Easter eggs, listed only by help --all.
     {
+        name: 'karp',
+        hidden: true,
+        summary: 'play a random “ontology” clip by Alex Karp. karp --count N (1–100), karp stop',
+        complete: () => ['--count', 'stop'],
+        run: (args, t) => t.karp.run(args, t),
+    },
+    {
         name: 'crt',
         hidden: true,
         summary: 'toggle a CRT filter (remembered)',
