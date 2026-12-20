@@ -173,3 +173,15 @@
     .st-crt { animation: none; }
     .st-button, .st-peek, .st-panel { transition: none; }
 }
+
+.st-pi {
+    position: fixed; bottom: calc(12px + env(safe-area-inset-bottom,0px)); right: 14px;
+    width: 38px; height: 38px; z-index: 849; color: #97bcac; opacity: .42;
+    background: none; border: 0; font: italic 20px Georgia,serif; cursor: pointer;
+    user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+.st-pi:hover,.st-pi:focus-visible,.st-pi:active {opacity: 1; color:#5effba}
+.st-chip[hidden] {display:none}
+@media(max-width:1499px){body:has(.vt) .st-pi{right:162px}}
+
+.st-panel > .st-chip:not([hidden]){align-self:flex-start;margin:6px 12px;padding:6px 12px;border:1px dashed #448766;background:none;color:#8ffecb;cursor:pointer;font:inherit}

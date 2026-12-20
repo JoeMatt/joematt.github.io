@@ -1,0 +1,507 @@
+html:has(.ah[open]) {
+    overflow: hidden;
+}
+dialog.ah {
+    --tone: #60ffb3;
+    --ink: #ebfff7;
+    color-scheme: dark;
+    background: #030609;
+    color: var(--ink);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font:
+        14px/1.45 ui-monospace,
+        Menlo,
+        monospace;
+}
+.ah[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.ah::backdrop {
+    background: #020507;
+}
+.ah * {
+    box-sizing: border-box;
+}
+.ah [hidden] {
+    display: none;
+}
+.ah button,
+.ah select,
+.ah a {
+    appearance: auto;
+    color: var(--tone);
+    background: #081416eb;
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+    font: inherit;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    min-height: 42px;
+}
+.ah button:hover,
+.ah a:hover,
+.ah [aria-pressed='true'],
+.ah :is(button, a, select):focus-visible {
+    background: var(--tone);
+    color: #01070a;
+    outline: 0;
+}
+.ah .hot {
+    --tone: #ff7e79;
+}
+.ah .cool {
+    --tone: #76caff;
+}
+.ah-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    border-bottom: 1px solid #293337;
+    background: #070d11;
+}
+.ah-top button,
+.ah-top select {
+    font-size: 12px;
+    white-space: nowrap;
+}
+.ah-top select {
+    margin-right: auto;
+}
+.ah-mark,
+.ah small {
+    font:
+        600 11px/1.6 ui-monospace,
+        monospace;
+    letter-spacing: 0.14em;
+    color: var(--tone);
+}
+.ah-mark {
+    margin-right: 1em;
+}
+.ah-stage {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    overflow: auto;
+    outline: none;
+    background: radial-gradient(ellipse at center, #0c2726, #030608 72%);
+}
+.ah-stage:focus {
+    outline: none;
+}
+.ah-stage:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, #0001 0 1px, transparent 1px 4px);
+    z-index: 4;
+}
+.ah-stage h2,
+.ah-stage h3 {
+    font:
+        600 clamp(24px, 4vw, 50px) / 1.08 system-ui,
+        sans-serif;
+    letter-spacing: -0.045em;
+    margin: 10px 0 22px;
+}
+.ah-stage p {
+    font: inherit;
+    margin: 14px 0;
+    color: inherit;
+}
+.ah-stage pre {
+    font: inherit;
+    color: inherit;
+    white-space: pre-wrap;
+    background: none;
+    padding: 0;
+    border: 0;
+    margin: 24px 0;
+}
+.ah-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+.ah-transmission,
+.ah-console,
+.ah-file,
+.ah-ticket {
+    margin: auto;
+    position: relative;
+    width: min(92vw, 590px);
+    padding: clamp(18px, 4vw, 44px);
+}
+.ah-transmission,
+.ah-console {
+    background: #02090bed;
+    border: 1px solid #71ffbb50;
+    box-shadow: 0 12px 90px #000c;
+}
+.ah-transmission pre {
+    font-size: clamp(15px, 3vw, 24px);
+    min-height: 6em;
+    text-shadow: 0 0 14px #49efab99;
+}
+.ah-transmission pre:after {
+    content: '▌';
+    color: var(--tone);
+}
+.ah-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ah-rabbit {
+    position: absolute;
+    right: 7%;
+    bottom: 15%;
+    animation: hop 6s ease-in-out infinite alternate;
+}
+@keyframes hop {
+    to {
+        transform: translate(-28vw, -29vh);
+    }
+}
+.ah-stage[data-scene='pi'] {
+    background:
+        repeating-linear-gradient(90deg, #19295524 0 1px, transparent 1px 20px),
+        repeating-linear-gradient(0deg, #19295528 0 1px, transparent 1px 20px),
+        radial-gradient(ellipse, #193b6d, #040814);
+}
+.ah-file,
+.ah-ticket {
+    --tone: #143a58;
+    background: #e6e8da;
+    color: #10242c;
+    box-shadow:
+        6px 6px 0 #81b6c4,
+        16px 16px 50px #0009;
+    animation: decrypt 0.62s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes decrypt {
+    0% {
+        clip-path: inset(49.8% 48%);
+        transform: skew(-15deg);
+    }
+    45% {
+        clip-path: inset(49.5% 0);
+    }
+    100% {
+        clip-path: inset(0);
+    }
+}
+.ah-file a {
+    border: 0;
+    border-bottom: 1px dashed #2345;
+    display: block;
+    white-space: pre-wrap;
+    background: none;
+}
+.ah-file button,
+.ah-ticket button {
+    color: white;
+    background: #123449;
+    margin: 3px;
+}
+.ah-file button.hot {
+    background: #922d33;
+}
+.ah-file :is(a, button):hover,
+.ah-ticket button:hover {
+    background: #08131f;
+    color: #fff;
+}
+.ah-signal {
+    font-size: 11px !important;
+}
+.ah-ticket {
+    background: #fff3cd;
+    width: min(94vw, 470px);
+    box-shadow: 0 0 58px #ffd56b18;
+    transform: rotate(-1deg);
+}
+.ah-ticket pre {
+    border-block: 1px dashed #6546;
+    padding-block: 20px;
+    font-size: clamp(11px, 3vw, 16px);
+}
+.ah-console {
+    text-align: center;
+}
+.ah-console .ah-actions {
+    justify-content: center;
+    gap: 4px;
+}
+.ah-console button {
+    padding: 9px;
+    margin: 2px;
+}
+.ah-console pre {
+    color: var(--tone);
+    text-align: left;
+    width: fit-content;
+    margin: 20px auto;
+    font-size: clamp(11px, 3vw, 15px);
+}
+.ah-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: min(65vw, 37vh, 290px);
+    margin: 20px auto;
+}
+.ah-board button {
+    aspect-ratio: 1;
+    font-size: clamp(20px, 5vw, 44px);
+    padding: 0;
+}
+.ah-board button:disabled {
+    color: #f8c883;
+    background: #1c1710;
+    cursor: default;
+}
+.ah-arcade canvas {
+    width: 100%;
+    max-height: 47vh;
+    display: block;
+    border: 1px solid #234f59;
+    margin: 14px auto;
+    touch-action: none;
+}
+.ah-stage[data-scene='gibson'] {
+    overflow: hidden;
+    --tone: #79eafa;
+}
+.ah-city-title,
+.ah-info,
+.ah-flight,
+.ah-marker {
+    position: absolute;
+}
+.ah-city-title {
+    top: 5%;
+    left: 4%;
+    pointer-events: none;
+    text-shadow: 0 1px 10px #000;
+}
+.ah-city-title h2 {
+    font-weight: 400;
+}
+.ah-info {
+    z-index: 2;
+    bottom: 5%;
+    left: 4%;
+    padding: 16px 18px;
+    background: #030a15e8;
+    border-left: 2px solid var(--tone);
+    width: min(340px, 42vw);
+}
+.ah-info h3 {
+    font-size: 25px;
+    margin: 4px 0 12px;
+}
+.ah-info a {
+    display: inline-block;
+    padding: 5px;
+    min-height: 28px;
+    font-size: 12px;
+    margin: 2px;
+}
+.ah-flight {
+    right: 4%;
+    bottom: 5%;
+    display: flex;
+    gap: 4px;
+    z-index: 2;
+}
+.ah .ah-marker {
+    left: 0;
+    top: 0;
+    min-height: 32px;
+    padding: 5px 9px;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--tone) 32%, transparent);
+    font-size: 12px;
+}
+.ah .ah-marker[aria-pressed='true'] {
+    z-index: 1;
+    color: #030609;
+    background: var(--tone);
+}
+@media (max-width: 700px) {
+    .ah-mark {
+        display: none;
+    }
+    .ah-top {
+        padding-inline: 6px;
+        gap: 4px;
+    }
+    .ah-top button,
+    .ah-top select {
+        font-size: 11px;
+        padding: 6px;
+        min-width: 0;
+    }
+    .ah-flight {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 12px;
+        right: auto;
+    }
+    .ah-flight button {
+        padding-inline: 11px;
+    }
+    .ah-info {
+        left: 12px;
+        bottom: calc(54px + max(10px, env(safe-area-inset-bottom)));
+        width: calc(100% - 24px);
+        padding: 8px;
+    }
+    .ah-info h3 {
+        font-size: 20px;
+        margin: 3px;
+    }
+    .ah-city-title {
+        top: 3%;
+    }
+    .ah-city-title h2 {
+        font-size: 32px;
+    }
+    .ah .ah-marker {
+        min-height: 28px;
+        padding: 4px 7px;
+    }
+}
+@media (max-height: 540px) {
+    .ah-city-title {
+        display: none;
+    }
+    .ah-info {
+        width: 40%;
+        bottom: 4px;
+        padding: 4px;
+    }
+    .ah-info h3 {
+        display: none;
+    }
+    .ah-flight {
+        left: auto;
+        right: 4px;
+        bottom: 4px;
+    }
+    .ah-flight button {
+        padding: 4px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ah * {
+        animation: none !important;
+    }
+}
+
+.ah-city-title,
+.ah-info {
+    color: #f2ffff;
+}
+.ah-city-title p {
+    color: #afc2d2;
+    font-size: 12px;
+    margin: 0;
+}
+.ah-city-title h2 {
+    margin-bottom: 6px;
+}
+.ah-flight button {
+    background-color: #061323;
+}
+.ah .ah-marker {
+    font-weight: bold;
+    transition:
+        color 0.16s,
+        background-color 0.16s;
+}
+.ah .ah-marker:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+.ah .ah-marker:hover::after,
+.ah .ah-marker:focus-visible::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 110%;
+    white-space: nowrap;
+    background: #020a16;
+    color: var(--tone);
+    padding: 5px 8px;
+    pointer-events: none;
+}
+.ah-file button:focus-visible,
+.ah-ticket button:focus-visible {
+    outline: 2px solid #aa4511;
+    outline-offset: 2px;
+}
+.ah-stage[data-scene='hollywood'] {
+    --tone: #ffc267;
+}
+.ah-stage[data-scene='blue'],
+.ah-stage[data-scene='encom'] {
+    --tone: #7fddff;
+}
+.ah-stage[data-scene='jurassic'] {
+    --tone: #ffd36b;
+}
+.ah-stage[data-scene='gibson'] .ah-bg {
+    cursor: grab;
+}
+.ah-stage[data-scene='gibson'] .ah-bg:active {
+    cursor: grabbing;
+}
+@media (max-width: 370px) {
+    .ah-console .ah-actions button {
+        padding: 6px;
+        margin: 0;
+    }
+}
+
+.ah .follow {
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    padding: 3px 6px;
+}
+.ah .ah-wiped {
+    background: #020814;
+    color: #55ffc6;
+    box-shadow: 0 0 1px 1px #3aa6a0;
+    --tone: #91ffca;
+    animation: wipe 0.45s ease-out;
+}
+@keyframes wipe {
+    from {
+        clip-path: inset(0 49%);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ah .ah-wiped,
+    .ah-file,
+    .ah-rabbit {
+        animation: none;
+    }
+}

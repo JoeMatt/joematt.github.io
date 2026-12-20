@@ -1,0 +1,44 @@
+[
+  {
+    "file": "ontology-01.wav",
+    "label": "The clean one",
+    "source": "https://www.youtube.com/watch?v=KngJ_6X2zWY&t=187s",
+    "start": 189.39,
+    "duration": 0.91
+  },
+  {
+    "file": "ontology-02.wav",
+    "label": "The restart",
+    "source": "https://www.youtube.com/watch?v=KngJ_6X2zWY&t=231s",
+    "start": 233.63,
+    "duration": 0.89
+  },
+  {
+    "file": "ontology-03.wav",
+    "label": "Soft landing",
+    "source": "https://www.youtube.com/watch?v=KngJ_6X2zWY&t=321s",
+    "start": 323.99,
+    "duration": 0.76
+  },
+  {
+    "file": "ontology-04.wav",
+    "label": "Clipped",
+    "source": "https://www.youtube.com/watch?v=KngJ_6X2zWY&t=376s",
+    "start": 378.12,
+    "duration": 0.67
+  },
+  {
+    "file": "ontology-05.wav",
+    "label": "Double time",
+    "source": "https://www.youtube.com/watch?v=KngJ_6X2zWY&t=426s",
+    "start": 428.58,
+    "duration": 0.55
+  },
+  {
+    "file": "ontology-06.wav",
+    "label": "On stage",
+    "source": "https://www.youtube.com/watch?v=dIY9rBWkHHc&t=279s",
+    "start": 281.57,
+    "duration": 0.61
+  }
+]

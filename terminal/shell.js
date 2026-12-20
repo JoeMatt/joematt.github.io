@@ -1,6 +1,7 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=4';
+import { commands, findCommand } from './commands.js?v=6';
+import { createKarp } from './karp.js?v=1';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -66,7 +67,24 @@ export function createShell(host, ctx) {
     let returnFocus = null;
     let greeted = false;
 
+    // Offer a clue only in an idle, empty terminal. Never take over a reading session.
+    let idleTimer;
+    const rabbit = el('button', 'st-chip', '🐇 Follow the rabbit');
+    rabbit.type = 'button';
+    rabbit.hidden = true;
+    rabbit.onclick = () => { rabbit.hidden = true; run('wake'); };
+    panel.insertBefore(rabbit, form);
+    function resetIdle() {
+        clearTimeout(idleTimer);
+        rabbit.hidden = true;
+        if (!panel.hidden && !input.value && !reduced.matches) {
+            idleTimer = setTimeout(() => { rabbit.hidden = false; }, 45000);
+        }
+    }
+    panel.addEventListener('input', resetIdle);
+    panel.addEventListener('keydown', resetIdle);
     const t = {
+        karp: createKarp(),
         get config() { return ctx.config; },
         history,
         reduced: () => reduced.matches,
@@ -165,6 +183,11 @@ export function createShell(host, ctx) {
     panel.addEventListener('keydown', (e) => {
         e.stopPropagation();
         if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+        if (e.ctrlKey && e.key.toLowerCase() === 'c' && t.karp.stop()) {
+            e.preventDefault();
+            t.print(t.dim('^C'));
+            return;
+        }
         if (e.target !== input) return;
         if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); complete(); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); if (histIdx > 0) input.value = history[--histIdx]; }
@@ -199,6 +222,7 @@ export function createShell(host, ctx) {
         if (!panel.hidden) { input.focus({ preventScroll: true }); return; }
         returnFocus = from && from !== document.body ? from : null;
         panel.hidden = false;
+        resetIdle();
         panel.classList.remove('is-in');
         // Fade and lift in; skipped under reduced motion. Closing is instant.
         if (reduced.matches) panel.classList.add('is-in');
@@ -215,6 +239,8 @@ export function createShell(host, ctx) {
 
     function close() {
         if (panel.hidden) return;
+        clearTimeout(idleTimer);
+        t.karp.stop();
         panel.hidden = true;
         panel.classList.remove('is-in');
         host.button && host.button.setAttribute('aria-expanded', 'false');

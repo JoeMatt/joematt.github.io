@@ -1,0 +1,429 @@
+// Loaded on first discovery only. All scene state dies with the dialog.
+import { landscape } from './landscape.js?v=1';
+import { arcade, strategy } from './games.js?v=1';
+
+const names = {
+    matrix: 'Dead letter',
+    red: 'Source rain',
+    blue: 'Quiet channel',
+    pi: 'The archive',
+    gibson: 'Silicon boroughs',
+    encom: 'Vector express',
+    wargames: 'Endgame',
+    konami: 'Cache dash',
+    jurassic: 'Fence fault',
+    hollywood: 'Build sequence',
+    sandwich: 'Lunch service',
+    enterprise: 'Enterprise edition',
+};
+let current,
+    immortal = false;
+
+function node(tag, cls, text) {
+    const item = document.createElement(tag);
+    item.className = cls;
+    if (text != null) item.textContent = text;
+    return item;
+}
+function btn(text, action, style = '') {
+    const b = node('button', style, text);
+    b.type = 'button';
+    b.onclick = action;
+    return b;
+}
+
+export async function show(first) {
+    if (current) return;
+    if (!document.querySelector('link[data-afterhours]')) {
+        const css = node('link', '');
+        css.rel = 'stylesheet';
+        css.href = new URL('./afterhours.css?v=1', import.meta.url).href;
+        css.dataset.afterhours = '';
+        await new Promise((resolve, reject) => {
+            css.onload = resolve;
+            css.onerror = () => {
+                css.remove();
+                reject(new Error('Scene styles unavailable'));
+            };
+            document.head.append(css);
+        });
+    }
+    const dialog = (current = node('dialog', 'ah'));
+    dialog.setAttribute('aria-label', 'After hours · interactive portfolio');
+    const top = node('header', 'ah-top');
+    const menu = node('select', '');
+    menu.setAttribute('aria-label', 'Choose a scene');
+    for (const [id, title] of Object.entries(names)) menu.add(new Option(title, id));
+    const share = btn('Copy link', async () => {
+        const url = new URL('/', location.origin);
+        url.searchParams.set('egg', menu.value === 'konami' && immortal ? 'iddqd' : menu.value);
+        try {
+            await navigator.clipboard.writeText(url.href);
+            share.textContent = 'Copied ✓';
+        } catch {
+            window.prompt('Copy this link', url.href);
+        }
+    });
+    const quit = () => dialog.close();
+    top.append(node('span', 'ah-mark', 'JM / AFTER HOURS'), menu, share, btn('Exit ×', quit, 'ah-exit'));
+    const stage = node('div', 'ah-stage');
+    dialog.append(top, stage);
+    document.body.append(dialog);
+    let cleanup;
+    dialog.onclose = () => {
+        cleanup?.();
+        dialog.remove();
+        current = null;
+        const url = new URL(location.href);
+        if (url.searchParams.has('egg')) {
+            url.searchParams.delete('egg');
+            history.replaceState(history.state, '', url);
+        }
+    };
+    dialog.addEventListener('keydown', (e) => e.stopPropagation());
+    dialog.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Fragment links can stay in this document. Release both overlays
+        // before the browser scrolls to the portfolio section.
+        const link = e.target.closest('a[href]');
+        if (link && link.origin === location.origin && link.hash &&
+            !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            quit();
+            document.querySelector('site-terminal')?.close();
+        }
+    });
+    dialog.showModal();
+    menu.onchange = () => go(menu.value);
+    function go(id) {
+        cleanup?.();
+        if (id === 'iddqd') {
+            immortal = !immortal;
+            id = 'konami';
+        }
+        const controller = new AbortController();
+        const { signal } = controller;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
+        let frame,
+            elapsed = 0;
+        cleanup = () => {
+            controller.abort();
+            cancelAnimationFrame(frame);
+        };
+        function animate(draw, continuous = false) {
+            let last;
+            const tick = (now) => {
+                if (signal.aborted) return;
+                const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+                last = now;
+                elapsed += dt;
+                draw(elapsed, dt);
+                if (continuous || !reduced) frame = requestAnimationFrame(tick);
+            };
+            tick(performance.now());
+        }
+        menu.value = id;
+        share.textContent = 'Copy link';
+        stage.replaceChildren();
+        stage.dataset.scene = id;
+        stage.scrollTop = 0;
+        stage.tabIndex = -1;
+        stage.focus({ preventScroll: true });
+        const ctx = {
+            id,
+            stage,
+            dialog,
+            go,
+            on,
+            signal,
+            animate,
+            node,
+            btn,
+            reduced,
+            immortal,
+            quit,
+        };
+        if (id === 'gibson') return landscape(ctx);
+        if (id === 'konami') return arcade(ctx);
+        if (id === 'wargames') return strategy(ctx);
+        if (id === 'pi') return archive(ctx);
+        if (id === 'jurassic') return fence(ctx);
+        if (id === 'enterprise' || id === 'sandwich') return receipt(ctx);
+        return signalScreen(ctx);
+    }
+    go(first);
+}
+
+function signalScreen({ id, stage, go, quit, animate, reduced, on }) {
+    const c = node('canvas', 'ah-bg');
+    const ctx = c.getContext('2d');
+    const card = node('div', 'ah-transmission');
+    const prompt = node('pre', '');
+    prompt.setAttribute('aria-live', 'off');
+    const actions = node('div', 'ah-actions');
+    card.append(
+        node('small', '', id === 'hollywood' ? 'STUDIO / TAKE 01' : 'INCOMING · 127.0.0.1'),
+        prompt,
+        actions,
+    );
+    stage.append(c, card);
+    const blue = id === 'blue',
+        grid = id === 'encom',
+        film = id === 'hollywood';
+    const lines = film
+        ? [
+              'Locating mainframe…',
+              'Enhancing JPEG…',
+              'Reversing the polarity…',
+              'Rebasing reality…',
+              'ACCESS GRANTED',
+              'You were already logged in.',
+          ]
+        : grid
+          ? ['Midnight express', 'NEXT STOP   /   SILICON BOROUGHS']
+          : blue
+            ? ['Build cancelled.', 'Go get some sleep, guest.']
+            : [
+                  'Wake up, guest.',
+                  'Your build is still running.',
+                  'Follow the white rabbit.',
+                  'Knock, knock.',
+              ];
+    const message = lines.join('\n');
+    const jump = (label, to, cls) => btn(label, () => go(to), cls);
+    if (id === 'matrix')
+        actions.append(
+            jump('Red / source', 'red', 'hot'),
+            jump('Blue / sleep', 'blue', 'cool'),
+            jump('🐇', 'red', 'follow'),
+        );
+    else if (blue) actions.append(btn('Disconnect', quit), jump('One last train →', 'encom'));
+    else
+        actions.append(
+            jump(
+                grid ? 'Enter city →' : film ? 'Root access →' : 'Decode π →',
+                grid ? 'gibson' : film ? 'sandwich' : 'pi',
+            ),
+        );
+    if (id === 'red') {
+        card.remove();
+        const rabbit = jump('🐇  /  π', 'pi', 'ah-rabbit');
+        rabbit.setAttribute('aria-label', 'Follow the white rabbit to the archive');
+        stage.append(rabbit);
+    }
+    const glyphs =
+        'swift func let var self git log MOVEM D0 D1 A7 MOVEQ RTS ADDQ vDSP Metal GPU 0101101010 カナマツミ';
+    let cols = [],
+        w,
+        h;
+    function fit() {
+        w = c.width = stage.clientWidth;
+        h = c.height = stage.clientHeight;
+        cols = Array.from({ length: Math.ceil(w / 18) }, () => [
+            Math.random() * (h + 500),
+            60 + Math.random() * 108,
+            (Math.random() * 100) | 0,
+        ]);
+    }
+    fit();
+    on(window, 'resize', fit);
+
+    let source = glyphs;
+    if (id === 'red' || id === 'matrix')
+        Promise.all([
+            fetch('/terminal/commands.js').then((r) => r.text()),
+            fetch('/catalog/repositories.json').then((r) => r.json()),
+        ])
+            .then(([js, data]) => {
+                source +=
+                    ' ' +
+                    data.projects.map((p) => p.name).join(' ') +
+                    js.slice(0, 600).replace(/\s+/g, '');
+            })
+            .catch(() => {});
+    let last = -1;
+    function draw(t) {
+        if (t - last < 0.04) return;
+        last = t;
+        if (!w || !h) fit();
+        const part = message.slice(0, reduced ? message.length : Math.floor(t * (film ? 22 : 16)));
+        if (part !== prompt.textContent) prompt.textContent = part;
+        ctx.fillStyle = '#020509';
+        ctx.fillRect(0, 0, w, h);
+        if (grid || blue) {
+            const sky = ctx.createLinearGradient(0, h * 0.18, 0, h * 0.6);
+            sky.addColorStop(0, '#020511');
+            sky.addColorStop(1, blue ? '#09374e' : '#3e1855');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h * 0.6);
+            ctx.fillStyle = blue ? '#86dcff' : '#ff806b';
+            const r = Math.min(w, h) * 0.17;
+            ctx.beginPath();
+            ctx.arc(w / 2, h * 0.6 - r * 0.35, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#04091a';
+            for (let y = h * 0.5; y < h * 0.61; y += 8) ctx.fillRect(0, y, w, 4);
+            ctx.fillRect(0, h * 0.6, w, h * 0.4);
+            ctx.strokeStyle = blue ? '#338fff' : '#18e6ff';
+            ctx.beginPath();
+            for (let x = -20; x <= 20; x++) {
+                ctx.moveTo(w / 2 + x * 3, h * 0.6);
+                ctx.lineTo(w / 2 + x * w * 0.12, h);
+            }
+            for (let j = 0; j < 20; j++) {
+                const y = h * 0.6 + h * 0.4 * Math.pow(((j + t * 2) % 20) / 20, 3);
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+            }
+            ctx.stroke();
+            return;
+        }
+        ctx.font = '14px monospace';
+        cols.forEach(([y, s, k], i) => {
+            const head = Math.floor(((y + t * s) % (h + 500)) / 17);
+            for (let j = 0; j < 25; j++) {
+                ctx.fillStyle = j === 0 ? '#ddfff1' : film ? '#ffac52' : '#24ffa2';
+                ctx.globalAlpha = (1 - j / 25) ** 2;
+                ctx.fillText(
+                    source[(head - j + k + source.length) % source.length],
+                    i * 18,
+                    (head - j) * 17,
+                );
+            }
+        });
+        ctx.globalAlpha = 1;
+    }
+    animate(draw);
+    if (reduced)
+        on(window, 'resize', () => {
+            last = -1;
+            draw(0);
+        });
+}
+
+function archive({ stage, go }) {
+    const file = node('article', 'ah-file');
+    file.append(
+        node('small', '', 'π / RECORD  314159    •    PUBLIC COPY'),
+        node('h2', '', 'Mattiello, Joseph'),
+        node('p', '', 'Engineering lead    /    Mobile architecture    /    New York'),
+    );
+    for (const [code, label, section] of [
+        ['01', 'Personnel history', 'experience'],
+        ['02', 'Active projects', 'projects'],
+        ['03', 'Patents and press', 'press'],
+        ['04', 'Open source', 'opensource'],
+    ]) {
+        const a = node('a', '', code + '    ' + label + '   ↗');
+        a.href = '/#' + section;
+        a.dataset.noRoute = '';
+        file.append(a);
+    }
+    const trace = node(
+        'p',
+        'ah-signal',
+        'DEVICE   /   ' +
+            Intl.DateTimeFormat().resolvedOptions().timeZone +
+            '   /   ' +
+            innerWidth +
+            '×' +
+            innerHeight,
+    );
+    const network = node('p', 'ah-signal', '');
+    file.setAttribute('data-clarity-mask', 'true');
+    if (window.__probes)
+        window.__probes
+            .ipLookup()
+            .then((result) => {
+                network.textContent = [result.country, result.edge && 'EDGE ' + result.edge, result.tls]
+                    .filter(Boolean)
+                    .join('   /   ');
+            })
+            .catch(() => {});
+    file.append(
+        trace,
+        network,
+        btn(
+            'Delete identity',
+            () => {
+                file.classList.add('ah-wiped');
+                file.replaceChildren(
+                    node('small', '', 'SIMULATION / NO DATA CHANGED'),
+                    node('h2', '', 'Record missing ▌'),
+                    btn('Restore record', () => go('pi')),
+                    btn('Enter the city →', () => go('gibson')),
+                );
+            },
+            'hot',
+        ),
+        btn('Open city →', () => go('gibson')),
+    );
+    stage.append(file);
+}
+
+function fence({ stage, go }) {
+    const box = node('div', 'ah-console');
+    const state = node('h2', '', 'Perimeter offline');
+    const locks = [1, 0, 1, 1, 0];
+    const row = node('div', 'ah-actions');
+    const next = btn('Power the grid →', () => go('encom'));
+    box.append(
+        node('small', '', 'ISLAND CONTROL / AUXILIARY POWER'),
+        state,
+        node(
+            'pre',
+            '',
+            '       __\n   ___/o \\__\n  /  _   ___/   ACCESS DENIED\n /__/ \\_/       someone ate the cable.',
+        ),
+        row,
+        node('p', '', 'Light every relay. A switch flips its neighbors too.'),
+        next,
+    );
+    stage.append(box);
+    const update = () => {
+        const ok = locks.every(Boolean);
+        next.hidden = !ok;
+        state.textContent = ok ? 'Perimeter online' : 'Perimeter offline';
+        [...row.children].forEach((b, i) => {
+            b.textContent = i + 1 + (locks[i] ? ' ●' : ' ○');
+            b.setAttribute('aria-pressed', !!locks[i]);
+            b.disabled = ok;
+        });
+    };
+    locks.forEach((_, i) =>
+        row.append(
+            btn('', () => {
+                for (let j = Math.max(0, i - 1); j <= Math.min(4, i + 1); j++) locks[j] ^= 1;
+                update();
+            }),
+        ),
+    );
+    update();
+}
+
+function receipt({ id, stage, go }) {
+    const enterprise = id === 'enterprise';
+    const card = node('article', 'ah-ticket');
+    card.append(
+        node('small', '', 'JM SYSTEMS   /   ' + (enterprise ? 'QUOTE 000006' : 'ORDER 000001')),
+        node('h2', '', enterprise ? 'Ontology Pro' : 'Root privileges granted'),
+        node(
+            'pre',
+            '',
+            enterprise
+                ? '01  Ontology           $0.00\n05  More ontology       $0.00\n01  Deployment    $42,000,000\n\nTOTAL             LET’S TALK'
+                : '       ____________\n      /___________/|\n      ~~~~~~~~~~~~ |\n      ============/\n\n1 × sudo club     /dev/null\nExtra permissions on the side.',
+        ),
+        node(
+            'p',
+            '',
+            enterprise
+                ? 'Fictional quote. Requires three committees and a second ontology.'
+                : 'Your sandwich is ready.',
+        ),
+        btn(enterprise ? 'Request a demo →' : 'Launch arcade →', () =>
+            go(enterprise ? 'hollywood' : 'konami'),
+        ),
+    );
+    stage.append(card);
+}
