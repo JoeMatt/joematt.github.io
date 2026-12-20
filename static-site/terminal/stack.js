@@ -67,6 +67,13 @@ export function createStack(random = Math.random) {
         while (fits(state.cells, state.x, y + 1)) y++;
         return y;
     }
+    function canPurge() {
+        // Each settled cell will descend one row. Keep the charge under an overhang.
+        return (
+            state.charge === 4 &&
+            state.cells.every(([x, y]) => !state.board[state.y + y - 1]?.[state.x + x])
+        );
+    }
     function act(key) {
         if (state.over) return;
         if (key === 'drop') {
@@ -91,7 +98,7 @@ export function createStack(random = Math.random) {
                 break;
             }
         }
-        if (key === 'purge' && state.charge === 4) {
+        if (key === 'purge' && canPurge()) {
             state.board.pop();
             state.board.unshift(empty());
             state.charge = 0;
@@ -99,7 +106,7 @@ export function createStack(random = Math.random) {
     }
     state.next = pick();
     spawn();
-    return { state, act, floor };
+    return { state, act, floor, canPurge };
 }
 
 export function stack({ stage, dialog, node, btn, on, animate }) {
@@ -225,7 +232,7 @@ export function stack({ stage, dialog, node, btn, on, animate }) {
         const label = s.over ? 'Out of memory' : !started ? 'Ready' : paused ? 'Paused' : 'Running';
         if (status.textContent !== label) status.textContent = label;
         toggle.textContent = s.over ? 'Reboot' : !started ? 'Start' : paused ? 'Resume' : 'Pause';
-        purge.disabled = paused || s.over || s.charge < 4;
+        purge.disabled = paused || s.over || !game.canPurge();
     }
     render();
     animate((_, dt) => {

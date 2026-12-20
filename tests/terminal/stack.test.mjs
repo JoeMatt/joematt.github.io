@@ -31,4 +31,18 @@ assert.ok(state.over);
 const score = state.score;
 act('drop');
 assert.equal(state.score, score);
+// Slide underneath a settled block. A purge must never push it into the active piece.
+const under = createStack(() => 0);
+under.state.charge = 4;
+under.state.board[13][2] = 2;
+for (let i = 0; i < 14; i++) under.act('down');
+under.act('left');
+assert.equal(under.canPurge(), false);
+under.act('purge');
+assert.equal(under.state.charge, 4);
+assert.equal(under.state.board[13][2], 2);
+under.act('right');
+under.act('purge');
+assert.equal(under.state.charge, 0);
+assert.equal(under.state.board[14][2], 2);
 console.log('Stack Panic ALL OK');
