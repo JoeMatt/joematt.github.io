@@ -67,14 +67,18 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
             assert.equal(await p.locator('#crt').getAttribute('aria-pressed'), 'true');
             assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             assert.deepEqual(
-                await p.locator('.reboot a').evaluateAll((links) => links.map((link) => link.href)),
+                await p.locator('.downloads a').evaluateAll((links) => links.map((link) => link.href)),
                 [
                     'https://reboot-games.com/downloads/Downfall/Downfall_rom.zip',
                     'https://reboot-games.com/downloads/Superfly/SFDXv1_1-ROM.zip',
+                    'https://reboot-games.com/downloads/Degz/DEGZ_rom.zip',
+                    'https://reboot-games.com/downloads/RocksOff/rocksoff_rom.zip',
+                    'https://reboot-games.com/downloads/Beebris/BEEBRIS_rom.zip',
+                    'https://raw.githubusercontent.com/Tolbat/Particle-man/066a5e07fae40e2400e1e87fb82c5b509a91f33f/PARTICLE-MAN.rom',
                 ],
             );
-            assert.equal(await p.locator('#shelf button').count(), 8);
-            for (let i = 0; i < 8; i++) {
+            assert.equal(await p.locator('#shelf button').count(), 12);
+            for (let i = 0; i < 12; i++) {
                 if (phone && i === 4 && !process.env.LIVE) {
                     await p.locator('#shelf button').nth(i).click();
                     await p.waitForFunction(
@@ -104,6 +108,14 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                         await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
                     );
                     await p.waitForFunction(() => document.querySelector('canvas').width === 326);
+                    if (i >= 8) {
+                        const slug = ['ghostgrid', 'maw', 'wirewing', 'hero'][i - 8];
+                        assert.equal(new URL(p.url()).hash, '#' + slug);
+                        await p.waitForTimeout(900);
+                        if (phone) await p.locator('[data-key="8"]').tap();
+                        else await p.keyboard.press('x');
+                        await p.waitForTimeout(350);
+                    }
                     if (i === 7) {
                         // The yellow title gives way to a grey board after A.
                         await p.waitForFunction(

@@ -24,6 +24,19 @@ The firmware-free [Virtual Jaguar v3.10.0](https://github.com/libretro/virtualja
 
 - [jag2048](https://github.com/toarnold/jag2048/tree/00a703c94fb06876bccf95f85fd4f25970278520) at `#2048` uses toarnold’s unmodified binary, MIT notice and a title capture from the browser core.
 
+## Jaguar homebrew games
+
+[Helge Sverre’s jagkit games](https://github.com/HelgeSverre/jaguar/tree/7d3e913b9d5c39aa2b76205dad4265a9f94a05b1/demos) are unmodified binaries from the upstream demos directory. The four games have objectives and scoring or progression. The MIT notice is in `roms/jagkit.txt`. The thumbnails are browser captures. Retain the notice with the games.
+
+| Link | File | Objective |
+| --- | --- | --- |
+| #ghostgrid | ghostgrid.j64 | Complete ten stealth missions |
+| #maw | maw.jag | Survive the tunnel gates |
+| #wirewing | wirewing.jag | Fly through beacons before fuel runs out |
+| #hero | hero.jag | Play five rhythm charts |
+
+The external downloads stay with their publishers. The Reboot ZIPs contain Downfall.j64, SFDX.rom, DEGZ.rom, rocksoff.j64 and BEEBRIS.ROM respectively. Particle-Man is a pre-release ROM pinned to Tolbat’s tested revision. Only the local picker or drop target loads these files. Test a replacement download before updating a link.
+
 ## Local cartridges
 
 Choose **Load your own cartridge** or drop one uncompressed file anywhere in the arcade. The browser reads the file in memory. Only the core is fetched. A manual save writes a snapshot locally, keyed by a SHA-256 digest of the file contents. Reopen the file to load the snapshot. Reset reuses the current file. Reloading the page clears the selection.
