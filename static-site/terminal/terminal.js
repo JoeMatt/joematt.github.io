@@ -1,15 +1,15 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
 // It never sends anything anywhere: audio and configuration are served locally.
-import { shortcuts } from './launch.js?v=2';
-const VERSION = '7';
+import { shortcuts } from './launch.js?v=3';
+const VERSION = '8';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');
 // Below this width the side margin is too narrow for the log, so the latest
 // line peeks out of the >_ button for a moment instead of sitting behind content.
-const roomy = matchMedia('(min-width: 1704px)');
-const MAX_LINES = 12;
+const roomy = matchMedia('(min-width: 1440px)');
+const MAX_LINES = 18;
 const CRT_KEY = 'st-crt';
 const BOOT_KEY = 'st-booted';
 
@@ -63,6 +63,7 @@ class SiteTerminal extends HTMLElement {
 
     disconnectedCallback() {
         document.removeEventListener('keydown', this.onKey);
+        clearTimeout(this.previewTimer);
         this.removeShortcuts?.();
         this.observer && this.observer.disconnect();
     }
@@ -80,14 +81,15 @@ class SiteTerminal extends HTMLElement {
         this.removeShortcuts = shortcuts(this);
         this.watchSections();
         this.watchLinks();
-        this.boot();
+        await this.boot();
+        this.preview();
     }
 
     render() {
-        this.log = document.createElement('div');
+        this.log = document.createElement('span');
         this.log.className = 'st-log';
         this.log.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(this.log);
+
 
         this.button = document.createElement('button');
         this.button.type = 'button';
@@ -99,7 +101,7 @@ class SiteTerminal extends HTMLElement {
         this.peek = document.createElement('span');
         this.peek.className = 'st-peek';
         this.peek.setAttribute('aria-hidden', 'true');
-        this.button.appendChild(this.peek);
+        this.button.append(this.peek, this.log);
         this.button.addEventListener('click', () => this.open());
         document.body.appendChild(this.button);
     }
@@ -119,7 +121,7 @@ class SiteTerminal extends HTMLElement {
     }
 
     addLine(text) {
-        const line = this.lines.length >= MAX_LINES ? this.lines.shift() : document.createElement('div');
+        const line = this.lines.length >= MAX_LINES ? this.lines.shift() : document.createElement('span');
         line.className = 'st-line';
         line.textContent = text;
         this.log.appendChild(line);
@@ -157,6 +159,30 @@ class SiteTerminal extends HTMLElement {
             this.booting = false;
             if (this.queue.length && !this.frame) this.frame = requestAnimationFrame(() => this.flush());
         }
+    }
+
+    // Display examples only. Never run commands or copy arguments into the rail.
+    preview() {
+        const examples = [
+            ['whoami', 'Joe Mattiello'],
+            ['projects', ...(this.config.projects || []).slice(0, 3).map(p => p.name)],
+            ['resume', 'iOS / systems'],
+            ['arcade', '4 cartridges'],
+            ['hire', '15 min intro'],
+            ['help', 'click to type'],
+        ];
+        let index = 0;
+        const next = () => {
+            if (!this.isConnected) return;
+            if (roomy.matches && !document.hidden && !this.isOpen() && !document.querySelector('.ah[open]')) {
+                const [command, ...result] = examples[index++ % examples.length];
+                this.write('> ' + command);
+                result.forEach(line => this.write('  ' + line));
+            }
+            if (!reduced.matches) this.previewTimer = setTimeout(next, 6500);
+        };
+        if (reduced.matches) examples.forEach(next);
+        else next();
     }
 
     // Sections are looked up again after each in-site navigation (the shared

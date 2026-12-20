@@ -12,7 +12,7 @@ Joseph Mattiello consolidates his AI engineering work at https://joemattiello.de
 
 ## Open to (current)
 
-- Considering 1–2 consulting engagements for Q3 2026.
+- Booking consulting projects for 2027.
 - Selectively open to FT roles: Head of AI Platform, VP Engineering, Director Mobile, CTO. NYC hybrid or fully remote.
 - Hard pass: pre-PMF startups, greenfield rewrites, IC-only sub-Staff, crypto/NFT/gambling.
 - Full criteria, comp bands, and conversation starters: https://joemattiello.dev/looking-for/
@@ -22,7 +22,7 @@ Joseph Mattiello consolidates his AI engineering work at https://joemattiello.de
 - **Role**: L4 Mobile Engineer, App Infrastructure at Wayfair (2025–present)
 - **Prior**: Director, iOS Platform at NewsCorp (8-region global team); Principal iOS Engineer at Cameo; Lead Mobile Architect at Hearst; Software Engineer at Sense Networks (3 US patents named inventor)
 - **Location**: New York, NY (open to remote)
-- **Availability**: Considering 1–2 consulting engagements for Q3 2026; selectively open to Head of AI Platform, VP Engineering, Director, and CTO roles
+- **Availability**: Booking consulting projects for 2027; selectively open to Head of AI Platform, VP Engineering, Director, and CTO roles
 - **Contact**: mail@joemattiello.com
 - **Site**: https://joemattiello.dev
 
@@ -67,7 +67,7 @@ Three US patents from Sense Networks (acquired twice — by YP/YellowPages in 20
 
 ## Consulting
 
-[Mobile AI Launch Readiness Audit](https://joemattiello.dev/consulting/) — 3-week fixed-fee engagement, $25,000–$35,000. Covers iOS performance, AI integration architecture, App Store review readiness, and on-device LLM/MLX/Core ML pipelines. Deliverable: written report plus 60-minute readout. Niche: iOS engineering meets AI infrastructure.
+[Mobile AI Launch Readiness Audit](https://joemattiello.dev/consulting/) — 3 weeks, quoted individually. A 90-minute working session with a written plan costs $450. Covers iOS performance, AI integration architecture, App Store review readiness, and on-device LLM/MLX/Core ML pipelines. Deliverable: written report plus 60-minute readout. Niche: Work through an iOS or AI problem with me.
 
 ## Skills
 

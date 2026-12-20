@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="theme-color" content="#111321" />
+        <title>After Hours Arcade · Joe Mattiello</title>
+        <link rel="stylesheet" href="arcade.css" />
+        <script type="module" src="arcade.js"></script>
+    </head>
+    <body>
+        <header>
+            <a href="/">← Joe Mattiello</a><span>After Hours / 02</span
+            ><button id="crt" aria-pressed="true">CRT</button
+            ><button id="sound" aria-pressed="false">Sound</button>
+        </header>
+        <main>
+            <div class="cabinet">
+                <div class="badge">
+                    <b>JM <i>///</i></b> <span id="core">QuickNES</span
+                    ><span id="status" role="status">Standby</span>
+                </div>
+                <div class="screen" id="screen">
+                    <canvas width="240" height="224" aria-label="Game display"></canvas>
+                    <button id="play">▶ Play</button>
+                </div>
+                <div class="transport">
+                    <button id="pause" disabled>Pause</button><button id="reset" disabled>Reset</button
+                    ><button id="save" disabled>Save</button><button id="load" disabled>Load</button
+                    ><button id="full" aria-label="Expand cabinet">⛶</button>
+                </div>
+                <div class="pad">
+                    <div class="dpad">
+                        <button data-key="4" aria-label="Up">▲</button
+                        ><button data-key="6" aria-label="Left">◀</button
+                        ><button data-key="7" aria-label="Right">▶</button
+                        ><button data-key="5" aria-label="Down">▼</button>
+                    </div>
+                    <div class="middle">
+                        <button data-key="2">Select</button><button data-key="3">Start</button>
+                    </div>
+                    <button class="round" data-key="0">B</button
+                    ><button class="round" data-key="8">A</button>
+                </div>
+            </div>
+            <section>
+                <div class="eyebrow">Libretro &nbsp;/&nbsp; Homebrew collection</div>
+                <h1>Arcade<span>.</span></h1>
+                <div id="shelf" aria-label="Choose a cartridge"></div>
+                <p id="guide"></p>
+                <div class="keys">
+                    Arrows · Move &nbsp; Z / X · B / A<br />Enter · Start &nbsp; Shift · Select &nbsp; P
+                    · Pause
+                </div>
+                <p id="device">Keyboard, touch or standard gamepad</p>
+                <details>
+                    <summary>Credits &amp; source</summary>
+                    <p>One save slot per game in this browser. Saves stay on this device.</p>
+                    <p>
+                        <a href="https://retretos.com/arcade/try/falling-nes">Falling NES</a> ·
+                        <a href="roms/falling-license.txt">MIT</a><br />
+                        <a href="https://github.com/SimonLarsen/tobutobugirl">Tobu Tobu Girl</a> ·
+                        Tangram Games, music by potato-tan · <a href="roms/tobu.txt">MIT code</a>, assets
+                        and game captures under
+                        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+                        <a href="https://github.com/Obalfour/Flooder">Flooder</a> ·
+                        <a href="roms/Flooder.txt">MIT</a><br />
+                        <a href="https://github.com/MasterIV/PostBot">PostBot</a> ·
+                        <a href="roms/PostBot.txt">MIT</a><br />Game Boy releases via
+                        <a href="https://github.com/gbdev/database">gbdev</a>.
+                    </p>
+                    <p>
+                        Libretro cores and bridge · <a href="source/GPL-2.txt">GPL v2</a><br />Source
+                        archives · <a href="source/gb.tar.gz">Gambatte</a>,
+                        <a href="source/nes.tar.gz">QuickNES</a>, <a href="source/bridge.cpp">bridge</a>,
+                        <a href="source/build.sh">build script</a>.
+                    </p>
+                </details>
+            </section>
+        </main>
+    </body>
+</html>

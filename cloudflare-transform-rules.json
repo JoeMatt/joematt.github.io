@@ -345,5 +345,19 @@
         }
       }
     }
+  },
+  "arcade_page_rule": {
+    "description": "Libretro WASM on the arcade page only",
+    "expression": "(http.host eq \"joemattiello.dev\" and http.request.uri.path in {\"/arcade/\" \"/arcade/index.html\"})",
+    "action": "rewrite",
+    "enabled": true,
+    "action_parameters": {
+      "headers": {
+        "content-security-policy": {
+          "operation": "set",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+        }
+      }
+    }
   }
 }
