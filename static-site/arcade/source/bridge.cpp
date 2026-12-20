@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Single cartridge libretro frontend. Buffers stay in the module until the next frame.
 #include <libretro.h>
 #include <emscripten.h>
@@ -7,7 +7,14 @@
 static retro_system_av_info av;
 static unsigned width, height, buttons, samples;
 static retro_pixel_format format = RETRO_PIXEL_FORMAT_0RGB1555;
-static uint32_t pixels[320*256];
+#ifdef JAGUAR
+static constexpr unsigned maxWidth=1024, maxHeight=625;
+static const char *cartPath="cart.j64";
+#else
+static constexpr unsigned maxWidth=320, maxHeight=256;
+static const char *cartPath=nullptr;
+#endif
+static uint32_t pixels[maxWidth*maxHeight];
 static int16_t sound[8192];
 static bool environment(unsigned cmd, void *data) {
     switch (cmd) {
@@ -21,7 +28,7 @@ static bool environment(unsigned cmd, void *data) {
     }
 }
 static void video(const void *data, unsigned w, unsigned h, size_t pitch) {
-    if (!data || w>320 || h>256) return;
+    if (!data || w>maxWidth || h>maxHeight) return;
     width=w; height=h;
     for (unsigned y=0;y<h;y++) {
         auto row=static_cast<const uint8_t*>(data)+y*pitch;
@@ -60,7 +67,7 @@ API int boot(void *data,size_t size) {
     retro_set_audio_sample(single);
     retro_set_audio_sample_batch(batch);
     retro_init();
-    retro_game_info game={nullptr,data,size,nullptr};
+    retro_game_info game={cartPath,data,size,nullptr};
     if (!retro_load_game(&game)) return 0;
     retro_get_system_av_info(&av);
     return 1;

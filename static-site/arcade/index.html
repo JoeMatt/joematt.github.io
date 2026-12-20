@@ -6,8 +6,8 @@
         <meta name="robots" content="noindex,nofollow" />
         <meta name="theme-color" content="#111321" />
         <title>After Hours Arcade · Joe Mattiello</title>
-        <link rel="stylesheet" href="arcade.css" />
-        <script type="module" src="arcade.js"></script>
+        <link rel="stylesheet" href="arcade.css?v=2" />
+        <script type="module" src="arcade.js?v=2"></script>
     </head>
     <body>
         <header>
@@ -40,7 +40,8 @@
                     <div class="middle">
                         <button data-key="2">Select</button><button data-key="3">Start</button>
                     </div>
-                    <button class="round" data-key="0">B</button
+                    <button class="round" data-key="1" hidden>C</button
+                    ><button class="round" data-key="0">B</button
                     ><button class="round" data-key="8">A</button>
                 </div>
             </div>
@@ -71,7 +72,20 @@
                         <a href="https://github.com/gbdev/database">gbdev</a>.
                     </p>
                     <p>
-                        Libretro cores and bridge · <a href="source/GPL-2.txt">GPL v2</a><br />Source
+                        <a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite"
+                            >240p Test Suite</a
+                        >
+                        · Artemio Urbina, BitJag and Joe Mattiello ·
+                        <a href="source/240p.tar.gz">v1.3.1 source</a> ·
+                        <a href="source/GPL-2.txt">GPL v2</a><br />
+                        Waves and Jag Ball by
+                        <a href="https://github.com/42Bastian/JaguarDemos">42Bastian</a> ·
+                        <a href="roms/JaguarDemos.txt">public domain notice</a>
+                    </p>
+                    <p>
+                        <a href="source/j64.tar.gz">Virtual Jaguar source</a> ·
+                        <a href="source/GPL-3.txt">GPL v3</a><br />
+                        NES and Game Boy cores · <a href="source/GPL-2.txt">GPL v2</a><br />Source
                         archives · <a href="source/gb.tar.gz">Gambatte</a>,
                         <a href="source/nes.tar.gz">QuickNES</a>, <a href="source/bridge.cpp">bridge</a>,
                         <a href="source/build.sh">build script</a>.
