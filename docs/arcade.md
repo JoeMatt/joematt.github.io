@@ -22,6 +22,14 @@ The firmware-free [Virtual Jaguar v3.10.0](https://github.com/libretro/virtualja
 - [42Bastian’s JaguarDemos](https://github.com/42Bastian/JaguarDemos) supplies `waves/waves.cof` at `#waves` and `jag_ball/jag_ball.j64` at `#ball`. Both run directly from unmodified binaries. See roms/JaguarDemos.txt.
 - X, Z and C map to A, B and C. Enter maps to Option, Shift to Jaguar Pause and P pauses the emulator. The top-row digits 0–6 use the core’s default RetroPad shortcuts. The full numeric keypad is not emulated.
 
+- [jag2048](https://github.com/toarnold/jag2048/tree/00a703c94fb06876bccf95f85fd4f25970278520) at `#2048` uses toarnold’s unmodified binary, MIT notice and a title capture from the browser core.
+
+## Local cartridges
+
+Choose **Load your own cartridge** or drop one uncompressed file anywhere in the arcade. The browser reads the file in memory. Only the core is fetched. A manual save writes a snapshot locally, keyed by a SHA-256 digest of the file contents. Reopen the file to load the snapshot. Reset reuses the current file. Reloading the page clears the selection.
+
+Supported inputs are iNES (.nes), Game Boy and Game Boy Color (.gb, .gbc), Jaguar cartridge images (.j64, .rom) up to 6 MiB and Jaguar executables (.jag, .cof). The overall limit is 8 MiB. Use trusted homebrew files. Header checks catch common mistakes, but do not guarantee that a game will run. Archives, discs and titles requiring a boot ROM are unsupported.
+
 ## Verify
 
 From tests/terminal with Playwright and Chrome available, run `npm test` and `PREVIEW_URL=http://127.0.0.1:8000 npm run test:browser` against the static site. Use `LIVE=1 PREVIEW_URL=https://joemattiello.dev node arcade.test.cjs` to require the actual deployed policy and WASM on both layouts.

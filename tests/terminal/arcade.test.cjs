@@ -1,5 +1,8 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const rom = (name) =>
+    fs.readFileSync(require('node:path').join(__dirname, '../../static-site/arcade/roms', name));
 const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
 (async () => {
     const browser = await chromium.launch({ channel: 'chrome' });
@@ -63,8 +66,8 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
             );
             assert.equal(await p.locator('#crt').getAttribute('aria-pressed'), 'true');
             assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-            assert.equal(await p.locator('#shelf button').count(), 7);
-            for (let i = 0; i < 7; i++) {
+            assert.equal(await p.locator('#shelf button').count(), 8);
+            for (let i = 0; i < 8; i++) {
                 if (phone && i === 4 && !process.env.LIVE) {
                     await p.locator('#shelf button').nth(i).click();
                     await p.waitForFunction(
@@ -94,6 +97,25 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                         await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
                     );
                     await p.waitForFunction(() => document.querySelector('canvas').width === 326);
+                    if (i === 7) {
+                        // The yellow title gives way to a grey board after A.
+                        await p.waitForFunction(
+                            () =>
+                                document
+                                    .querySelector('canvas')
+                                    .getContext('2d')
+                                    .getImageData(110, 40, 1, 1).data[0] > 200,
+                        );
+                        if (phone) await p.locator('[data-key="8"]').tap();
+                        else await p.keyboard.press('x');
+                        await p.waitForFunction(
+                            () =>
+                                document
+                                    .querySelector('canvas')
+                                    .getContext('2d')
+                                    .getImageData(80, 40, 1, 1).data[0] > 60,
+                        );
+                    }
                     if (i === 4) {
                         // Test Patterns adds red text near the top of the menu.
                         await p.waitForTimeout(2300);
@@ -132,6 +154,62 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                 );
                 console.log(width, i, 'passed');
             }
+            const requests = [];
+            p.on('request', (r) => requests.push([r.url(), r.method()]));
+            const loadFile = async (name, buffer) => {
+                const chooser = p.waitForEvent('filechooser');
+                await p.locator('#insert').click();
+                await (await chooser).setFiles({ name, mimeType: 'application/octet-stream', buffer });
+                await p.waitForFunction(() => !document.querySelector('#insert').disabled);
+            };
+            await loadFile('private.JAG', rom('jag2048.jag'));
+            assert.match(await p.innerText('#guide'), /private.JAG/);
+            assert.equal(new URL(p.url()).hash, '');
+            assert.ok(await p.locator('#load').isDisabled());
+            await p.locator('#save').click();
+            await p.waitForFunction(() => document.querySelector('#status').textContent === 'Saved');
+            await p.locator('#reset').click();
+            await p.waitForSelector('#load:enabled');
+            await loadFile('private.JAG', Buffer.alloc(500));
+            assert.match(await p.innerText('#notice'), /Invalid/);
+            assert.ok(await p.locator('body.running').count());
+            await loadFile('private.nes', rom('falling.nes'));
+            assert.match(await p.innerText('#core'), /QuickNES/i);
+            const drop = async (name, bytes, count = 1) =>
+                p.evaluate(
+                    ({ name, bytes, count }) => {
+                        const dataTransfer = new DataTransfer();
+                        for (let i = 0; i < count; i++)
+                            dataTransfer.items.add(
+                                new File([Uint8Array.from(atob(bytes), (c) => c.charCodeAt(0))], name),
+                            );
+                        for (const type of ['dragover', 'drop']) {
+                            const e = new DragEvent(type, {
+                                dataTransfer,
+                                bubbles: true,
+                                cancelable: true,
+                            });
+                            document.querySelector('canvas').dispatchEvent(e);
+                            if (!e.defaultPrevented) throw Error(type);
+                        }
+                    },
+                    { name, bytes: bytes.toString('base64'), count },
+                );
+            await drop('private.gb', rom('PostBot.gb'), 2);
+            assert.match(await p.innerText('#notice'), /one cartridge/);
+            await drop('private.gb', rom('PostBot.gb'));
+            await p.waitForFunction(() =>
+                document.querySelector('#guide').textContent.includes('private.gb'),
+            );
+            assert.match(await p.innerText('#core'), /Gambatte/i);
+            await drop('renamed.jag', rom('jag2048.jag'));
+            await p.waitForSelector('#load:enabled');
+            assert.match(await p.innerText('#guide'), /renamed.jag/);
+            assert.ok(
+                requests.every(([u, method]) => method === 'GET' && !/private|renamed|roms\//.test(u)),
+                JSON.stringify(requests),
+            );
+            console.log(width, 'local files passed');
             await p.locator('#crt').click();
             assert.equal(await p.locator('#crt').getAttribute('aria-pressed'), 'false');
             await p.locator('#full').click();

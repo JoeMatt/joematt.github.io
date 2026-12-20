@@ -473,3 +473,47 @@ body.big .cabinet {
         display: none;
     }
 }
+#insert {
+    width: 100%;
+    margin: 10px 0 6px;
+    padding: 12px;
+    border: 1px dashed #898da3;
+    background: transparent;
+    font-weight: bold;
+}
+#insert span,
+#insert:hover {
+    color: var(--hot);
+}
+#formats {
+    font-size: 12px;
+    color: #b9bdcc;
+    line-height: 1.5;
+}
+#guide {
+    overflow-wrap: anywhere;
+}
+#notice:not(:empty),
+body.dropping::before {
+    position: absolute;
+    z-index: 3;
+    top: 5%;
+    max-width: 92%;
+    padding: 10px;
+    border-radius: 8px;
+    background: #161826;
+    color: var(--hot);
+    pointer-events: none;
+    text-align: center;
+}
+body.dropping::before {
+    content: 'Drop cartridge to play';
+    position: fixed;
+    inset: 4%;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    background: #10111ced;
+    border: 2px dashed var(--hot);
+    font-size: clamp(20px, 4vw, 48px);
+}
