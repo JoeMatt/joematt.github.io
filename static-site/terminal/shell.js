@@ -1,6 +1,6 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=5';
+import { commands, findCommand } from './commands.js?v=6';
 import { createKarp } from './karp.js?v=1';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,6 +67,22 @@ export function createShell(host, ctx) {
     let returnFocus = null;
     let greeted = false;
 
+    // Offer a clue only in an idle, empty terminal. Never take over a reading session.
+    let idleTimer;
+    const rabbit = el('button', 'st-chip', '🐇 Follow the rabbit');
+    rabbit.type = 'button';
+    rabbit.hidden = true;
+    rabbit.onclick = () => { rabbit.hidden = true; run('wake'); };
+    panel.insertBefore(rabbit, form);
+    function resetIdle() {
+        clearTimeout(idleTimer);
+        rabbit.hidden = true;
+        if (!panel.hidden && !input.value && !reduced.matches) {
+            idleTimer = setTimeout(() => { rabbit.hidden = false; }, 45000);
+        }
+    }
+    panel.addEventListener('input', resetIdle);
+    panel.addEventListener('keydown', resetIdle);
     const t = {
         karp: createKarp(),
         get config() { return ctx.config; },
@@ -206,6 +222,7 @@ export function createShell(host, ctx) {
         if (!panel.hidden) { input.focus({ preventScroll: true }); return; }
         returnFocus = from && from !== document.body ? from : null;
         panel.hidden = false;
+        resetIdle();
         panel.classList.remove('is-in');
         // Fade and lift in; skipped under reduced motion. Closing is instant.
         if (reduced.matches) panel.classList.add('is-in');
@@ -222,6 +239,7 @@ export function createShell(host, ctx) {
 
     function close() {
         if (panel.hidden) return;
+        clearTimeout(idleTimer);
         t.karp.stop();
         panel.hidden = true;
         panel.classList.remove('is-in');

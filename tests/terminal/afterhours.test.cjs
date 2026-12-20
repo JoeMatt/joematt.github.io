@@ -1,0 +1,120 @@
+// Run against make preview with Playwright and Chrome available:
+// PREVIEW_URL=http://127.0.0.1:8787 node tests/terminal/afterhours.test.cjs
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:8787').origin;
+
+async function check(browser, width) {
+    const phone = width === 390;
+    const page = await browser.newPage({
+        viewport: { width, height: phone ? 844 : 800 },
+        hasTouch: phone,
+        reducedMotion: phone ? 'reduce' : 'no-preference',
+    });
+    page.setDefaultTimeout(10000);
+    const errors = [],
+        requested = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route('**/*', (route) => {
+        const url = new URL(route.request().url());
+        if (url.origin !== origin) return route.abort();
+        requested.push(url.pathname);
+        return route.continue();
+    });
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    await page.locator('.st-button').click();
+    const input = page.locator('#st-input');
+    const play = async (command) => {
+        await input.fill(command);
+        await input.press('Enter');
+    };
+    assert.ok(!requested.some((path) => /afterhours|landscape|ontology-/.test(path)));
+    await play('hack the planet');
+    await page.waitForSelector('.ah-marker');
+    await page.waitForFunction(() => document.querySelector('.ah-info').innerText.includes('★'));
+    assert.equal(await page.locator('.ah-marker').count(), 7);
+    const reachable = await page.locator('.ah-marker').evaluateAll((items) =>
+        items.map((item) => {
+            const r = item.getBoundingClientRect();
+            return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === item;
+        }),
+    );
+    assert.ok(reachable.every(Boolean), JSON.stringify(reachable));
+    await page.locator('.ah-flight button').nth(2).click();
+    assert.match(await page.locator('.ah-info').innerText(), /iCube/);
+    const scene = (id) => page.locator('.ah-top select').selectOption(id);
+    await scene('pi');
+    await page.getByText('Delete identity').click();
+    await page.getByText('Restore record').click();
+    await page.waitForSelector('.ah-file a');
+    await scene('matrix');
+    await page.locator('.follow').click();
+    await page.locator('.ah-rabbit').click();
+    await page.waitForSelector('.ah-file');
+    for (const id of ['red', 'blue', 'encom', 'hollywood', 'enterprise', 'sandwich']) {
+        await scene(id);
+        await page.waitForSelector('[data-scene="' + id + '"]');
+    }
+    await scene('jurassic');
+    for (const i of [2, 3]) await page.locator('.ah-actions button').nth(i).click();
+    await page.getByText('Power the grid', { exact: false }).click();
+    await scene('wargames');
+    await page.locator('.ah-board button').first().click();
+    assert.equal(await page.locator('.ah-board button:disabled').count(), 2);
+    await scene('konami');
+    await page.getByText('Start', { exact: true }).click();
+    await page.getByText('IDDQD').click();
+    await page.waitForSelector('.ah-arcade small:text("GOD MODE")');
+    const exit = async () => {
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.ah', { state: 'detached' });
+    };
+    await exit();
+    for (const [cmd, target] of [
+        ['karp --enterprise', 'enterprise'],
+        ['zero cool', 'gibson'],
+        ['sudo make me a sandwich', 'sandwich'],
+    ]) {
+        await play(cmd);
+        await page.waitForSelector('[data-scene="' + target + '"]');
+        await exit();
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('.st-pi').press('Enter');
+    await page.waitForSelector('.ah-file');
+    await exit();
+    for (const key of [
+        'ArrowUp',
+        'ArrowUp',
+        'ArrowDown',
+        'ArrowDown',
+        'ArrowLeft',
+        'ArrowRight',
+        'ArrowLeft',
+        'ArrowRight',
+        'b',
+        'a',
+    ])
+        await page.keyboard.press(key);
+    await page.waitForSelector('.ah-arcade');
+    await exit();
+    await page.goto(origin + '/?egg=gibson', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.ah-marker');
+    await exit();
+    assert.equal(new URL(page.url()).searchParams.has('egg'), false);
+    assert.deepEqual(errors, []);
+    console.log('After hours passed', width);
+    await page.close();
+}
+
+(async () => {
+    const browser = await chromium.launch({ channel: 'chrome' });
+    try {
+        for (const width of [1280, 390]) await check(browser, width);
+    } finally {
+        await browser.close();
+    }
+})().catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+});

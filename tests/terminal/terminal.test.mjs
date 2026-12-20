@@ -102,7 +102,7 @@ r = await run('history'); assert.match(r, /whoami/);
 r = await run('frobnicate'); assert.match(r, /command not found: frobnicate\. Try help\./);
 await run('crt'); assert.ok(doc.querySelector('.st-crt')); assert.equal(w.localStorage.getItem('st-crt'), '1');
 await run('crt off'); assert.ok(!doc.querySelector('.st-crt')); assert.equal(w.localStorage.getItem('st-crt'), null);
-r = await run('sudo make me a sandwich'); assert.match(r, /\/dev\/null/);
+r = await run('sudo reboot'); assert.match(r, /\/dev\/null/);
 r = await run('rm -rf /'); assert.match(r, /Just kidding/);
 r = await run('jaguar'); assert.match(r, /DO THE MATH/);
 r = await run('fortune'); assert.ok(r.length > 15);
