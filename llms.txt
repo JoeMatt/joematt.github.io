@@ -67,6 +67,8 @@ Three US patents from Sense Networks (acquired twice — by YP/YellowPages in 20
 
 ## Consulting
 
+[LLM setup and workflow automation](https://joemattiello.dev/consulting/#llm-setup) for small and midsize businesses and engineering teams. Projects include support drafts with policy citations, code review automation and staff training. Free 15-minute intro. Implementation quoted individually.
+
 [Mobile AI Launch Readiness Audit](https://joemattiello.dev/consulting/) — 3 weeks, quoted individually. A 90-minute working session with a written plan costs $450. Covers iOS performance, AI integration architecture, App Store review readiness, and on-device LLM/MLX/Core ML pipelines. Deliverable: written report plus 60-minute readout. Niche: Work through an iOS or AI problem with me.
 
 ## Skills

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<title>iOS and AI consulting for 2027 · Joseph Mattiello</title>
-<meta name="description" content="Bring one iOS, performance or AI decision to a $450 working session. Get a written plan in 48 hours. Free 15-minute intro. Larger projects quoted individually.">
+<title>LLM setup, workflow automation and iOS consulting · Joseph Mattiello</title>
+<meta name="description" content="I set up AI assistants for small businesses and engineering teams. Book a free 15-minute intro or a $450 working session with a written plan.">
 <link rel="canonical" href="https://joemattiello.dev/consulting/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="iOS and AI consulting for 2027 · Joe Mattiello">
-<meta property="og:description" content="Bring one iOS, performance or AI decision to a $450 working session. Get a written plan in 48 hours. Free 15-minute intro. Larger projects quoted individually.">
+<meta property="og:title" content="LLM setup, workflow automation and iOS consulting · Joe Mattiello">
+<meta property="og:description" content="I set up AI assistants for small businesses and engineering teams. Book a free 15-minute intro or a $450 working session with a written plan.">
 <meta property="og:url" content="https://joemattiello.dev/consulting/">
 <meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
 
@@ -22,7 +22,7 @@
     "@type": "Service",
     "name": "iOS and AI working session",
     "provider": { "@id": "https://joemattiello.dev/#person" },
-    "serviceType": "Mobile engineering consulting",
+    "serviceType": "LLM setup, AI workflow automation and mobile engineering consulting",
     "description": "90 minutes with Joe Mattiello and a written plan within 48 hours.",
     "offers": {
         "@type": "Offer",
@@ -359,7 +359,7 @@ p.section-lede {
 /* Methodology timeline */
 .method {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1.25rem;
 }
 .method-step {
@@ -493,7 +493,7 @@ p.section-lede {
 /* Other engagements */
 .engagements {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1rem;
 }
 .engagement {
@@ -521,6 +521,13 @@ p.section-lede {
     color: var(--text-secondary);
     line-height: 1.6;
 }
+
+#llm-setup { scroll-margin-top: 6rem; }
+#llm-setup .engagement { display: flex; flex-direction: column; }
+#llm-setup .engagement-desc { margin-bottom: 1rem; flex: 1; }
+#llm-setup > p:not(.section-lede) { margin-top: 1rem; color: var(--text-secondary); }
+#llm-setup .offer-cta-secondary { color: var(--accent-green); margin: 0; }
+#llm-setup a:hover { text-decoration: underline; }
 
 /* Bottom CTA */
 .bottom-cta {
@@ -680,13 +687,35 @@ footer.page a { color: var(--text-secondary); }
 <header class="hero">
     <div class="container">
         <div class="hero-tag"><span class="pulse"></span> Booking projects for 2027</div>
-        <h1 class="title">Get your <span class="accent">next release</span> unstuck.</h1>
-        <p class="lede">Is your app slow to launch? Unsure whether to run a model on the device or on a server? Bring one decision to a 90-minute working session. For $450, we’ll work through the tradeoffs together and I’ll send you a written plan within 48 hours.</p>
+        <h1 class="title">Where does your team <span class="accent">lose time?</span></h1>
+        <p class="lede">Show me a task your team repeats every week. I’ll help you decide if AI can save time, set it up with the tools you already use and teach your team how to check its work.</p>
         <p class="hero-actions"><a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" class="offer-cta" data-book-link="joseph-mattiello/intro" data-book-label="15-minute intro call">Book a free 15-min intro →</a></p>
     </div>
 </header>
 
 <main class="container">
+
+    <section class="block" id="llm-setup">
+        <div class="section-label">LLM setup · Custom quote</div>
+        <h2 class="section-title">Start with one workflow</h2>
+        <p class="section-lede">We’ll pick a task, measure how long it takes today and agree on what the model can access. Here are two examples.</p>
+        <div class="engagements">
+            <div class="engagement">
+                <div class="engagement-meta">Small and midsize businesses</div>
+                <h3 class="engagement-name">AI for customer support</h3>
+                <p class="engagement-desc">Give me a few anonymized questions and your policy docs. I’ll set up an assistant that drafts replies, cites the policy it used and flags gaps for a person to review. Your staff decides what gets sent.</p>
+                <a class="offer-cta-secondary" href="mailto:mail@joemattiello.com?subject=AI%20for%20customer%20support&amp;body=Hi%20Joe%2C%0A%0AWe%20want%20help%20with%20support%20automation.%0AToday%20we%20use%20...%0AThe%20part%20that%20takes%20the%20most%20time%20is%20...%0AA%20good%20result%20would%20be%20...%0A">Ask about support automation →</a>
+            </div>
+            <div class="engagement">
+                <div class="engagement-meta">Engineering teams</div>
+                <h3 class="engagement-name">AI for code review and CI</h3>
+                <p class="engagement-desc">I’ll connect Claude Code or Codex to your development tools, limit what each agent can change and test it against past failures. Start with a failed build and get a proposed fix your team can review.</p>
+                <a class="offer-cta-secondary" href="mailto:mail@joemattiello.com?subject=AI%20for%20code%20review%20and%20CI&amp;body=Hi%20Joe%2C%0A%0AWe%20want%20help%20with%20developer%20tools.%0AToday%20we%20use%20...%0AThe%20part%20that%20takes%20the%20most%20time%20is%20...%0AA%20good%20result%20would%20be%20...%0A">Ask about developer tools →</a>
+            </div>
+        </div>
+        <p>Before rollout, we’ll compare time spent and mistakes on the same examples. You get the working setup in your own accounts, a walkthrough and a guide for changing or switching it off.</p>
+        <p><a class="offer-cta-secondary" href="/blog/multi-agent-ci-pipeline/">See how I built a three-agent review pipeline for Provenance →</a></p>
+    </section>
 
     <!-- The service ladder -->
     <section class="block">
@@ -694,7 +723,7 @@ footer.page a { color: var(--text-secondary); }
         <h2 class="section-title">How we can work together</h2>
         <p class="section-lede">Start with a working session or ask for a project quote. I scope larger engagements individually and agree on a price with you before work starts.</p>
         <div class="callout" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-cyan); border-radius: 8px; padding: 1rem 1.4rem; margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--text-secondary);"><strong style="color: var(--accent-cyan);">First time?</strong> Book a free 15-minute intro call at <a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" data-book-link="joseph-mattiello/intro" data-book-label="15-minute intro call" style="color: var(--accent-green); border-bottom: 1px solid rgba(0,229,153,0.3);">cal.com/joseph-mattiello/intro</a>. Tell me what’s blocking you and we’ll decide whether a session would help.</div>
-        <div class="engagements" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+        <div class="engagements" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem;">
 
             <div class="engagement">
                 <div class="engagement-meta">$450 · 90 minutes · Video call</div>
@@ -924,7 +953,7 @@ footer.page a { color: var(--text-secondary); }
                 <li><strong>Can you work in our timezone?</strong> Based in NYC (UTC-5/-4). Comfortable across US, EU, and APAC; have led 8-region teams across all three.</li>
                 <li><strong>Can I apply the session fee to a project?</strong> Yes. Book a larger engagement within 30 days and I’ll credit the full $450.</li>
                 <li><strong>Do we have to hire you for implementation?</strong> No. You can take the plan back to your team, or ask me to quote the implementation separately.</li>
-                <li><strong>When can you start?</strong> I’m booking projects for 2027. Send me your target release date and I’ll reply with my next opening.</li>
+                <li><strong>When can you start?</strong> I’m booking projects for 2027. Send me your timeline and I’ll reply with my next opening.</li>
 
             </ul>
         </div>
@@ -933,11 +962,11 @@ footer.page a { color: var(--text-secondary); }
     <!-- Bottom CTA -->
     <section class="bottom-cta" id="book">
         <h3>Want to talk?</h3>
-        <p>Start with a free 15-minute intro call. Tell me about your app and your deadline. Prefer email? Send a short note about your team, the technical question you're trying to answer, and any timing constraints. Reply within 48 hours.</p>
+        <p>Start with a free 15-minute intro call. Tell me what your team is working on and when you need it. Prefer email? Send a short note about your team, the technical question you're trying to answer, and any timing constraints. Reply within 48 hours.</p>
         <a href="https://cal.com/joseph-mattiello/intro" target="_blank" rel="noopener" class="offer-cta" data-book-link="joseph-mattiello/intro" data-book-label="15-minute intro call">
             Book a free 15-min intro →
         </a>
-        <span class="offer-cta-secondary">or <a href="mailto:mail@joemattiello.com?subject=Consulting%20inquiry&amp;body=Hi%20Joe%2C%0A%0ACompany%2Fcontext%3A%20%5B%5D%0ATechnical%20question%20I%27m%20trying%20to%20answer%3A%20%5B%5D%0AWhich%20service%20looks%20like%20the%20right%20fit%20%28Working%20session%20%2F%20Audit%20%2F%20Retainer%20%2F%20Fractional%29%3A%20%5B%5D%0ATiming%2Furgency%3A%20%5B%5D%0A%0AThanks%2C%0A%5Bname%5D">email mail@joemattiello.com</a></span>
+        <span class="offer-cta-secondary">or <a href="mailto:mail@joemattiello.com?subject=Consulting%20inquiry&amp;body=Hi%20Joe%2C%0A%0ACompany%2Fcontext%3A%20%5B%5D%0ATechnical%20question%20I%27m%20trying%20to%20answer%3A%20%5B%5D%0AWhich%20service%20looks%20like%20the%20right%20fit%20%28AI%20setup%20%2F%20Working%20session%20%2F%20Audit%20%2F%20Retainer%20%2F%20Fractional%29%3A%20%5B%5D%0ATiming%2Furgency%3A%20%5B%5D%0A%0AThanks%2C%0A%5Bname%5D">email mail@joemattiello.com</a></span>
 
         <div id="book-panel" class="book-panel" hidden>
             <div class="book-panel-head">
