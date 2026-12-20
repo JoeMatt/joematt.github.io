@@ -1,35 +1,26 @@
-/* <site-terminal> layers: page background (canvas), passive log (z -1, behind
-   in-flow content like a watermark), content, then the >_ button (z 900) and
-   the open panel (z 1001, above the fixed nav). */
-
+/* Keep the rail inside the terminal trigger, entirely within the desktop gutter. */
 .st-log {
-    position: fixed;
-    left: 16px;
-    bottom: 52px;
-    z-index: -1;
-    width: clamp(200px, calc((100vw - 1200px) / 2 - 24px), 340px);
-    height: calc(8 * 16.5px);
-    contain: strict;
-    pointer-events: none;
-    user-select: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    font: 11px/16.5px var(--font-mono, ui-monospace, monospace);
-    color: var(--accent-green, #00e599);
-    opacity: 0.3;
+    position:absolute;
+    left:0;
+    bottom:100%;
+    width:clamp(100px, calc((100vw - 1200px) / 2 - 24px), 270px);
+    max-height: min(45vh, 350px);
+    overflow:hidden;
+    user-select:none;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:12px 0;
+    font:11px/19px var(--font-mono, ui-monospace, monospace);
+    text-align:left;
+    opacity:.68;
+    mask-image:linear-gradient(transparent,black 23%);
 }
-.st-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.st-line:nth-last-child(n+5) { opacity: 0.6; }
-.st-line:nth-last-child(n+7) { opacity: 0.3; }
-.st-line:nth-last-child(n+9) { display: none; }
-
-/* The log only shows where the side margin can hold it (about 228px at
-   1704px wide). Narrower, it would sit behind the content, so the newest line
-   peeks out of the >_ button for a moment instead. */
-@media (max-width: 1703px) {
-    .st-log { display: none; }
-}
+.st-line {flex:none;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.st-line:nth-last-child(n+7) {opacity:.78}
+.st-button:hover .st-log,.st-button:focus-visible .st-log {opacity:1;mask-image:none;background:#0b0d12e8}
+.st-button[aria-expanded=true] .st-log {display:none}
+@media(max-width:1439px){.st-log{display:none}}
 
 .st-button {
     position: fixed;

@@ -348,7 +348,7 @@
         { title: 'About', desc: '17+ years, engineering leader, mobile architect', section: 'about', icon: '👤', category: 'Sections' },
         { title: 'Featured Projects', desc: 'Provenance, Virtual Jaguar, iCube, iFly, Content Server, Mac storage drivers', section: 'projects', icon: '🚀', category: 'Sections' },
         { title: 'Case Studies / Impact', desc: 'Wayfair $2M savings, NewsCorp leadership, Cameo, AI multi-agent CI', section: 'impact', icon: '📈', category: 'Sections' },
-        { title: 'Consulting / Hire Me', desc: 'Mobile AI Launch Readiness Audit — 3 weeks, $25–35K fixed-fee', section: 'consulting', icon: '💼', category: 'Sections', url: '/consulting/' },
+        { title: 'Consulting / Hire Me', desc: 'Free 15-minute intro, $450 working session and custom project quotes', section: 'consulting', icon: '💼', category: 'Sections', url: '/consulting/' },
         { title: 'What I\'m looking for', desc: 'Open to roles, consulting types, hard constraints, comp bands — direct read for recruiters', section: 'looking-for', icon: '🎯', category: 'Sections', url: '/looking-for/' },
         { title: 'AI Engineering Hub', desc: 'Multi-agent CI · MCP servers · 240p AI-built · How I use AI in production', section: 'ai', icon: '🤖', category: 'Sections', url: '/ai/' },
         { title: 'Site Status', desc: 'Live operational dashboard — Lighthouse, security, OSS impact', section: 'status', icon: '📊', category: 'Sections', url: '/status/' },

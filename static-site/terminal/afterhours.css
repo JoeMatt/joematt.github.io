@@ -598,3 +598,20 @@ dialog.ah {
         display: none;
     }
 }
+.ah-station {
+    max-width: min(94vw, 600px);
+}
+.ah-station input {
+    width: 95%;
+    accent-color: var(--tone);
+}
+.ah .ah-station pre {
+    font-size: clamp(9px, 2.2vw, 16px);
+    color: var(--tone);
+    white-space: pre-wrap;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+.ah-station .ah-actions {
+    flex-wrap: wrap;
+}

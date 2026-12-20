@@ -54,6 +54,10 @@ async function check(browser, width) {
     assert.ok(reachable.every(Boolean), JSON.stringify(reachable));
     await page.locator('.ah-flight button').nth(2).click();
     assert.match(await page.locator('.ah-info').innerText(), /iCube/);
+    await page.getByText('Tour', { exact: true }).click();
+    await page.getByText('Stop', { exact: true }).click();
+    await page.keyboard.press('4');
+    assert.match(await page.locator('.ah-info').innerText(), /Storage drivers/);
     const scene = (id) => page.locator('.ah-top select').selectOption(id);
     const crt = page.getByRole('button', { name: 'CRT', exact: true });
     assert.equal(await crt.getAttribute('aria-pressed'), 'true');
@@ -85,7 +89,20 @@ async function check(browser, width) {
         await scene(id);
         await page.waitForSelector('[data-scene="' + id + '"]');
     }
-    await scene('jurassic');
+    await scene('hacf');
+    for (let n = 0; n < 3; n++) await page.getByText('Overclock').click();
+    await page.waitForSelector('.ah-station h2:text("HALT")');
+    await scene('base');
+    for (const base of [2, 8, 16]) await page.getByText('Base ' + base, { exact: true }).click();
+    await page.waitForSelector('.ah-station pre:text("BELONG")');
+    await scene('codec');
+    await page.getByText('Call back').click();
+    await page.waitForSelector('.ah-station h2:text("140.85")');
+    await scene('unix');
+    await page.getByText('mount', { exact: true }).click();
+    await page.waitForSelector('.ah-station p:text("magic word")');
+    await page.getByText('please', { exact: true }).click();
+    await page.getByText('Restore power →').click();
     for (const i of [2, 3]) await page.locator('.ah-actions button').nth(i).click();
     await page.getByText('Power the grid', { exact: false }).click();
     await scene('wargames');
@@ -102,6 +119,10 @@ async function check(browser, width) {
     await exit();
     for (const [cmd, target] of [
         ['tetris', 'stack'],
+        ['all ur base are belong to us', 'base'],
+        ['snake', 'codec'],
+        ['halt and catch fire', 'hacf'],
+        ["it's a unix system", 'unix'],
         ['karp --enterprise', 'enterprise'],
         ['zero cool', 'gibson'],
         ['sudo make me a sandwich', 'sandwich'],

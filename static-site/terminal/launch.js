@@ -7,6 +7,10 @@ const routes = [
     'gibson',
     'wargames',
     'jurassic',
+    'hacf',
+    'base',
+    'codec',
+    'unix',
     'encom',
     'iddqd',
     'konami',
@@ -19,7 +23,7 @@ let pending;
 export function launch(name) {
     if (!routes.includes(name)) return;
     if (pending) return pending;
-    pending = import('./afterhours.js?v=2')
+    pending = import('./afterhours.js?v=3')
         .then((m) => m.show(name))
         .finally(() => {
             pending = null;

@@ -132,7 +132,7 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
     title.append(
         caption,
         node('h2', '', 'Silicon boroughs'),
-        node('p', '', 'Drag to orbit  /  Pick a tower'),
+        node('p', '', 'Drag to orbit  /  Keys 1–7 to fly'),
     );
     const info = node('div', 'ah-info');
     const controls = node('div', 'ah-flight');
@@ -145,6 +145,19 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
         cz = 0,
         distance = 24,
         target = 24;
+    let touring = false,
+        tourTime = 0;
+    const tour = btn('Tour', () => {
+        setTour(!touring);
+        if (touring) choose(selected, true);
+    });
+    function setTour(enabled) {
+        touring = enabled;
+        tourTime = 0;
+        tour.textContent = enabled ? 'Stop' : 'Tour';
+        tour.setAttribute('aria-pressed', String(enabled));
+    }
+    setTour(false);
     const fly = btn(orbit ? 'Pause' : 'Orbit', () => {
         orbit = !orbit;
         fly.textContent = orbit ? 'Pause' : 'Orbit';
@@ -154,9 +167,11 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
         fly,
         btn('→', () => choose(selected + 1)),
         btn('Map', () => {
+            setTour(false);
             tx = tz = 0;
             target = 24;
         }),
+        tour,
         btn('π', () => go('pi')),
     );
     controls.firstChild.setAttribute('aria-label', 'Previous district');
@@ -197,7 +212,16 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
         }
         markers.forEach((m, i) => m.setAttribute('aria-pressed', i === selected));
     }
-    function choose(index) {
+    on(stage, 'keydown', (e) => {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (/^[1-7]$/.test(e.key)) choose(Number(e.key) - 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            choose(selected + (e.key === 'ArrowLeft' ? -1 : 1));
+        }
+    });
+    function choose(index, automatic = false) {
+        if (!automatic) setTour(false);
         selected = (index + districts.length) % districts.length;
         tx = districts[selected][2];
         tz = districts[selected][3];
@@ -293,6 +317,36 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
                 tower(x + dx, z + dz, k === 4 ? 0.57 : 0.34, height, tint, 0.28);
                 if (k === 4) tower(x, z, 0.28, height + 0.28, tint, height);
             }
+            // Different silhouettes for the bus, storage stacks, archive and synth.
+            if (i === 0) {
+                for (let level = 0; level < 4; level++)
+                    tower(
+                        x,
+                        z,
+                        0.43 - 0.09 * level,
+                        heights[i] + 0.22 * (level + 1),
+                        tint,
+                        heights[i] + 0.22 * level,
+                    );
+            }
+            if (i === 2 || i === 3) {
+                for (let level = 1; level < 6; level++) {
+                    const y = (heights[i] * level) / 6;
+                    slab(x, y, z, i === 2 ? 1.12 : 0.77, 0.76, tint);
+                    slab(x, y + 0.055, z, i === 2 ? 1.12 : 0.77, 0.76, [0.04, 0.06, 0.12]);
+                }
+            }
+            if (i === 5 || i === 6) {
+                for (let k = -3; k <= 3; k++)
+                    tower(
+                        x + k * 0.39,
+                        z + 1.25,
+                        0.155,
+                        0.6 + (i === 5 ? 3 - Math.abs(k) : Math.abs(Math.sin(k * 1.35)) * 2.2),
+                        tint,
+                        0.28,
+                    );
+            }
             if (i === 1)
                 for (const offset of [-0.58, 0.58]) tower(x + offset, z, 0.44, heights[i], tint, 0.28);
         });
@@ -316,6 +370,7 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
         drag,
         hits = [];
     on(overlay, 'pointerdown', (e) => {
+        setTour(false);
         drag = { x: e.clientX, y: e.clientY, start: angle };
         overlay.setPointerCapture(e.pointerId);
     });
@@ -357,6 +412,13 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
             g.setTransform(ratio, 0, 0, ratio, 0, 0);
         }
         if (!height || !width) return;
+        if (touring && !info.matches(':hover, :focus-within')) {
+            tourTime += dt;
+            if (tourTime >= 6) {
+                tourTime = 0;
+                choose(selected + 1, true);
+            }
+        }
         if (orbit && drag == null) angle += dt * 0.095;
         const speed = reduced ? 1 : 1 - Math.exp(-dt * 4);
         cx += (tx - cx) * speed;
@@ -396,11 +458,46 @@ export function landscape({ stage, node, btn, go, on, animate, signal, reduced }
         glow.addColorStop(1, '#06162500');
         g.fillStyle = glow;
         g.fillRect(0, 0, width, height * 0.38);
+        // Project the packet path in world space so its arc follows the camera.
+        const home = selected || 1;
+        const [, , x2, z2, accent] = districts[home];
+        const hop = (t) =>
+            project(
+                x2 * t,
+                0.45 + heights[0] * (1 - t) + heights[home] * t + 1.3 * Math.sin(t * Math.PI),
+                z2 * t,
+            );
+        g.save();
+        g.lineWidth = 1.5;
+        g.strokeStyle = accent + 'a0';
+        g.setLineDash([4, 5]);
+        g.beginPath();
+        for (let i = 0; i <= 48; i++) g.lineTo(...hop(i / 48));
+        g.stroke();
+        g.shadowBlur = 12;
+        g.shadowColor = accent;
+        for (let i = 0; i < 12; i++) {
+            const t = (1 + (reduced ? 0.61 : time * 0.28) - i * 0.006) % 1;
+            const [x, y] = hop(t);
+            g.globalAlpha = 1 - i / 12;
+            g.fillStyle = i ? '#9bfbff' : 'white';
+            g.fillRect(x - 2, y - 2, 4, 4);
+        }
+        g.restore();
         const labels = [];
         hits = [];
         districts.forEach(([, , x, z, color], i) => {
             const [a, b] = project(x, heights[i] + 0.5, z);
             const [u, v] = project(x, 0.3, z);
+            if (i === selected) {
+                g.strokeStyle = color;
+                g.beginPath();
+                for (let k = 0; k <= 64; k++) {
+                    const phase = (k * Math.PI) / 32;
+                    g.lineTo(...project(x + 2.35 * Math.cos(phase), 0.33, z + 2.35 * Math.sin(phase)));
+                }
+                g.stroke();
+            }
             const center = project(0, 0.3, 0);
             g.strokeStyle = color + '55';
             g.beginPath();

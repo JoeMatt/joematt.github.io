@@ -1,6 +1,6 @@
 // Loaded on first discovery only. All scene state dies with the dialog.
 import { stack } from './stack.js?v=1';
-import { landscape } from './landscape.js?v=1';
+import { landscape } from './landscape.js?v=2';
 import { arcade, strategy } from './games.js?v=1';
 
 const names = {
@@ -14,6 +14,10 @@ const names = {
     konami: 'Cache dash',
     stack: 'Stack Panic',
     jurassic: 'Fence fault',
+    hacf: 'Thermal limit',
+    base: 'Base exchange',
+    codec: 'Radio silence',
+    unix: 'Island UNIX',
     hollywood: 'Build sequence',
     sandwich: 'Lunch service',
     enterprise: 'Enterprise edition',
@@ -39,7 +43,7 @@ export async function show(first) {
     if (!document.querySelector('link[data-afterhours]')) {
         const css = node('link', '');
         css.rel = 'stylesheet';
-        css.href = new URL('./afterhours.css?v=2', import.meta.url).href;
+        css.href = new URL('./afterhours.css?v=3', import.meta.url).href;
         css.dataset.afterhours = '';
         await new Promise((resolve, reject) => {
             css.onload = resolve;
@@ -170,6 +174,7 @@ export async function show(first) {
         if (id === 'konami') return arcade(ctx);
         if (id === 'wargames') return strategy(ctx);
         if (id === 'pi') return archive(ctx);
+        if (['hacf', 'base', 'codec', 'unix'].includes(id)) return receiver(ctx);
         if (id === 'jurassic') return fence(ctx);
         if (id === 'enterprise' || id === 'sandwich') return receipt(ctx);
         return signalScreen(ctx);
@@ -401,6 +406,7 @@ function fence({ stage, go }) {
         ),
         row,
         node('p', '', 'Light every relay. A switch flips its neighbors too.'),
+        btn('Island UNIX →', () => go('unix')),
         next,
     );
     stage.append(box);
@@ -450,4 +456,146 @@ function receipt({ id, stage, go }) {
         ),
     );
     stage.append(card);
+}
+
+// Fictional machines only. These controls never execute a shell command.
+function receiver({ id, stage, go, animate, reduced }) {
+    const box = node('div', 'ah-console ah-station');
+    const title = node('h2', '');
+    const display = node('pre', '');
+    const line = node('p', '');
+    line.setAttribute('role', 'status');
+    const row = node('div', 'ah-actions');
+    const channel = node('small', '', 'JM / SHORTWAVE     •     ' + id.toUpperCase());
+    box.append(channel, title, display, line, row);
+    stage.append(box);
+    function action(label, fn) {
+        row.append(btn(label, fn));
+    }
+    if (id === 'unix') {
+        title.textContent = 'It’s a UNIX system!';
+        display.textContent = '/island\n ├─ fences/\n ├─ kitchen/\n └─ visitors/raptors.log';
+        line.textContent = 'Mount the backup volume. Mind your manners.';
+        action('mount', () => {
+            line.textContent = 'Ah ah ah! You didn’t say the magic word.';
+        });
+        action('sudo mount', () => {
+            line.textContent = 'Even root has to ask nicely.';
+        });
+        action('please', () => {
+            line.textContent = 'Mounted /backup. One fence controller found.';
+            row.replaceChildren();
+            action('Restore power →', () => go('jurassic'));
+        });
+    } else if (id === 'base') {
+        title.textContent = 'ALL UR BASE';
+        const phrase = 'ALL YOUR BASE ARE BELONG TO US';
+        let step = 0;
+        function decode() {
+            const radix = [2, 8, 16][step];
+            display.textContent = radix
+                ? phrase
+                      .match(/.{1,5}/g)
+                      .map((s) =>
+                          [...s].map((c) => c.charCodeAt(0).toString(radix).toUpperCase()).join(' '),
+                      )
+                      .join('\n')
+                : phrase;
+            line.textContent = radix
+                ? 'Identify the number base to decode packet ' + (step + 1) + ' / 3.'
+                : 'Transmission complete. Someone set up us the build.';
+            if (!radix) {
+                row.replaceChildren();
+                action('Route to city →', () => go('gibson'));
+            }
+        }
+        for (const n of [8, 16, 2])
+            action('Base ' + n, () => {
+                if (n === [2, 8, 16][step]) {
+                    step++;
+                    decode();
+                } else line.textContent = 'Wrong channel. Count the distinct digits.';
+            });
+        decode();
+    } else if (id === 'codec') {
+        title.textContent = 'Signal lost';
+        const dial = node('input', '');
+        dial.type = 'range';
+        dial.min = 14080;
+        dial.max = 14100;
+        dial.value = 14080;
+        dial.setAttribute('aria-label', 'Radio frequency');
+        const messages = {
+            14085: 'HQ: The box is perfect camouflage. Stop committing it to Git.',
+            14096: 'OPS: Check the back of the cartridge. The build number is there.',
+        };
+        function tune() {
+            const n = Number(dial.value);
+            title.textContent = (n / 100).toFixed(2) + ' MHz';
+            display.textContent = Array.from({ length: 5 }, (_, y) =>
+                Array.from({ length: 29 }, (_, x) =>
+                    Math.round(2 + 2 * Math.sin(x * 0.55 + n)) === y
+                        ? '█'
+                        : messages[n]
+                          ? '·'
+                          : (x * y + n) % 3
+                            ? ' '
+                            : '░',
+                ).join(''),
+            ).join('\n');
+            line.textContent = messages[n] || 'Carrier lost. Try 140.85 or 140.96 MHz.';
+        }
+        dial.oninput = tune;
+        box.insertBefore(dial, line);
+        tune();
+        action('Call back', () => {
+            dial.value = 14085;
+            tune();
+        });
+        action('Emergency channel', () => {
+            dial.value = 14096;
+            tune();
+        });
+    } else {
+        box.style.setProperty('--tone', '#ffab66');
+        let level = 1;
+        const bars = ' .:-=+*#%@';
+        function draw(t) {
+            display.textContent = Array.from({ length: 8 }, (_, y) =>
+                Array.from({ length: 30 }, (_, x) => {
+                    const heat =
+                        ((y + 1) * level) / 4 + Math.sin(x * 0.5 + t * 4) + Math.sin(x * 2 - y + t * 6);
+                    return bars[Math.max(0, Math.min(9, Math.floor(heat)))];
+                }).join(''),
+            ).join('\n');
+        }
+        function update() {
+            title.textContent = level === 4 ? 'HALT AND CATCH FIRE' : level * 8 + ' MHz';
+            line.textContent =
+                level === 4
+                    ? 'CPU halted. Your warranty left the chat.'
+                    : 'Push the clock. The fan is on backorder.';
+            row.replaceChildren();
+            if (level < 4)
+                action('Overclock', () => {
+                    level++;
+                    update();
+                });
+            action('Cold boot', () => {
+                level = 1;
+                update();
+            });
+            draw(0);
+        }
+        update();
+        if (!reduced) {
+            let last = -1;
+            animate((t) => {
+                if (t - last > 0.1) {
+                    last = t;
+                    draw(t);
+                }
+            });
+        }
+    }
 }
