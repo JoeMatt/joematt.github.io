@@ -1,7 +1,8 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
-// It never sends anything anywhere: the only request is the same-origin config.
-const VERSION = '4';
+// It never sends anything anywhere: audio and configuration are served locally.
+import { shortcuts } from './launch.js?v=1';
+const VERSION = '6';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');
@@ -62,6 +63,7 @@ class SiteTerminal extends HTMLElement {
 
     disconnectedCallback() {
         document.removeEventListener('keydown', this.onKey);
+        this.removeShortcuts?.();
         this.observer && this.observer.disconnect();
     }
 
@@ -75,6 +77,7 @@ class SiteTerminal extends HTMLElement {
         }
         try { if (localStorage.getItem(CRT_KEY)) setCrt(true); } catch (e) {}
         this.render();
+        this.removeShortcuts = shortcuts(this);
         this.watchSections();
         this.watchLinks();
         this.boot();

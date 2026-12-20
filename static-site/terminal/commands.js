@@ -1,3 +1,10 @@
+import { launch } from './launch.js?v=1';
+
+async function enter(t, name) {
+    t.karp.stop();
+    await launch(name);
+}
+
 // Command registry. Each command: name, aliases, summary, hidden, run(args, t, line), complete(t).
 const sectionLabels = (t) => (t.config.sections || []).map((s) => s.label);
 const projectSlugs = (t) => (t.config.projects || []).map((p) => p.slug);
@@ -144,6 +151,38 @@ export const commands = [
     { name: 'exit', aliases: ['quit', 'logout'], summary: 'close the terminal', run: (a, t) => t.close() },
 
     // Easter eggs, listed only by help --all.
+    ...[
+        ['matrix', 'follow the signal · --red / --blue', ['wake']],
+        ['pi', 'open the personnel archive', ['π']],
+        ['gibson', 'fly through the project directory', ['zero']],
+        ['wargames', 'play the prediction engine'],
+        ['jurassic', 'restore perimeter power'],
+        ['encom', 'enter the vector grid'],
+        ['iddqd', 'toggle invulnerability in the arcade'],
+        ['konami', 'boot the arcade'],
+        ['hollywood', 'simulate a very expensive progress bar'],
+    ].map(([name, summary, aliases]) => ({
+        name, summary, aliases, hidden: true,
+        complete: () => name === 'matrix' ? ['--red', '--blue'] : [],
+        run(args, t, line) {
+            if (name === 'matrix' && args.length) {
+                if (args.length !== 1 || !['--red', '--blue'].includes(args[0])) return t.print('matrix [--red | --blue]');
+                return enter(t, args[0].slice(2));
+            }
+            if (line.toLowerCase().startsWith('zero') && args.join(' ').toLowerCase() !== 'cool') return t.print('Try zero cool');
+            return enter(t, name);
+        },
+    })),
+    { name: 'hack', hidden: true, summary: 'hack the planet', run(args,t) {
+        return args.join(' ').toLowerCase() === 'the planet' ? enter(t, 'gibson') : t.print('Try hack the planet');
+    } },
+    {
+        name: 'karp',
+        hidden: true,
+        summary: 'play a random “ontology” clip by Alex Karp. karp --count N (1–100), karp stop',
+        complete: () => ['--count', 'stop', '--enterprise'],
+        run: (args, t) => args.join(' ') === '--enterprise' ? enter(t, 'enterprise') : t.karp.run(args, t),
+    },
     {
         name: 'crt',
         hidden: true,
@@ -169,7 +208,7 @@ export const commands = [
         name: 'sudo',
         hidden: true,
         summary: 'try it',
-        run: (a, t) => t.print('Nice try. This incident will be reported to /dev/null.'),
+        run: (a, t) => a.join(' ').toLowerCase() === 'make me a sandwich' ? enter(t, 'sandwich') : t.print('Nice try. This incident will be reported to /dev/null.'),
     },
     {
         name: 'rm',

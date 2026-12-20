@@ -102,7 +102,7 @@ r = await run('history'); assert.match(r, /whoami/);
 r = await run('frobnicate'); assert.match(r, /command not found: frobnicate\. Try help\./);
 await run('crt'); assert.ok(doc.querySelector('.st-crt')); assert.equal(w.localStorage.getItem('st-crt'), '1');
 await run('crt off'); assert.ok(!doc.querySelector('.st-crt')); assert.equal(w.localStorage.getItem('st-crt'), null);
-r = await run('sudo make me a sandwich'); assert.match(r, /\/dev\/null/);
+r = await run('sudo reboot'); assert.match(r, /\/dev\/null/);
 r = await run('rm -rf /'); assert.match(r, /Just kidding/);
 r = await run('jaguar'); assert.match(r, /DO THE MATH/);
 r = await run('fortune'); assert.ok(r.length > 15);
@@ -132,6 +132,51 @@ doc.addEventListener('keydown', () => { leaked = true; }, { once: true });
 input.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }));
 assert.equal(leaked, false, 'keys stay in the panel');
 
+// Simulate the media lifecycle, including repeated playing events after buffering.
+const clips = [];
+let hold = false, fail = false, pauses = 0;
+w.Audio = class {
+    async play() {
+        if (fail) throw new Error('blocked');
+        clips.push(this.src);
+        this.onplaying();
+        this.onplaying?.();
+        if (!hold) this.onended();
+    }
+    pause() { pauses++; }
+};
+assert.match(await run('help --all'), /karp/);
+assert.doesNotMatch(await run('help'), /karp/);
+for (const bad of ['--count', '--count 0', '-n 1.5', '--count 101', '--count 2 extra']) {
+    assert.match(await run('karp ' + bad), /Usage/);
+}
+assert.equal(clips.length, 0);
+assert.match(await run('karp'), /Ontology\./);
+r = await run('karp --count 59');
+assert.equal(r.match(/Ontology\./g).length, 59);
+assert.match(r, /Enterprise transformation complete/);
+for (let i = 0; i < clips.length; i += 6) {
+    assert.equal(new Set(clips.slice(i, i + 6)).size, 6);
+}
+assert.ok(clips.every((file, i) => file !== clips[i - 1] && existsSync(join(root, file))));
+hold = true;
+const sequence = run('karp -n 5');
+input.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'c', ctrlKey: true, bubbles: true }));
+assert.doesNotMatch(await sequence, /complete/);
+const second = run('karp');
+await run('karp stop');
+await second;
+const third = run('karp');
+shell.close();
+await third;
+assert.equal(pauses, 3);
+shell.open(focusBefore);
+hold = false;
+fail = true;
+assert.match(await run('karp'), /unavailable/);
+fail = false;
+assert.match(await run('karp'), /complete/);
+assert.ok(clips.every((file, i) => file !== clips[i - 1]));
 r = await run('clear'); assert.equal(out.children.length, 0);
 input.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
 assert.ok(panel.hidden, 'Esc closes');
