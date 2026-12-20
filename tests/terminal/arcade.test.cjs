@@ -66,6 +66,13 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
             );
             assert.equal(await p.locator('#crt').getAttribute('aria-pressed'), 'true');
             assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            assert.deepEqual(
+                await p.locator('.reboot a').evaluateAll((links) => links.map((link) => link.href)),
+                [
+                    'https://reboot-games.com/downloads/Downfall/Downfall_rom.zip',
+                    'https://reboot-games.com/downloads/Superfly/SFDXv1_1-ROM.zip',
+                ],
+            );
             assert.equal(await p.locator('#shelf button').count(), 8);
             for (let i = 0; i < 8; i++) {
                 if (phone && i === 4 && !process.env.LIVE) {
