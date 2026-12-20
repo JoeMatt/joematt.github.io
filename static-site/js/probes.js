@@ -2,8 +2,7 @@
 // Shared by the home page trace (js/trace.js) and the /security self-check.
 //
 // Privacy rules for everything in this file:
-// - One network request in total: the IP lookup to ipwho.is, a free service
-//   that needs no key. Everything else runs in the browser.
+// - Same-origin Cloudflare requests only. No third-party IP service.
 // - Nothing is stored, logged or sent anywhere else. FingerprintJS has its
 //   usage ping switched off (monitoring: false and window.__fpjs_d_m).
 // - No permission prompts: no geolocation, camera or microphone.
@@ -12,12 +11,6 @@
     if (window.__probes) return;
 
     const VENDOR_FP = '/js/vendor/fingerprintjs-5.3.0.min.js';
-    const IP_URL = 'https://ipwho.is/';
-
-    function once(fn) {
-        let p = null;
-        return function () { return p || (p = fn().catch((e) => { p = null; throw e; })); };
-    }
 
     function loadScript(src) {
         return new Promise((resolve, reject) => {
@@ -34,40 +27,42 @@
         return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
     }
 
-    // ---- network: one IP lookup ----
-    const ipLookup = once(async function () {
+    // Cloudflare returns only the caller's network, never a GPS position.
+    async function ipLookup() {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 6000);
-        let cspBlocked = false;
-        const onCsp = (e) => { if (/ipwho\.is/.test(e.blockedURI || '')) cspBlocked = true; };
-        document.addEventListener('securitypolicyviolation', onCsp);
+        const timer = setTimeout(() => ctrl.abort(), 5500);
         try {
-            const res = await fetch(IP_URL, { signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
-            if (!res.ok) throw new Error('lookup returned ' + res.status);
-            const d = await res.json();
-            if (d.success === false) throw new Error(d.message || 'lookup refused');
-            const c = d.connection || {};
-            return {
-                ip: d.ip,
-                city: d.city || '',
-                region: d.region || '',
-                country: d.country || '',
-                countryCode: d.country_code || '',
-                lat: typeof d.latitude === 'number' ? d.latitude : null,
-                lon: typeof d.longitude === 'number' ? d.longitude : null,
-                asn: c.asn ? 'AS' + c.asn : '',
-                isp: c.isp || c.org || '',
-                timezone: (d.timezone && d.timezone.id) || ''
+            const options = {
+                signal: ctrl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'
             };
-        } catch (e) {
-            // A Content-Security-Policy block looks like any network error to fetch.
-            await new Promise((r) => setTimeout(r, 0));
-            throw cspBlocked ? new Error('csp') : e;
+            // Optional city hints are added at the edge, after the shared cache.
+            const hints = fetch('/trace.txt', { ...options, method: 'HEAD' })
+                .then(r => r.ok ? r.headers : null).catch(() => null);
+            const res = await fetch('/cdn-cgi/trace', options);
+            if (!res.ok) throw new Error('Network lookup unavailable');
+            const fields = {};
+            for (const line of (await res.text()).trim().split(/\r?\n/)) {
+                const m = /^(ip|loc|colo|tls|http|warp)=(.+)$/.exec(line);
+                if (m) fields[m[1]] = m[2];
+            }
+            if (!/^[0-9a-f:.]+$/i.test(fields.ip || '')) throw new Error('No address returned');
+            const code = /^[A-Z]{2}$/.test(fields.loc) && fields.loc !== 'XX' ? fields.loc : '';
+            let country = code;
+            try { if (code) country = new Intl.DisplayNames(['en'], { type: 'region' }).of(code); } catch {}
+            const headers = await hints;
+            const hint = name => headers?.get('x-trace-' + name)?.trim() || '';
+            const lat = parseFloat(hint('lat')), lon = parseFloat(hint('lon'));
+            const coordinates = Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? [lon, lat] : null;
+            return {
+                ip: fields.ip, countryCode: code, country, coordinates,
+                city: hint('city'), region: hint('region'),
+                asn: /^\d+$/.test(hint('asn')) ? 'AS' + hint('asn') : '',
+                edge: fields.colo, tls: fields.tls, protocol: fields.http, warp: fields.warp
+            };
         } finally {
             clearTimeout(timer);
-            document.removeEventListener('securitypolicyviolation', onCsp);
         }
-    });
+    }
 
     // ---- browser basics ----
     async function browserAndOs() {
@@ -109,7 +104,7 @@
     }
 
     // ---- fingerprint (FingerprintJS OSS, MIT, self-hosted) ----
-    const fingerprint = once(async function () {
+    async function fingerprint() {
         window.__fpjs_d_m = true; // belt and braces: no usage ping
         if (!window.FingerprintJS) await loadScript(VENDOR_FP);
         const agent = await window.FingerprintJS.load({ monitoring: false });
@@ -140,7 +135,7 @@
             memory: val('deviceMemory') || null,
             sources: Object.keys(c).length
         };
-    });
+    }
 
     // ---- WebRTC: does the browser hand out a local address? No servers used. ----
     async function webrtc() {
@@ -189,19 +184,5 @@
         });
     }
 
-    // Compare the browser's time zone with the one for the IP's location.
-    function tzMatch(browserTz, ipTz) {
-        if (!browserTz || !ipTz) return null;
-        if (browserTz === ipTz) return true;
-        try {
-            const now = new Date();
-            const off = (tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
-                .formatToParts(now).find((p) => p.type === 'timeZoneName').value;
-            return off(browserTz) === off(ipTz);
-        } catch (e) {
-            return false;
-        }
-    }
-
-    window.__probes = { ipLookup, basics, fingerprint, webrtc, adblock, tzMatch, withTimeout };
+    window.__probes = { ipLookup, basics, fingerprint, webrtc, adblock, withTimeout };
 })();

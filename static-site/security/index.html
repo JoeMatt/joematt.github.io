@@ -384,7 +384,7 @@ footer.page a { color: var(--text-secondary); }
 </nav>
 <!-- /site-shell -->
 
-<div id="page" data-page="security">
+<div id="page" data-page="security" data-clarity-mask="true">
 
 <div class="page-crumbs">
     <div class="container nav-row">
@@ -414,7 +414,7 @@ footer.page a { color: var(--text-secondary); }
 
     <section class="sc-group">
         <h2>Network</h2>
-        <p>Your public address is the one thing every server sees. One lookup to ipwho.is turns it into a rough location and network name.</p>
+        <p>Your public address is the one thing every server sees. Cloudflare reports an approximate IP location and the data center serving this request.</p>
         <div class="sc-list">
         <div class="sc-row" data-key="ip" data-tone="pending"><span class="sc-label">IP address</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
         <div class="sc-row" data-key="loc" data-tone="pending"><span class="sc-label">Location</span><span class="sc-value">waiting</span><span class="sc-note"></span></div>
@@ -482,17 +482,13 @@ footer.page a { color: var(--text-secondary); }
 
     <section class="sc-group" aria-labelledby="em-h">
         <h2 id="em-h">Breached email addresses</h2>
-        <p>Looking up an email address in Have I Been Pwned needs a paid API key, which has to sit on a server, and this site has none. Check your address on <a href="https://haveibeenpwned.com/" rel="noopener">haveibeenpwned.com</a> directly.</p>
-        <div class="sc-field">
-            <label for="em-input">Email address</label>
-            <input id="em-input" type="email" disabled placeholder="Not available here">
-            <button type="button" class="sc-btn" disabled>Check</button>
-        </div>
+        <p>Check your address directly with Have I Been Pwned. This site never receives your email.</p>
+        <a class="sc-btn" href="https://haveibeenpwned.com/" rel="noopener noreferrer">Check email at Have I Been Pwned ↗</a>
     </section>
 
     <section class="sc-group">
         <h2>What this page sends</h2>
-        <p class="sc-small">One request to ipwho.is for the address lookup, and, only if you use the password check, the 5-character hash prefix to api.pwnedpasswords.com. Nothing is stored in cookies or local storage, and none of the results above are sent to this site's page-view counter (Google Analytics).</p>
+        <p class="sc-small">Two requests to this site for the network lookup, and, only if you use the password check, the 5-character hash prefix to api.pwnedpasswords.com. Nothing is stored in cookies or local storage, and none of the results above are sent to this site's page-view counter (Google Analytics).</p>
     </section>
 
 </main>
@@ -523,7 +519,7 @@ footer.page a { color: var(--text-secondary); }
 </div>
 <!-- /site-search -->
 
-<script src="/security/security.js?v=3" data-mount="security"></script>
+<script src="/security/security.js?v=4" data-mount="security"></script>
 
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>

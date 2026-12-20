@@ -1,0 +1,1 @@
+Visitor network hints are provided in response headers only.
