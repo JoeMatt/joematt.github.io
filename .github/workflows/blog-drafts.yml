@@ -30,6 +30,7 @@ on:
   pull_request:
     paths:
       - 'scripts/blog_drafts.py'
+      - 'scripts/jaguar_feed.py'
       - 'scripts/blog_templates/**'
       - 'scripts/voice-lint.py'
       - 'data/blog-sources.json'

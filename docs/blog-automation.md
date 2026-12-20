@@ -88,3 +88,10 @@ The same dry run is available from the Actions tab: run **Blog Drafts** with `dr
 - The template's "About the author" box is copied from the Virtual Jaguar 3.0.0 post. Change it in `scripts/blog_templates/post.html` when it goes stale.
 - The compare API lists at most 300 files. Past that, the draft gives the commit count and leaves out file and line counts.
 - A changed blog index, sitemap or `llms.txt` layout can break `publish`. The tests run against the real files and fail on a pull request when that happens.
+
+## Virtual Jaguar cross-posting
+
+Publishing the blog regenerates /blog/jaguar.json from indexed articles tagged
+`Atari Jaguar`. Drafts stay private until published. Virtual Jaguar imports the
+full articles with original links on its next Pages build (scheduled every six
+hours). Run `python3 scripts/jaguar_feed.py` to preview the generated feed locally.

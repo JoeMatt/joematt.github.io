@@ -638,6 +638,12 @@ class PublishTests(RootCase):
         self.draft.write_text(text.replace(old, new), encoding="utf-8")
 
     def test_round_trip_keeps_hand_edits(self):
+        # Use a fixed older blog index date independent of later real posts.
+        import re
+        fixture = self.root / bd.SITEMAP
+        fixture.write_text(re.sub(
+            r"(<loc>https://joemattiello\.dev/blog/</loc>\s*<lastmod>)[^<]+",
+            r"\g<1>2026-12-09", fixture.read_text(encoding="utf-8")), encoding="utf-8")
         self.edit('<h1 class="headline">Example Core v2.0.0</h1>',
                   '<h1 class="headline">Example Core v2.0.0: CD boot without a BIOS</h1>')
         self.edit(bd.BODY_END, "<p>I wrote this paragraph by hand, &amp; kept the entity.</p>\n" + bd.BODY_END)
