@@ -55,6 +55,34 @@ const games = [
         'jag2048.jag',
         'Press A to start. Slide matching tiles together with the D-pad to reach 2048. Reset starts over.',
     ],
+    [
+        'ghostgrid',
+        'Ghostgrid',
+        'Atari Jaguar',
+        'ghostgrid.j64',
+        'Press A to pick a mission. Reach the green pad unseen. Hold A to run, B to crouch or tap C to distract a guard.',
+    ],
+    [
+        'maw',
+        'MAW',
+        'Atari Jaguar',
+        'maw.jag',
+        'Press A to launch. Turn the tunnel left or right to thread the green gap in each electric gate.',
+    ],
+    [
+        'wirewing',
+        'Wirewing',
+        'Atari Jaguar',
+        'wirewing.jag',
+        'Press A to fly. Bank left or right and fly through beacons before fuel runs out. Down climbs, up dives.',
+    ],
+    [
+        'hero',
+        'Jaguar Hero',
+        'Atari Jaguar',
+        'hero.jag',
+        'Turn Sound on. Choose a song with ↑ or ↓ and press A. Hit the notes with keys 1–5 or the five lanes on the pad (← ↑ → B A).',
+    ],
 ];
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
@@ -294,9 +322,8 @@ function choose(game) {
     };
     preview.src = game[0] + '.png';
 }
-for (const [i, game] of games.entries()) {
+for (const game of games) {
     const b = document.createElement('button');
-    b.dataset.n = String(i + 1).padStart(2, '0');
     b.innerHTML =
         '<img alt="" src="' +
         game[0] +
