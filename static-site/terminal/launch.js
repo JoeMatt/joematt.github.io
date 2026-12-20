@@ -7,6 +7,8 @@ const routes = [
     'gibson',
     'wargames',
     'jurassic',
+    'manifesto',
+    'geocities',
     'hacf',
     'base',
     'codec',

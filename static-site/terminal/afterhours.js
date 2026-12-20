@@ -14,6 +14,8 @@ const names = {
     konami: 'Cache dash',
     stack: 'Stack Panic',
     jurassic: 'Fence fault',
+    manifesto: 'Wallet copy',
+    geocities: 'Palette Palace',
     hacf: 'Thermal limit',
     base: 'Base exchange',
     codec: 'Radio silence',
@@ -169,6 +171,8 @@ export async function show(first) {
             immortal,
             quit,
         };
+        if (id === 'manifesto') return wallet(ctx);
+        if (id === 'geocities') return palace(ctx);
         if (id === 'gibson') return landscape(ctx);
         if (id === 'stack') return stack(ctx);
         if (id === 'konami') return arcade(ctx);
@@ -598,4 +602,133 @@ function receiver({ id, stage, go, animate, reduced }) {
             });
         }
     }
+}
+
+function wallet({ stage, go }) {
+    const pocket = node('div', 'ah-wallet');
+    const slip = node('article', 'ah-paper');
+    const note = node('div', '');
+    const essay = node('a', '', 'Read the Phrack reprint ↗');
+    essay.href = 'https://phrack.org/issues/14/the-conscience-of-a-hacker-reprint';
+    essay.target = '_blank';
+    essay.rel = 'noopener noreferrer';
+    note.append(
+        node('p', '', 'I used to carry a copy of The Hacker’s Manifesto in my wallet. No joke.'),
+        essay,
+    );
+    note.hidden = true;
+    const fold = btn('Unfold', () => {
+        note.hidden = !note.hidden;
+        fold.textContent = note.hidden ? 'Unfold' : 'Fold';
+        fold.setAttribute('aria-expanded', String(!note.hidden));
+    });
+    fold.setAttribute('aria-expanded', 'false');
+    slip.append(
+        node('small', '', 'THE MENTOR   /   PHRACK'),
+        node('h2', '', 'The Conscience of a Hacker'),
+        note,
+        fold,
+    );
+    pocket.append(
+        slip,
+        btn('JM / My first website →', () => go('geocities')),
+    );
+    stage.append(pocket);
+}
+
+function palace({ stage, go }) {
+    const page = node('article', 'ah-palace');
+    const editor = node('div', 'ah-editor');
+    const sprite = node('canvas', '');
+    // Original 21-column sprite, indexed like a palette editor.
+    const art = [
+        '         55555',
+        '        5444415',
+        '       544222215',
+        '      5541111115',
+        '      5114434315',
+        '       51122215',
+        '     5555122215',
+        '  55522221111555',
+        ' 52111554444222455',
+        ' 555 54442212224415',
+        '    544412111215415',
+        '    522515222515225',
+        '   5115511441515115',
+        '   5335512222155335',
+        '   555 52211225 555',
+        '      5421551225',
+        '     54215  51225',
+        '     5225    5125',
+        '     5115    5115',
+        '    51115    51115',
+        '   555555    555555',
+    ];
+    const sets = [
+        ['Ember', '#771b53', '#fc4545', '#ffef93', '#ff9662'],
+        ['Glacier', '#223366', '#2685ff', '#ccffff', '#37e8ff'],
+        ['Orchid', '#62127e', '#be5cf9', '#ffeeff', '#ff87de'],
+        ['Phosphor', '#166744', '#61d55c', '#faffc1', '#91ffba'],
+    ];
+    sprite.width = 21;
+    sprite.height = art.length;
+    const g = sprite.getContext('2d');
+    const tools = node('div', '');
+    const label = node('strong', '');
+    const colors = node('div', 'ah-swatches');
+    const script = node('p', '');
+    const options = node('div', 'ah-actions');
+    const branches = [
+        'The tournament bracket has a blank slot. SIGN enters your name. SWAP sends your reflection into the arena.',
+        'You sign. The ink runs up your arm and the arena dissolves into a grid of pixels. You’ve won the right to edit the rules.',
+        'Your reflection wins. It steps through the glass, takes your place and leaves you in charge of the other side.',
+    ];
+    function story(index) {
+        script.textContent = branches[index];
+        options.replaceChildren();
+        if (index === 0)
+            options.append(
+                btn('Sign', () => story(1)),
+                btn('Swap', () => story(2)),
+            );
+        else options.append(btn('Try another ending', () => story(0)));
+    }
+    function paint(i) {
+        const palette = sets[i];
+        label.textContent = palette[0] + '.pal';
+        for (const [y, row] of art.entries())
+            for (const [x, v] of [...row].entries()) {
+                if (v === ' ') continue;
+                g.fillStyle = v === '5' ? '#080320' : palette[Number(v)];
+                g.fillRect(x, y, 1, 1);
+            }
+        sprite.setAttribute('aria-label', palette[0] + ' fighter');
+        [...colors.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    }
+    sets.forEach(([name, , color], i) => {
+        const b = btn('', () => paint(i));
+        b.setAttribute('aria-label', name);
+        b.title = name;
+        b.style.backgroundColor = color;
+        colors.append(b);
+    });
+    tools.append(node('small', '', 'PALETTE EDITOR'), label, colors);
+    editor.append(sprite, tools);
+    page.append(
+        node('small', '', '★  GEO CITIES  /  HOMEPAGE REMIX  ★'),
+        node('h2', '', 'Palette Palace'),
+        node(
+            'p',
+            '',
+            'My first website was a Mortal Kombat fan fiction site on GeoCities. I used Paint Shop Pro to swap character palettes and dreamed up alternate plot lines.',
+        ),
+        editor,
+        node('strong', '', 'NEW STORY / THE EMPTY SLOT'),
+        script,
+        options,
+        btn('← Wallet copy', () => go('manifesto')),
+    );
+    stage.append(page);
+    paint(0);
+    story(0);
 }

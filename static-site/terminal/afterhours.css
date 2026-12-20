@@ -615,3 +615,102 @@ dialog.ah {
 .ah-station .ah-actions {
     flex-wrap: wrap;
 }
+.ah-stage[data-scene='manifesto'] {
+    background: radial-gradient(ellipse, #412522, #100c10);
+}
+.ah-wallet,
+.ah-palace {
+    margin: auto;
+    width: min(92vw, 490px);
+    padding: 24px;
+    text-align: center;
+}
+.ah-wallet {
+    background: #321e1b;
+    border: 2px dashed #ac815b;
+    box-shadow:
+        0 0 0 8px #281814,
+        0 24px 52px #050303a8;
+    border-radius: 16px;
+}
+.ah-paper {
+    padding: 22px;
+    margin: 0 0 20px;
+    background: linear-gradient(95deg, #fff6db, #dfd4ba 49%, #fcf1ce 50%, #eee5cd);
+    color: #282229;
+    transform: rotate(-2deg);
+}
+.ah-paper h2,
+.ah-paper p,
+.ah-paper small {
+    color: #282229;
+}
+.ah-paper a {
+    display: block;
+    margin: 10px 0;
+}
+.ah-stage[data-scene='geocities'] {
+    background:
+        radial-gradient(#ada6ff 1px, transparent 1.6px) 0 0/57px 43px,
+        radial-gradient(#4e49bd 1px, transparent 2px) 12px 21px/43px 71px,
+        #060126;
+}
+.ah-palace {
+    background: #130644;
+    border: 5px ridge #b2a1f7;
+    color: #fff;
+    --tone: #7cfff9;
+}
+.ah-palace h2 {
+    font:
+        italic bold clamp(30px, 6vw, 52px) Georgia,
+        serif;
+    color: #ffed57;
+    text-shadow: 3px 3px #c4007a;
+    margin: 8px auto;
+}
+.ah-palace p {
+    font:
+        16px/1.4 Georgia,
+        serif;
+    color: white;
+}
+.ah-editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #bcbcc7;
+    border: 5px outset white;
+    padding: 10px;
+    margin: 15px auto;
+    color: #12121a;
+}
+.ah-editor canvas {
+    width: 40%;
+    image-rendering: pixelated;
+    background: #24234d;
+    border: 4px inset #ddd;
+}
+.ah-editor strong,
+.ah-editor small {
+    display: block;
+    color: #1a1933;
+}
+.ah-swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 6px;
+}
+.ah-swatches button {
+    border: 4px outset #eee;
+}
+.ah-swatches [aria-pressed='true'] {
+    border: 4px inset #fff;
+    box-shadow: inset 0 0 0 3px #131222;
+}
+.ah-palace .ah-actions {
+    justify-content: center;
+    margin-bottom: 12px;
+}

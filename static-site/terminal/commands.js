@@ -158,6 +158,8 @@ export const commands = [
         ['gibson', 'fly through the project directory', ['zero']],
         ['wargames', 'play the prediction engine'],
         ['jurassic', 'restore perimeter power'],
+        ['manifesto', 'unfold a wallet copy of The Hacker’s Manifesto', ['wallet','hacker']],
+        ['geocities', 'visit my first homepage, remixed', ['palette','psp','mk']],
         ['hacf', 'halt and catch fire', ['halt']],
         ['base', 'convert a transmission', ['all','allyourbase','allurbase']],
         ['codec', 'tune the radio', ['snake','mgs']],
@@ -171,6 +173,7 @@ export const commands = [
         name, summary, aliases, hidden: true,
         complete: () => name === 'matrix' ? ['--red', '--blue'] : [],
         run(args, t, line) {
+            if (/^hacker\b/i.test(line) && !/^hacker(?:'s)? manifesto$/i.test(line)) return t.print('Try hacker manifesto');
             if (['all','its',"it's",'ah','halt'].includes(line.split(/\s/)[0].toLowerCase())
                 && !/^(all (ur|your) base( are belong to us)?|halt and catch fire|it'?s a unix system|ah ah ah)$/i.test(line)) return t.print('Signal lost. Try help --all.');
             if (name === 'matrix' && args.length) {

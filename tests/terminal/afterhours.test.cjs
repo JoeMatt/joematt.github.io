@@ -89,6 +89,15 @@ async function check(browser, width) {
         await scene(id);
         await page.waitForSelector('[data-scene="' + id + '"]');
     }
+    await scene('manifesto');
+    await page.getByText('Unfold', { exact: true }).click();
+    await page.waitForSelector('.ah-paper a[href^="https://phrack.org"]');
+    await page.getByText('JM / My first website →').click();
+    await page.getByRole('button', { name: 'Glacier' }).click();
+    await page.waitForSelector('canvas[aria-label="Glacier fighter"]');
+    await page.getByText('Swap', { exact: true }).click();
+    await page.getByText('Try another ending').click();
+    await page.getByText('Sign', { exact: true }).click();
     await scene('hacf');
     for (let n = 0; n < 3; n++) await page.getByText('Overclock').click();
     await page.waitForSelector('.ah-station h2:text("HALT")');
@@ -121,6 +130,8 @@ async function check(browser, width) {
         ['tetris', 'stack'],
         ['all ur base are belong to us', 'base'],
         ['snake', 'codec'],
+        ['hacker manifesto', 'manifesto'],
+        ['geocities', 'geocities'],
         ['halt and catch fire', 'hacf'],
         ["it's a unix system", 'unix'],
         ['karp --enterprise', 'enterprise'],
