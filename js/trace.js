@@ -1,412 +1,161 @@
-// Visitor trace: a movie-style readout in the home page's right gutter that
-// prints what any website can learn about this visitor. Data comes from
-// /js/probes.js (one keyless IP lookup, everything else in the browser).
-// Nothing is stored or sent anywhere else. Screens 900px and wider; see trace.css.
+// Visitor-side self-check. Only the compact map is visible until interaction.
 (function () {
     'use strict';
-    const pages = window.__pages || (window.__pages = {});
-    const SVGNS = 'http://www.w3.org/2000/svg';
-    const VERSION = '5';
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const wide = matchMedia('(min-width: 900px)');
-    const overlay = matchMedia('(max-width: 1679px)'); // card over the hero, not the gutter
-    const KEY_W = 9;
-
-    let played = false;        // typed out once per visit; later visits show the result at once
-    let hiddenByUser = false;  // kept in memory only, so a reload brings it back
-
-    function loadCss() {
-        if (document.querySelector('link[data-trace]')) return Promise.resolve();
-        return new Promise((resolve) => {
-            const link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = '/css/trace.css?v=' + VERSION;
-            link.dataset.trace = '';
-            link.onload = link.onerror = () => resolve();
-            document.head.appendChild(link);
-        });
-    }
-
-    function loadProbes() {
+    const pages = window.__pages ||= {};
+    // Natural Earth country label positions, not inferred visitor coordinates.
+    const centers = {"FJ":[178.0,-17.8],"TZ":[35.0,-6.1],"EH":[-12.6,24.0],"CA":[-101.9,60.3],"US":[-97.5,39.5],"KZ":[68.7,49.1],"UZ":[64.0,41.7],"PG":[143.9,-5.7],"ID":[101.9,-1.0],"AR":[-64.2,-33.5],"CL":[-72.3,-38.2],"CD":[23.5,-1.9],"SO":[45.2,3.6],"KE":[37.9,0.5],"SD":[29.3,16.3],"TD":[18.6,15.1],"HT":[-72.2,19.3],"DO":[-70.7,19.1],"RU":[44.7,58.2],"BS":[-77.1,26.4],"FK":[-58.7,-51.6],"NO":[9.7,61.4],"GL":[-39.3,74.3],"TF":[69.1,-49.3],"TL":[125.9,-8.8],"ZA":[23.7,-29.7],"LS":[28.2,-29.5],"MX":[-102.3,23.9],"UY":[-56.0,-33.0],"BR":[-49.6,-12.1],"BO":[-64.6,-16.7],"PE":[-72.9,-13.0],"CO":[-73.2,3.4],"PA":[-80.4,8.7],"CR":[-84.1,10.1],"NI":[-85.1,12.7],"HN":[-86.9,14.8],"SV":[-88.9,13.7],"GT":[-90.5,15.0],"BZ":[-88.7,17.2],"VE":[-64.6,7.2],"GY":[-58.9,5.1],"SR":[-55.9,4.1],"FR":[2.6,46.7],"EC":[-78.2,-1.3],"PR":[-66.5,18.2],"JM":[-77.3,18.1],"CU":[-78.0,21.3],"ZW":[29.9,-18.9],"BW":[24.2,-22.1],"NA":[17.1,-20.6],"SN":[-14.8,15.1],"ML":[-2.0,18.7],"MR":[-9.7,19.6],"BJ":[2.4,10.3],"NE":[9.5,17.4],"NG":[7.5,9.4],"CM":[12.5,4.6],"TG":[1.1,8.8],"GH":[-1.0,7.7],"CI":[-5.6,7.5],"GN":[-10.0,10.6],"GW":[-14.5,12.2],"LR":[-9.5,6.4],"SL":[-11.8,8.6],"BF":[-1.4,12.7],"CF":[20.9,7.0],"CG":[15.9,0.1],"GA":[11.8,-0.4],"GQ":[9.0,2.3],"ZM":[26.4,-14.7],"MW":[33.6,-13.4],"MZ":[37.8,-13.9],"SZ":[31.5,-26.5],"AO":[18.0,-12.2],"BI":[29.9,-3.3],"IL":[34.8,30.9],"LB":[36.0,34.1],"MG":[46.7,-18.6],"PS":[35.3,32.0],"GM":[-15.0,13.6],"TN":[9.0,33.7],"DZ":[2.8,27.4],"JO":[36.4,30.8],"AE":[54.5,23.5],"QA":[51.1,25.2],"KW":[47.3,29.4],"IQ":[43.3,33.1],"OM":[57.3,22.1],"VU":[166.9,-15.4],"KH":[104.5,12.6],"TH":[101.1,15.5],"LA":[102.5,19.4],"MM":[95.8,21.6],"VN":[105.4,21.7],"KP":[126.4,39.9],"KR":[128.1,36.4],"MN":[104.2,46.0],"IN":[79.4,22.7],"BD":[89.7,24.2],"BT":[90.0,27.5],"NP":[83.6,28.3],"PK":[68.5,29.3],"AF":[66.5,34.2],"TJ":[72.6,38.2],"KG":[74.5,41.7],"TM":[58.7,39.9],"IR":[54.9,32.2],"SY":[38.3,35.0],"AM":[44.8,40.5],"SE":[19.0,65.9],"BY":[28.4,53.8],"UA":[32.1,49.7],"PL":[19.5,52.0],"AT":[14.1,47.5],"HU":[19.4,47.1],"MD":[28.5,47.4],"RO":[25.0,45.7],"LT":[24.1,55.1],"LV":[25.5,57.1],"EE":[25.9,58.7],"DE":[9.7,51.0],"BG":[25.2,42.5],"GR":[21.7,39.5],"TR":[34.5,39.3],"AL":[20.1,40.7],"HR":[16.4,45.8],"CH":[7.5,46.7],"LU":[6.1,49.7],"BE":[4.8,50.8],"NL":[5.6,52.4],"PT":[-8.3,39.6],"ES":[-3.5,40.1],"IE":[-7.8,53.1],"NC":[165.1,-21.1],"SB":[159.2,-8.0],"NZ":[172.8,-39.8],"AU":[134.0,-24.1],"LK":[80.7,7.6],"CN":[106.3,32.5],"TW":[120.9,23.7],"IT":[11.1,44.7],"DK":[9.0,56.0],"GB":[-2.1,54.4],"IS":[-18.7,64.8],"AZ":[47.2,40.4],"GE":[43.7,41.9],"PH":[122.5,11.2],"MY":[113.8,2.5],"BN":[114.6,4.4],"SI":[14.9,46.1],"FI":[27.3,63.3],"SK":[19.0,48.7],"CZ":[15.4,49.9],"ER":[38.3,15.8],"JP":[138.4,36.1],"PY":[-60.1,-21.7],"YE":[45.9,15.3],"SA":[44.7,23.8],"AQ":[35.9,-79.8],"CY":[33.1,34.9],"MA":[-7.2,31.7],"EG":[29.4,26.2],"LY":[18.0,26.6],"ET":[39.1,8.0],"DJ":[42.5,12.0],"UG":[32.9,2.0],"RW":[30.1,-1.9],"BA":[18.1,44.1],"MK":[21.6,41.6],"RS":[20.8,44.2],"ME":[19.1,42.8],"XK":[20.9,42.6],"TT":[-60.9,11.0],"SS":[30.4,7.2]};
+    const node = (tag, cls, text) => {
+        const el = document.createElement(tag);
+        el.className = cls;
+        if (text) el.textContent = text;
+        return el;
+    };
+    let loading;
+    function probes() {
         if (window.__probes) return Promise.resolve(window.__probes);
-        return new Promise((resolve, reject) => {
-            const s = document.createElement('script');
-            s.src = '/js/probes.js?v=' + VERSION;
-            s.onload = () => resolve(window.__probes);
-            s.onerror = () => reject(new Error('probes failed to load'));
-            document.head.appendChild(s);
-        });
-    }
-
-    function el(tag, cls, text) {
-        const n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text != null) n.textContent = text;
-        return n;
-    }
-
-    function svg(tag, attrs, parent) {
-        const n = document.createElementNS(SVGNS, tag);
-        for (const k in attrs) n.setAttribute(k, attrs[k]);
-        if (parent) parent.appendChild(n);
-        return n;
-    }
-
-    // ---- the map: graticule, crosshair, radar sweep, pin ----
-    function buildMap() {
-        const root = svg('svg', { class: 'vt-map', viewBox: '0 0 360 180', 'aria-hidden': 'true' });
-        const grid = svg('g', { class: 'vt-grid' }, root);
-        for (let lon = -150; lon <= 150; lon += 30) svg('line', { x1: lon + 180, y1: 0, x2: lon + 180, y2: 180 }, grid);
-        for (let lat = -60; lat <= 60; lat += 30) {
-            svg('line', { x1: 0, y1: 90 - lat, x2: 360, y2: 90 - lat, class: lat === 0 ? 'vt-grid-eq' : '' }, grid);
-        }
-        const cross = svg('g', { class: 'vt-crosshair' }, root);
-        cross.style.transform = 'translate(180px, 90px)';
-        svg('line', { class: 'vt-hair', x1: -360, y1: 0, x2: 360, y2: 0 }, cross);
-        svg('line', { class: 'vt-hair', x1: 0, y1: -180, x2: 0, y2: 180 }, cross);
-        svg('circle', { class: 'vt-ring', r: 14 }, cross);
-        svg('circle', { class: 'vt-ring', r: 30 }, cross);
-        const sweep = svg('g', {}, cross);
-        const R = 30, a = -50 * Math.PI / 180;
-        svg('path', { class: 'vt-wedge', d: `M0 0 L${R} 0 A${R} ${R} 0 0 0 ${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)} Z` }, sweep);
-        svg('line', { class: 'vt-edge', x1: 0, y1: 0, x2: R, y2: 0 }, sweep);
-        if (!reduced.matches) {
-            svg('animateTransform', { attributeName: 'transform', type: 'rotate', from: '0 0 0', to: '360 0 0', dur: '2.6s', repeatCount: 'indefinite' }, sweep);
-        }
-        svg('circle', { class: 'vt-pulse', r: 2.5 }, cross);
-        const pin = svg('circle', { class: 'vt-pin', r: 2.2 }, cross);
-        pin.style.display = 'none';
-        return {
-            root,
-            point: null,
-            place(lat, lon) {
-                const x = Math.max(4, Math.min(356, lon + 180));
-                const y = Math.max(4, Math.min(176, 90 - lat));
-                this.point = { x, y };
-                cross.style.transform = `translate(${x}px, ${y}px)`;
-                pin.style.display = '';
-            }
-        };
-    }
-
-    // ---- small formatting helpers ----
-    const coords = (lat, lon) => `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
-    const settle = (p) => p.then((v) => v, () => null);
-
-    function build() {
-        const panel = el('div', 'vt');
-        panel.setAttribute('aria-hidden', 'true');
-        panel.dataset.state = 'running';
-        const head = el('div', 'vt-head');
-        const title = el('span');
-        title.append(el('b', null, 'trace'), document.createTextNode(' · this visit'));
-        const status = el('span', 'vt-status', 'acquiring');
-        head.append(title, status);
-        const map = buildMap();
-        const body = el('div', 'vt-body');
-        const callout = svg('svg', { class: 'vt-callout', 'aria-hidden': 'true' });
-        panel.append(head, map.root, body, callout);
-
-        const ctrl = el('button', 'vt-ctrl');
-        ctrl.type = 'button';
-        const more = el('a', 'vt-ctrl vt-more');
-        more.href = '/security/';
-        more.textContent = 'full check ›';
-        more.setAttribute('aria-label', 'Open the full privacy self-check');
-        return { panel, status, map, body, callout, ctrl, more, tagged: [] };
-    }
-
-    function drawCallout(ui) {
-        const c = ui.callout;
-        while (c.firstChild) c.removeChild(c.firstChild);
-        if (!ui.map.point || !ui.tagged.length) return;
-        const box = ui.panel.getBoundingClientRect();
-        const m = ui.map.root.getBoundingClientRect();
-        if (!box.width || !m.width) return;
-        const px = m.left - box.left + (ui.map.point.x / 360) * m.width;
-        const py = m.top - box.top + (ui.map.point.y / 180) * m.height;
-        const rail = box.width - 5;
-        const mapBottom = m.bottom - box.top + 5;
-        const d = Math.max(0, Math.min(rail - px, mapBottom - py));
-        const rows = ui.tagged.map((row) => {
-            const r = row.getBoundingClientRect();
-            return r.top - box.top + r.height / 2;
-        });
-        const last = Math.max.apply(null, rows);
-        const pts = [[px, py], [px + d, py + d], [rail, py + d], [rail, last]];
-        const main = svg('polyline', { points: pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ') }, c);
-        rows.forEach((y) => {
-            svg('polyline', { points: `${rail},${y.toFixed(1)} ${rail - 9},${y.toFixed(1)}` }, c);
-            svg('rect', { x: rail - 11, y: (y - 1.5).toFixed(1), width: 3, height: 3 }, c);
-        });
-        if (!ui.calloutDrawn && !reduced.matches) {
-            const len = main.getTotalLength ? main.getTotalLength() : 0;
-            if (len) {
-                main.style.strokeDasharray = len;
-                main.style.strokeDashoffset = len;
-                main.getBoundingClientRect();
-                requestAnimationFrame(() => { main.style.strokeDashoffset = '0'; });
-            }
-        }
-        ui.calloutDrawn = true;
-    }
-
-    // ---- typing ----
-    function makeRun(signal) {
-        return { signal, fast: reduced.matches || played };
-    }
-
-    function frame() {
-        return new Promise((r) => requestAnimationFrame(r));
-    }
-
-    function render(line, key, value) {
-        line.textContent = '';
-        if (key) line.append(el('span', 'k', key.padEnd(KEY_W)));
-        line.append(document.createTextNode(value));
-    }
-
-    async function print(ui, run, key, value, cls) {
-        if (run.signal.aborted) throw new DOMException('aborted', 'AbortError');
-        const line = el('div', 'vt-line' + (cls ? ' ' + cls : ''));
-        ui.body.appendChild(line);
-        const full = (key ? key.padEnd(KEY_W) : '') + value;
-        if (!run.fast) {
-            line.classList.add('vt-caret');
-            for (let i = 0; i < full.length; i += 3) {
-                if (run.signal.aborted) throw new DOMException('aborted', 'AbortError');
-                if (run.fast) break;
-                line.textContent = full.slice(0, i + 3);
-                await frame();
-            }
-            line.classList.remove('vt-caret');
-        }
-        render(line, key, value);
-        return line;
-    }
-
-    async function wait(run, promise, label, ui) {
-        // Show a "resolving" line while a probe is still out, then remove it.
-        let pending = null;
-        let done = false;
-        promise.then(() => { done = true; }, () => { done = true; });
-        await frame();
-        if (!done) pending = await print(ui, run, null, '  ' + label, 'dim vt-caret');
-        const value = await settle(promise);
-        if (pending) pending.remove();
-        return value;
-    }
-
-    async function trace(ui, run, P) {
-        await print(ui, run, null, '> trace --visitor', 'note');
-
-        const ip = await wait(run, P.ip.catch((e) => { P.ipError = e; throw e; }), 'resolving public address…', ui);
-        if (ip) {
-            ui.tagged.push(await print(ui, run, 'ip', ip.ip));
-            const place = [ip.city, ip.region, ip.countryCode || ip.country].filter(Boolean).join(', ');
-            ui.tagged.push(await print(ui, run, 'loc', (place || 'unknown') + ' (approx)'));
-            if (ip.lat != null && ip.lon != null) {
-                ui.map.place(ip.lat, ip.lon);
-                ui.panel.dataset.located = '';
-                ui.tagged.push(await print(ui, run, 'coords', coords(ip.lat, ip.lon)));
-            }
-            if (ip.isp || ip.asn) ui.tagged.push(await print(ui, run, 'isp', [ip.isp, ip.asn].filter(Boolean).join(' · ')));
-            drawCallout(ui);
-        } else {
-            const why = P.ipError && P.ipError.message === 'csp' ? 'blocked by site policy' : 'lookup failed, offline or blocked';
-            await print(ui, run, 'ip', why, 'warn');
-        }
-
-        const b = await settle(P.basics);
-        if (b) {
-            await print(ui, run, 'client', `${b.browser} · ${b.os}`);
-            await print(ui, run, 'screen', b.screen);
-            await print(ui, run, 'lang', b.languages);
-            const match = ip ? P.tzMatch(b.timezone, ip.timezone) : null;
-            const tzNote = match === true ? '  = ip' : match === false ? '  ≠ ip (vpn?)' : '';
-            await print(ui, run, 'tz', b.timezone + tzNote, match === false ? 'warn' : '');
-            await print(ui, run, 'ref', b.referrer);
-            await print(ui, run, 'dnt/gpc', `${b.dnt ? 'on' : 'off'} / ${b.gpc ? 'on' : 'off'}`);
-        }
-
-        const rtc = await wait(run, P.webrtc, 'probing webrtc…', ui);
-        if (rtc) {
-            const v = rtc.state === 'leaks' ? 'local ip ' + rtc.addresses.join(', ')
-                : rtc.state === 'masked' ? 'masked (mDNS)' : rtc.state === 'blocked' ? 'blocked' : 'unavailable';
-            await print(ui, run, 'webrtc', v, rtc.state === 'leaks' ? 'warn' : '');
-        }
-        const ad = await settle(P.adblock);
-        if (ad != null) await print(ui, run, 'blocker', ad ? 'detected' : 'none detected');
-
-        const fp = await wait(run, P.fingerprint, 'hashing canvas, audio, webgl, fonts…', ui);
-        if (fp) {
-            await print(ui, run, 'fp', fp.id.slice(0, 16) + '…');
-            await print(ui, run, null, `  canvas ${fp.canvas || '—'} · audio ${fp.audioHash || '—'}`, 'dim');
-            if (fp.gpu) await print(ui, run, null, '  gpu ' + fp.gpu, 'dim');
-            const hw = [fp.fonts != null ? fp.fonts + ' fonts' : '', fp.cores ? fp.cores + ' cores' : '', fp.memory ? fp.memory + 'GB' : '']
-                .filter(Boolean).join(' · ');
-            if (hw) await print(ui, run, null, '  ' + hw, 'dim');
-        } else {
-            await print(ui, run, 'fp', 'not computed', 'dim');
-        }
-
-        await print(ui, run, null, '─'.repeat(24), 'dim');
-        await print(ui, run, null, 'this is what any site can see.', 'note');
-        await print(ui, run, null, 'computed here · nothing saved', 'dim');
-        await print(ui, run, null, 'one lookup: ipwho.is', 'dim');
-        drawCallout(ui);
-        return !!ip;
-    }
-
-    function mount(signal) {
-        const ui = build();
-        let running = false;
-        let run = null;
-        let collapsed = false;   // closed by itself after finishing in card mode
-        let closeTimer = 0;
-        let fadeTimer = 0;
-
-        function setCtrl() {
-            if (hiddenByUser || collapsed) {
-                ui.ctrl.textContent = 'show trace';
-                ui.ctrl.setAttribute('aria-label', 'Show the visitor trace');
-            } else if (running) {
-                ui.ctrl.textContent = 'skip ›';
-                ui.ctrl.setAttribute('aria-label', 'Skip the visitor trace animation');
-            } else {
-                ui.ctrl.textContent = 'hide trace';
-                ui.ctrl.setAttribute('aria-label', 'Hide the visitor trace');
-            }
-        }
-
-        async function start() {
-            if (running || signal.aborted) return;
-            running = true;
-            ui.panel.hidden = false;
-            ui.panel.dataset.state = 'running';
-            ui.status.textContent = 'acquiring';
-            ui.body.textContent = '';
-            ui.tagged = [];
-            ui.calloutDrawn = false;
-            setCtrl();
-            run = makeRun(signal);
-            let located = false;
-            try {
-                const probes = await loadProbes();
-                const P = {
-                    ip: probes.ipLookup(),
-                    basics: probes.basics(),
-                    webrtc: probes.webrtc(),
-                    adblock: probes.adblock(),
-                    fingerprint: probes.withTimeout(probes.fingerprint(), 8000),
-                    tzMatch: probes.tzMatch
-                };
-                // Keep unhandled rejections quiet; each step reports its own failure.
-                [P.ip, P.basics, P.webrtc, P.adblock, P.fingerprint].forEach((p) => p.catch(() => {}));
-                located = await trace(ui, run, P);
-                played = true;
-            } catch (e) {
-                if (e && e.name === 'AbortError') return;
-                await print(ui, { signal, fast: true }, null, 'trace stopped: ' + (e && e.message ? e.message : 'error'), 'warn').catch(() => {});
-            } finally {
-                running = false;
-            }
-            if (signal.aborted) return;
-            ui.panel.dataset.state = located ? 'done' : 'failed';
-            ui.status.textContent = located ? 'complete' : 'partial';
-            setCtrl();
-            if (overlay.matches) scheduleClose(reduced.matches ? 8000 : 6000);
-        }
-
-        function scheduleClose(ms) {
-            clearTimeout(closeTimer);
-            closeTimer = setTimeout(() => {
-                if (signal.aborted || hiddenByUser || !overlay.matches) return;
-                ui.panel.dataset.state = 'closing';
-                fadeTimer = setTimeout(() => {
-                    if (signal.aborted || ui.panel.dataset.state !== 'closing') return;
-                    ui.panel.hidden = true;
-                    collapsed = true;
-                    setCtrl();
-                }, reduced.matches ? 0 : 1200);
-            }, ms);
-        }
-
-        ui.ctrl.addEventListener('click', () => {
-            clearTimeout(closeTimer);
-            clearTimeout(fadeTimer);
-            if (hiddenByUser || collapsed) {
-                hiddenByUser = false;
-                collapsed = false;
-                if (ui.body.childNodes.length) {
-                    ui.panel.hidden = false;
-                    ui.panel.dataset.state = 'done';
-                    setCtrl();
-                    requestAnimationFrame(() => drawCallout(ui));
-                } else start();
-            } else if (running) {
-                if (run) run.fast = true;
-            } else {
-                hiddenByUser = true;
-                ui.panel.hidden = true;
-                setCtrl();
-            }
-        }, { signal });
-
-        // Crossing the card breakpoint after the trace has finished: a card
-        // closes itself; going back to the gutter brings a closed card back.
-        overlay.addEventListener('change', () => {
-            if (signal.aborted || running || hiddenByUser || !ui.body.childNodes.length) return;
-            if (overlay.matches) {
-                if (!collapsed && !ui.panel.hidden) scheduleClose(reduced.matches ? 8000 : 6000);
-            } else {
-                clearTimeout(closeTimer);
-                clearTimeout(fadeTimer);
-                collapsed = false;
-                ui.panel.hidden = false;
-                ui.panel.dataset.state = 'done';
-                setCtrl();
-                requestAnimationFrame(() => drawCallout(ui));
-            }
-        }, { signal });
-
-        let raf = 0;
-        window.addEventListener('resize', () => {
-            cancelAnimationFrame(raf);
-            raf = requestAnimationFrame(() => { if (!ui.panel.hidden) drawCallout(ui); });
-        }, { signal });
-
-        signal.addEventListener('abort', () => {
-            cancelAnimationFrame(raf);
-            clearTimeout(closeTimer);
-            clearTimeout(fadeTimer);
-            ui.panel.remove();
-            ui.ctrl.remove();
-            ui.more.remove();
-        });
-
-        loadCss().then(() => {
-            if (signal.aborted) return;
-            ui.panel.hidden = hiddenByUser;
-            document.body.append(ui.panel, ui.ctrl, ui.more);
-            setCtrl();
-            if (hiddenByUser) return;
-            // Let the hero settle first; the trace is the second thing to happen.
-            const go = () => { if (!signal.aborted) start(); };
-            if (played || reduced.matches) go();
-            else if ('requestIdleCallback' in window) requestIdleCallback(() => setTimeout(go, 600), { timeout: 2000 });
-            else setTimeout(go, 1200);
-        });
+        return loading ||= new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = '/js/probes.js?v=6';
+            script.onload = () => window.__probes ? resolve(window.__probes) : reject(new Error());
+            script.onerror = reject;
+            document.head.append(script);
+        }).catch(e => { loading = null; throw e; });
     }
 
     pages.trace = function (signal) {
-        if (wide.matches) { mount(signal); return; }
-        // Loaded narrow: mount once the window is widened past the breakpoint.
-        const onWide = () => {
-            if (!wide.matches || signal.aborted) return;
-            wide.removeEventListener('change', onWide);
-            mount(signal);
-        };
-        wide.addEventListener('change', onWide, { signal });
+        const wrap = node('aside', 'vt');
+        wrap.setAttribute('aria-label', 'Visitor network and device check');
+        wrap.setAttribute('data-clarity-mask', 'true');
+        const toggle = node('button', 'vt-toggle');
+        toggle.type = 'button';
+        const title = node('span', 'vt-title', 'Trace');
+        const mode = node('span', 'vt-mode', 'Preview');
+        const map = node('span', 'vt-map');
+        map.setAttribute('aria-hidden', 'true');
+        const point = node('span', 'vt-point');
+        point.hidden = true;
+        map.append(point);
+        const location = node('span', 'vt-place', 'Network check');
+        const edge = node('span', 'vt-edge');
+        toggle.append(title, mode, map, location, edge);
+        const detail = node('div', 'vt-detail');
+        detail.id = 'vt-detail';
+        toggle.setAttribute('aria-controls', detail.id);
+        const lines = node('dl', 'vt-lines');
+        const note = node('p', 'vt-note', 'Local readout · no GPS');
+        const more = node('a', 'vt-more', 'Full privacy check ↗');
+        more.href = '/security/';
+        more.setAttribute('data-no-route', ''); // Load the dedicated range-check CSP.
+        const retry = node('button', 'vt-retry', 'Retry');
+        retry.hidden = true;
+        retry.type = 'button';
+        detail.append(lines, note, more, retry);
+        wrap.append(toggle, detail);
+
+        let address;
+        let pinned = false, hover = false, dismissed = false, started = false;
+        const rows = new Map();
+        function row(key, value) {
+            if (!value || signal.aborted) return;
+            if (!rows.has(key)) {
+                const dd = node('dd', '');
+                lines.append(node('dt', '', key), dd);
+                rows.set(key, dd);
+            }
+            const cell = rows.get(key);
+            cell.textContent = value;
+            cell.title = value;
+        }
+        async function inspect() {
+            if (started || signal.aborted) return;
+            started = true;
+            let p;
+            try {
+                p = await probes();
+                if (signal.aborted) return;
+                const results = await Promise.allSettled([
+                    p.basics(), p.withTimeout(p.webrtc(), 3000), p.adblock(), p.withTimeout(p.fingerprint(), 8000)
+                ]);
+                const [b, rtc, ad, fp] = results.map(r => r.value);
+                if (b) {
+                    row('Client', b.browser + ' · ' + b.os);
+                    row('Display', b.screen);
+                    row('Language', b.languages);
+                    row('Time zone', b.timezone);
+                    row('Referrer', b.referrer);
+                    row('DNT / GPC', [b.dnt, b.gpc].map(v => v ? 'on' : 'off').join(' / '));
+                }
+                row('WebRTC', rtc?.state === 'masked' ? 'masked (mDNS)' :
+                    rtc?.state === 'leaks' ? 'local address visible' : rtc?.state || 'unavailable');
+                row('Filter', ad == null ? 'unavailable' : ad ? 'detected' : 'not detected');
+                row('Fingerprint', fp ? fp.id.slice(0, 16) + '…' : 'unavailable');
+                if (fp) {
+                    row('Canvas', fp.canvas || 'unavailable');
+                    row('Audio', fp.audioHash || 'unavailable');
+                    row('GPU', fp.gpu);
+                    row('Hardware', [fp.fonts != null && fp.fonts + ' fonts', fp.cores && fp.cores + ' cores',
+                        fp.memory && fp.memory + ' GB'].filter(Boolean).join(' · '));
+                }
+            } catch { started = false; retry.hidden = false; }
+        }
+        async function network() {
+            retry.hidden = true;
+            try {
+                const p = await probes();
+                if (signal.aborted) return;
+                const ip = await p.ipLookup();
+                if (signal.aborted) return;
+                location.textContent = ip.city || ip.region || ip.country || 'Unknown region';
+                edge.textContent = ip.edge || '';
+                const marker = ip.coordinates || centers[ip.countryCode];
+                if (marker) {
+                    const [lon, lat] = marker;
+                    point.style.left = (lon + 180) / 3.6 + '%';
+                    point.style.top = (90 - lat) / 1.8 + '%';
+                    point.hidden = false;
+                }
+                address = ip.ip;
+                row('IP', pinned ? address : 'Pin to reveal');
+                row('Location', [ip.city, ip.region, ip.country].filter(Boolean).join(', '));
+                row('Network', ip.asn);
+                if (ip.coordinates) row('Estimate', ip.coordinates.slice().reverse().map(n => n.toFixed(1) + '°').join(', '));
+                row('Edge', ip.edge);
+                row('Transport', [ip.tls, ip.protocol].filter(Boolean).join(' · '));
+                row('WARP', ip.warp);
+                note.textContent = (ip.coordinates ? 'Approximate IP location' : 'Country map') +
+                    ' · edge is the data center. No GPS. Device checks stay in this tab.';
+            } catch {
+                location.textContent = 'Network unavailable';
+                retry.hidden = false;
+            }
+        }
+
+        function sync() {
+            const open = pinned || (hover && !dismissed);
+            wrap.classList.toggle('is-open', open);
+            wrap.classList.toggle('is-pinned', pinned);
+            detail.hidden = !open;
+            mode.textContent = pinned ? 'Unpin ×' : open ? 'Pin +' : 'This visit';
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-pressed', String(pinned));
+            if (address) row('IP', pinned ? address : 'Pin to reveal');
+            if (open) inspect();
+        }
+        const on = (target, type, fn) => target.addEventListener(type, fn, { signal });
+        on(wrap, 'pointerenter', e => {
+            if (e.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) { hover = true; sync(); }
+        });
+        on(wrap, 'pointerleave', () => { hover = dismissed = false; sync(); });
+        on(toggle, 'click', () => { pinned = !pinned; dismissed = !pinned; sync(); });
+        on(retry, 'click', () => { network(); inspect(); });
+        on(document, 'keydown', e => {
+            if (e.key !== 'Escape' || detail.hidden) return;
+            if (wrap.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+            pinned = false; dismissed = true; sync();
+        });
+        signal.addEventListener('abort', () => wrap.remove(), { once: true });
+        sync();
+        document.body.append(wrap);
+        network();
     };
 })();
