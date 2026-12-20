@@ -6,8 +6,8 @@
         <meta name="robots" content="noindex,nofollow" />
         <meta name="theme-color" content="#111321" />
         <title>After Hours Arcade · Joe Mattiello</title>
-        <link rel="stylesheet" href="arcade.css?v=2" />
-        <script type="module" src="arcade.js?v=2"></script>
+        <link rel="stylesheet" href="arcade.css?v=3" />
+        <script type="module" src="arcade.js?v=3"></script>
     </head>
     <body>
         <header>
@@ -23,6 +23,7 @@
                 </div>
                 <div class="screen" id="screen">
                     <canvas width="240" height="224" aria-label="Game display"></canvas>
+                    <div id="notice" role="alert"></div>
                     <button id="play">▶ Play</button>
                 </div>
                 <div class="transport">
@@ -49,6 +50,14 @@
                 <div class="eyebrow">Libretro &nbsp;/&nbsp; Homebrew collection</div>
                 <h1>Arcade<span>.</span></h1>
                 <div id="shelf" aria-label="Choose a cartridge"></div>
+                <input type="file" id="file" hidden accept=".j64,.rom,.jag,.cof,.nes,.gb,.gbc" />
+                <button id="insert" aria-describedby="formats">
+                    <span aria-hidden="true">＋</span> Load your own cartridge
+                </button>
+                <div id="formats">
+                    Drop one file anywhere · Runs locally<br />J64 / ROM / JAG / COF / NES / GB / GBC · 8
+                    MiB max
+                </div>
                 <p id="guide"></p>
                 <div class="keys">
                     Arrows · Move &nbsp; Z / X · B / A<br />Enter · Start &nbsp; Shift · Select &nbsp; P
@@ -78,6 +87,8 @@
                         · Artemio Urbina, BitJag and Joe Mattiello ·
                         <a href="source/240p.tar.gz">v1.3.1 source</a> ·
                         <a href="source/GPL-2.txt">GPL v2</a><br />
+                        <a href="https://github.com/toarnold/jag2048">2048</a> · toarnold, based on
+                        Gabriele Cirulli’s game · <a href="roms/jag2048.txt">MIT</a><br />
                         Waves and Jag Ball by
                         <a href="https://github.com/42Bastian/JaguarDemos">42Bastian</a> ·
                         <a href="roms/JaguarDemos.txt">public domain notice</a>

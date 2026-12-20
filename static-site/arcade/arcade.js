@@ -48,6 +48,13 @@ const games = [
         'ball.j64',
         'Press up or down, then A, B or C to change the rotation of the sphere. Option resets the demo. Keyboard 0 stops rotation.',
     ],
+    [
+        '2048',
+        '2048',
+        'Atari Jaguar',
+        'jag2048.jag',
+        'Press A to start. Slide matching tiles together with the D-pad to reach 2048. Reset starts over.',
+    ],
 ];
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
@@ -261,7 +268,7 @@ function controls() {
     } catch {}
 }
 function choose(game) {
-    if (busy) return;
+    $('notice').textContent = '';
     selected = game;
     core = null;
     pause(true);
@@ -277,6 +284,7 @@ function choose(game) {
         : defaultKeys;
     for (const [i, b] of [...shelf.children].entries())
         b.setAttribute('aria-pressed', String(game === games[i]));
+    if (game[3] instanceof File) return;
     const preview = new Image();
     preview.onload = () => {
         if (selected !== game || core) return;
@@ -308,56 +316,136 @@ for (const [i, game] of games.entries()) {
     };
     shelf.append(b);
 }
-async function start() {
-    if (busy) return;
-    if (core) {
-        pause(false);
-        return;
+// Keep extensions, core imports and save keys independent of the local filename.
+async function readLocal(file) {
+    const ext = /\.(j64|rom|jag|cof|nes|gbc?)$/i.exec(file.name)?.[1].toLowerCase();
+    if (!ext) throw Error('Choose an uncompressed Jaguar, NES or Game Boy file.');
+    if (!file.size || file.size > 8 * 1024 * 1024) throw Error('Choose a nonempty file up to 8 MiB.');
+    const data = new Uint8Array(await file.arrayBuffer());
+    const view = new DataView(data.buffer);
+    const invalid = () => {
+        throw Error('Invalid cartridge header or size.');
+    };
+    if (data.length < 64) invalid();
+    let label = 'Atari Jaguar';
+    if (ext === 'nes') {
+        label = 'NES';
+        const minSize = 16 + (data[6] & 4 ? 512 : 0) + data[4] * 16384 + data[5] * 8192;
+        if (view.getUint32(0) !== 0x4e45531a || !data[4] || minSize > data.length) invalid();
+    } else if (ext === 'gb' || ext === 'gbc') {
+        if (data.length < 32768 || data.length % 16384) invalid();
+        let check = 0;
+        for (let i = 0x134; i <= 0x14c; i++) check = (check - data[i] - 1) & 255;
+        if (check !== data[0x14d]) invalid();
+        label = data[0x143] & 128 ? 'Game Boy Color' : 'Game Boy';
+    } else if (ext === 'cof' || ext === 'jag') {
+        if (![0x0150, 0x601a, 0x601b].includes(view.getUint16(0))) invalid();
+    } else {
+        if (data.length < 8192 || data.length > 6 * 1024 * 1024) invalid();
+        const entry = view.getUint32(0x404);
+        if (entry < 0x800000 || entry >= 0x800000 + data.length || entry % 2) invalid();
     }
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+    const key = 'local-' + Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('');
+    return { game: [key, file.name, label, file, 'Local · ' + label + ' / ' + file.name], data };
+}
+async function boot(file) {
+    if (busy) return;
     busy = true;
-    $('play').disabled = true;
-    for (const b of shelf.children) b.disabled = true;
+    $('notice').textContent = '';
+    for (const b of [$('play'), $('insert'), $('reset'), ...shelf.children]) b.disabled = true;
     status('Loading');
     try {
-        const system = jaguar() ? 'j64' : selected[3].split('.')[1];
+        const local = file ? await readLocal(file) : null;
+        const game = local?.game ?? selected;
+        const system = game[2] === 'Atari Jaguar' ? 'j64' : game[2] === 'NES' ? 'nes' : 'gb';
         let wasm = false;
         try {
             await WebAssembly.compile(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0));
             wasm = true;
         } catch {}
-        if (!wasm && jaguar()) {
+        if (!wasm && system === 'j64') {
             status('Needs WASM');
+            if (file) throw Error('Jaguar requires WebAssembly.');
             return;
         }
-        const [m, res] = await Promise.all([
+        const [m, data] = await Promise.all([
             import('./cores/' + system + (wasm ? '' : '-compat') + '.js').then((mod) => mod.default()),
-            fetch('./roms/' + selected[3]),
+            local
+                ? local.data
+                : fetch('./roms/' + game[3]).then(async (res) => {
+                      if (!res.ok) throw Error('Cartridge missing');
+                      return new Uint8Array(await res.arrayBuffer());
+                  }),
         ]);
-        if (!res.ok) throw Error('Cartridge missing');
-        const data = new Uint8Array(await res.arrayBuffer()),
-            addr = m._malloc(data.length);
+        const addr = m._malloc(data.length);
+        if (!addr) throw Error('Insufficient memory');
         m.HEAPU8.set(data, addr);
         if (!m._boot(addr, data.length)) throw Error('Core rejected cartridge');
-        slot = m._malloc(m._capacity());
+        const nextSlot = m._malloc(m._capacity());
+        if (!nextSlot) throw Error('Insufficient memory');
+        // Commit the switch only after the new core accepts the cartridge.
+        if (local) {
+            choose(game);
+            history.replaceState(null, '', location.pathname + location.search);
+            $('screen').scrollIntoView({ block: 'nearest' });
+        }
+        slot = nextSlot;
         core = m;
         $('core').textContent = coreName() + (wasm ? ' / WASM' : ' / JS');
         controls();
         pause(document.hidden);
     } catch (error) {
-        console.error(error);
-        status('Retry play');
+        if (file) {
+            $('notice').textContent = error.message || 'Unable to load cartridge.';
+            status(core ? (paused ? 'Paused' : 'Playing') : 'Standby');
+            $('screen').scrollIntoView({ block: 'nearest' });
+        } else {
+            console.error(error);
+            status('Retry play');
+        }
     } finally {
         busy = false;
-        $('play').disabled = false;
+        $('play').disabled = $('insert').disabled = false;
+        $('reset').disabled = !core;
         for (const b of shelf.children) b.disabled = false;
     }
 }
+function start() {
+    if (busy) return;
+    if (core) pause(false);
+    else boot();
+}
 $('play').onclick = start;
 $('pause').onclick = () => pause(!paused);
-$('reset').onclick = () => {
-    choose(selected);
-    start();
+$('reset').onclick = () => boot(selected[3] instanceof File ? selected[3] : null);
+$('insert').onclick = () => $('file').click();
+$('file').onchange = (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (file) boot(file);
 };
+window.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
+    document.body.classList.toggle('dropping', !busy);
+});
+window.addEventListener('dragleave', (e) => {
+    if (!e.relatedTarget) document.body.classList.remove('dropping');
+});
+window.addEventListener('drop', (e) => {
+    document.body.classList.remove('dropping');
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    if (busy) return;
+    const files = e.dataTransfer.files;
+    if (files.length === 1) boot(files[0]);
+    else {
+        $('notice').textContent = 'Drop one cartridge at a time.';
+        $('screen').scrollIntoView({ block: 'nearest' });
+    }
+});
 $('save').onclick = async () => {
     const active = core;
     try {
