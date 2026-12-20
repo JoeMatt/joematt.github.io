@@ -278,12 +278,14 @@ h1 {
 }
 #shelf {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
 }
 #shelf button {
     display: flex;
-    gap: 14px;
+    gap: 9px;
     align-items: center;
+    min-width: 0;
     text-align: left;
     padding: 6px 10px;
     background: #1a1c2a;
@@ -298,26 +300,17 @@ h1 {
 }
 #shelf strong {
     font:
-        700 21px Arial,
+        700 17px Arial,
         sans-serif;
     display: block;
 }
 #shelf small {
     color: #b7b9cc;
 }
-#shelf button:after {
-    content: attr(data-n);
-    margin-left: auto;
-    color: #858899;
-}
 #shelf button[aria-pressed='true'] {
     border-color: #ff7654;
     background: #2d2025;
     color: #ff8462;
-}
-#shelf button[aria-pressed='true']:after {
-    content: '◀';
-    color: inherit;
 }
 #guide {
     font: 16px/1.5 system-ui;
@@ -422,9 +415,7 @@ body.big .cabinet {
     #shelf img {
         width: 30%;
     }
-    #shelf button:after {
-        display: none;
-    }
+
     .transport {
         margin-top: 10px;
     }
@@ -517,27 +508,51 @@ body.dropping::before {
     border: 2px dashed var(--hot);
     font-size: clamp(20px, 4vw, 48px);
 }
-.reboot {
-    margin-top: 12px;
-    padding-left: 12px;
-    border-left: 2px solid var(--hot);
-    font: 13px/1.45 system-ui;
+
+@media (min-width: 741px) and (max-width: 1000px) {
+    #shelf img {
+        width: 28%;
+    }
+    #shelf strong {
+        font-size: 14px;
+    }
+    #shelf small {
+        font-size: 10px;
+    }
+}
+.downloads {
+    margin-top: 16px;
+    padding: 12px 0;
+    border-block: 1px solid var(--line);
+    font: 12px/1.45 system-ui;
     color: #b9bdcc;
 }
-.reboot strong {
+.downloads strong {
     color: var(--paper);
+    font-size: 14px;
 }
-.reboot div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 16px;
+.downloads p {
+    margin: 5px 0;
 }
-.reboot a {
+.downloads div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    margin: 8px 0;
+}
+.downloads a {
+    padding: 5px 0;
     color: #ff916e;
-    padding: 9px 0;
-    font: bold 13px monospace;
-    text-underline-offset: 3px;
+    font: 14px/1.35 monospace;
+    text-decoration: none;
 }
-.reboot a:hover {
+.downloads a span {
+    display: block;
+    color: #b9bdcc;
+    font: 12px/1.5 system-ui;
+}
+.downloads a:hover b,
+.downloads a:focus-visible b {
     color: white;
+    text-decoration: underline;
 }

@@ -167,7 +167,7 @@ class SiteTerminal extends HTMLElement {
             ['whoami', 'Joe Mattiello'],
             ['projects', ...(this.config.projects || []).slice(0, 3).map(p => p.name)],
             ['resume', 'iOS / systems'],
-            ['arcade', '8 cartridges'],
+            ['arcade', '12 cartridges'],
             ['hire', '15 min intro'],
             ['help', 'click to type'],
         ];

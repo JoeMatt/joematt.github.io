@@ -6,8 +6,8 @@
         <meta name="robots" content="noindex,nofollow" />
         <meta name="theme-color" content="#111321" />
         <title>After Hours Arcade · Joe Mattiello</title>
-        <link rel="stylesheet" href="arcade.css?v=4" />
-        <script type="module" src="arcade.js?v=3"></script>
+        <link rel="stylesheet" href="arcade.css?v=5" />
+        <script type="module" src="arcade.js?v=4"></script>
     </head>
     <body>
         <header>
@@ -50,6 +50,7 @@
                 <div class="eyebrow">Libretro &nbsp;/&nbsp; Homebrew collection</div>
                 <h1>Arcade<span>.</span></h1>
                 <div id="shelf" aria-label="Choose a cartridge"></div>
+                <p id="guide" aria-live="polite"></p>
                 <input type="file" id="file" hidden accept=".j64,.rom,.jag,.cof,.nes,.gb,.gbc" />
                 <button id="insert" aria-describedby="formats">
                     <span aria-hidden="true">＋</span> Load your own cartridge
@@ -58,26 +59,49 @@
                     Drop one file anywhere · Runs locally<br />J64 / ROM / JAG / COF / NES / GB / GBC · 8
                     MiB max
                 </div>
-                <aside class="reboot" aria-label="Jaguar downloads from Reboot Games">
-                    <strong>Jaguar downloads · Reboot Games</strong>
+                <aside class="downloads" aria-label="More Jaguar games">
+                    <strong>More Jaguar games · external downloads</strong>
+                    <p>Unzip if needed, then drop the .j64 or .rom file here or use the button above.</p>
                     <div>
                         <a
                             href="https://reboot-games.com/downloads/Downfall/Downfall_rom.zip"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >↓ Downfall ZIP</a
+                            ><b>↓ Downfall</b><span>Platformer · ZIP</span></a
                         >
                         <a
                             href="https://reboot-games.com/downloads/Superfly/SFDXv1_1-ROM.zip"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >↓ Superfly DX ZIP</a
+                            ><b>↓ Superfly DX</b><span>One-button flight · ZIP</span></a
+                        >
+                        <a
+                            href="https://reboot-games.com/downloads/Degz/DEGZ_rom.zip"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            ><b>↓ Degz</b><span>Side-scrolling shooter · ZIP</span></a
+                        >
+                        <a
+                            href="https://reboot-games.com/downloads/RocksOff/rocksoff_rom.zip"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            ><b>↓ Rocks Off</b><span>Grid puzzle · ZIP</span></a
+                        >
+                        <a
+                            href="https://reboot-games.com/downloads/Beebris/BEEBRIS_rom.zip"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            ><b>↓ Beebris</b><span>Block puzzle · ZIP</span></a
+                        >
+                        <a
+                            href="https://raw.githubusercontent.com/Tolbat/Particle-man/066a5e07fae40e2400e1e87fb82c5b509a91f33f/PARTICLE-MAN.rom"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            ><b>↓ Particle-Man</b><span>Maze chase · beta · ROM</span></a
                         >
                     </div>
-                    Unzip, then drop <b>Downfall.j64</b> or <b>SFDX.rom</b> here. On a phone, use the
-                    button above.
+                    ZIPs from Reboot Games · Particle-Man by Tolbat
                 </aside>
-                <p id="guide"></p>
                 <div class="keys">
                     Arrows · Move &nbsp; Z / X · B / A<br />Enter · Start &nbsp; Shift · Select &nbsp; P
                     · Pause
@@ -108,6 +132,12 @@
                         <a href="source/GPL-2.txt">GPL v2</a><br />
                         <a href="https://github.com/toarnold/jag2048">2048</a> · toarnold, based on
                         Gabriele Cirulli’s game · <a href="roms/jag2048.txt">MIT</a><br />
+                        Ghostgrid, MAW, Wirewing and Jaguar Hero by
+                        <a
+                            href="https://github.com/HelgeSverre/jaguar/tree/7d3e913b9d5c39aa2b76205dad4265a9f94a05b1/demos"
+                            >Helge Sverre</a
+                        >
+                        · <a href="roms/jagkit.txt">MIT</a><br />
                         Waves and Jag Ball by
                         <a href="https://github.com/42Bastian/JaguarDemos">42Bastian</a> ·
                         <a href="roms/JaguarDemos.txt">public domain notice</a>
