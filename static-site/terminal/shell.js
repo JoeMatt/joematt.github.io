@@ -1,6 +1,6 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=6';
+import { commands, findCommand } from './commands.js?v=7';
 import { createKarp } from './karp.js?v=1';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -135,6 +135,7 @@ export function createShell(host, ctx) {
 
     async function run(raw) {
         const line = raw.trim();
+        panel.classList.remove('st-egg');
         echo(line);
         if (!line) return;
         history.push(line);
@@ -147,6 +148,7 @@ export function createShell(host, ctx) {
             return;
         }
         try {
+            if (cmd.hidden && cmd.name !== 'crt') panel.classList.add('st-egg');
             await cmd.run(args, t, line);
         } catch (err) {
             t.print(t.dim(`${name}: something went wrong`));
@@ -241,6 +243,7 @@ export function createShell(host, ctx) {
         if (panel.hidden) return;
         clearTimeout(idleTimer);
         t.karp.stop();
+        panel.classList.remove('st-egg');
         panel.hidden = true;
         panel.classList.remove('is-in');
         host.button && host.button.setAttribute('aria-expanded', 'false');

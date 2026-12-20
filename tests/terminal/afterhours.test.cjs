@@ -20,13 +20,16 @@ async function check(browser, width) {
         if (url.origin !== origin) return route.abort();
         requested.push(url.pathname);
         if (route.request().isNavigationRequest()) {
-            return route.fetch().then(response => route.fulfill({
-                response,
-                headers: {
-                    ...response.headers(),
-                    'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:",
-                },
-            }));
+            return route.fetch().then((response) =>
+                route.fulfill({
+                    response,
+                    headers: {
+                        ...response.headers(),
+                        'Content-Security-Policy':
+                            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:",
+                    },
+                }),
+            );
         }
         return route.continue();
     });
@@ -52,6 +55,24 @@ async function check(browser, width) {
     await page.locator('.ah-flight button').nth(2).click();
     assert.match(await page.locator('.ah-info').innerText(), /iCube/);
     const scene = (id) => page.locator('.ah-top select').selectOption(id);
+    const crt = page.getByRole('button', { name: 'CRT', exact: true });
+    assert.equal(await crt.getAttribute('aria-pressed'), 'true');
+    assert.match(
+        await page.locator('.ah').evaluate((el) => getComputedStyle(el, '::after').backgroundImage),
+        /repeating-linear-gradient/,
+    );
+    await crt.click();
+    await scene('stack');
+    assert.equal(await crt.getAttribute('aria-pressed'), 'false');
+    await crt.click();
+    await page.getByText('Start', { exact: true }).click();
+    await page.keyboard.press('Space');
+    assert.equal(await page.locator('.ah-stack strong').innerText(), '000010');
+    await page.locator('.ah-stack-keys button').last().click();
+    assert.equal(await page.locator('.ah-stack strong').innerText(), '000020');
+    await page.keyboard.press('p');
+    await page.waitForSelector('.ah-stack button:text("Resume")');
+    assert.ok(await page.locator('.ah').evaluate((el) => el.scrollWidth <= el.clientWidth));
     await scene('pi');
     await page.getByText('Delete identity').click();
     await page.getByText('Restore record').click();
@@ -80,6 +101,7 @@ async function check(browser, width) {
     };
     await exit();
     for (const [cmd, target] of [
+        ['tetris', 'stack'],
         ['karp --enterprise', 'enterprise'],
         ['zero cool', 'gibson'],
         ['sudo make me a sandwich', 'sandwich'],
@@ -93,7 +115,7 @@ async function check(browser, width) {
     await page.waitForSelector('.ah', { state: 'detached' });
     await page.waitForSelector('.st-panel', { state: 'hidden' });
     await page.waitForURL('**/#experience');
-    assert.equal(await page.locator('#drawer-experience').evaluate(el => el.open), true);
+    assert.equal(await page.locator('#drawer-experience').evaluate((el) => el.open), true);
     await page.locator('.st-pi').press('Enter');
     await page.waitForSelector('.ah-file');
     await exit();
@@ -113,12 +135,13 @@ async function check(browser, width) {
     await page.waitForSelector('.ah-arcade');
     await exit();
     // Simulate disabled hardware acceleration on the shared mobile link.
-    if (phone) await page.addInitScript(() => {
-        const get = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
-            return kind === 'webgl' ? null : get.call(this, kind, ...args);
-        };
-    });
+    if (phone)
+        await page.addInitScript(() => {
+            const get = HTMLCanvasElement.prototype.getContext;
+            HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+                return kind === 'webgl' ? null : get.call(this, kind, ...args);
+            };
+        });
     await page.goto(origin + '/?egg=gibson', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.ah-marker');
     if (!phone) await page.getByRole('button', { name: 'Pause', exact: true }).click();
@@ -126,6 +149,9 @@ async function check(browser, width) {
     assert.match(await page.locator('.ah-info').innerText(), /Storage drivers/);
     await exit();
     assert.equal(new URL(page.url()).searchParams.has('egg'), false);
+    await page.goto(origin + '/?egg=stack', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.ah-crt .ah-stack');
+    await exit();
     assert.deepEqual(errors, []);
     console.log('After hours passed', width);
     await page.close();

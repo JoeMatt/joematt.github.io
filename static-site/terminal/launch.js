@@ -10,6 +10,7 @@ const routes = [
     'encom',
     'iddqd',
     'konami',
+    'stack',
     'hollywood',
     'enterprise',
     'sandwich',
@@ -18,7 +19,7 @@ let pending;
 export function launch(name) {
     if (!routes.includes(name)) return;
     if (pending) return pending;
-    pending = import('./afterhours.js?v=1')
+    pending = import('./afterhours.js?v=2')
         .then((m) => m.show(name))
         .finally(() => {
             pending = null;
