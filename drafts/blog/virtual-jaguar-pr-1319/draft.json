@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-pr-1319",
+  "title": "Virtual Jaguar libretro: per-access bus trace and DRAM page counters",
+  "dek": "PR #1319 adds DRAM row-hit, page-miss, refresh and 68K handover counters to the bus profiler, plus a bounded per-access bus trace. 22 commits, 28 files, +3,337/−74.",
+  "date": "2026-12-18",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "pull_request",
+    "pull_request": 1319,
+    "url": "https://github.com/libretro/virtualjaguar-libretro/pull/1319"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 22,
+    "files": 28,
+    "additions": 3337,
+    "deletions": 74,
+    "merge_commit": "eb416db15c2437e945c91995cb192be4a0487bad"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 168,
+    "em_dashes": 0,
+    "sentence_stddev": 11.8
+  },
+  "generated": "2026-12-20"
+}
