@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI setup for small businesses | Joe Mattiello</title>
+<meta name="description" content="Try a customer support demo. I set up AI assistants using your documents and existing tools, test the results with your staff and teach them how to run it.">
+<link rel="canonical" href="https://joemattiello.dev/consulting/small-business/">
+<meta property="og:title" content="AI setup for small businesses | Joe Mattiello">
+<meta property="og:description" content="Try a print shop inbox and see when an AI assistant should ask a person for help.">
+<meta property="og:url" content="https://joemattiello.dev/consulting/small-business/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta property="og:type" content="website">
+<!-- shell-head -->
+<link rel="stylesheet" href="/css/shell.css?v=1">
+<link rel="stylesheet" href="/catalog/directory.css?v=2">
+<!-- /shell-head -->
+<style>
+.business { width: min(1120px, 90%); margin: auto; padding: 8rem 0 6rem; position: relative; color: #b9c2cd; }
+.business .intro { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(2rem,5vw,5rem); align-items: center; }
+.business h1, .business h2, .business h3 { color: #f2f5fa; line-height: 1.08; }
+.business h1 { font-size: clamp(2.6rem,4.65vw,4.35rem); letter-spacing: -.045em; margin: 1.2rem 0; }
+.business h1 span, .business a, .business .tag { color: var(--accent-green); }
+.business .tag, #decision { font: 600 .74rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .07em; }
+.business .pitch { font-size: 1.16rem; max-width: 37rem; }
+.business .cta, #review { display: inline-block; font: 600 1rem var(--font-body); background: var(--accent-green); color: #061810; padding: .85rem 1.15rem; border: 0; border-radius: .5rem; text-decoration: none; cursor: pointer; }
+.business .cta { margin: 1.6rem 0 .8rem; }
+.business .cta:hover, #review:enabled:hover { background: #93ffda; }
+.business :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.business .note { font-size: .91rem; color: #a7b4c4; }
+.business .byline { display: flex; align-items: center; gap: .8rem; margin-top: 2rem; }
+.business .byline img { border-radius: 50%; }
+#printshop { min-width: 0; background: linear-gradient(140deg,#17232a,#101419 55%); border: 1px solid #32444b; border-radius: 1rem; box-shadow: 0 22px 70px #0005; padding: clamp(1rem,2vw,1.65rem); }
+#printshop h2 { margin: .45rem 0; font-size: 1.6rem; }
+#printshop .choices { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0; }
+#printshop button, #order { cursor: pointer; min-height: 44px; }
+#printshop .choices button, #order { font: 500 .96rem var(--font-body); border: 1px solid #465563; color: white; background: #10141c; padding: .5rem .75rem; border-radius: .45rem; }
+#printshop button[aria-pressed=true] { color: var(--accent-green); border-color: currentColor; background: #09352d; }
+#question { color: white; margin-bottom: .8rem; font-size: 1.08rem; }
+#printshop label, #printshop .row { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; }
+#order { max-width: 100%; }
+#printshop .answer { border-top: 1px solid #33404a; margin-top: 1rem; padding-top: 1rem; }
+#decision { color: var(--accent-cyan); }
+#decision.hold { color: #ffca7a; }
+#draft { margin: .65rem 0; color: #edf4f7; }
+#printshop details { font-size: .93rem; margin: .8rem 0 1rem; }
+#printshop summary { color: var(--accent-cyan); cursor: pointer; }
+#review:disabled { opacity: .6; cursor: default; }
+#result { flex: 1 1 12rem; padding-left: .35rem; }
+.business .work { border-top: 1px solid #28333c; margin-top: 4rem; padding: 3rem 0; }
+.business .work h2 { font-size: clamp(1.9rem,3vw,2.65rem); }
+.business .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin: 2rem 0; }
+.business h3 { margin: .5rem 0; font-size: 1.24rem; }
+@media(max-width: 900px) {
+    .business { padding-top: 6rem; max-width: 640px; }
+    .business .intro, .business .steps { grid-template-columns: minmax(0,1fr); }
+    .business .byline { margin-top: 1rem; }
+}
+</style>
+<script defer src="/js/printshop.js" data-mount="printshop"></script>
+</head>
+<body>
+<!-- site-shell -->
+<div class="site-bg" id="siteBg" aria-hidden="true"><canvas id="siteCanvas"></canvas></div>
+<nav id="nav">
+    <a class="nav-logo" href="/" aria-label="joemattiello.dev home">joe<span>@</span>mattiello <span>~$</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#about">About</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://virtualjaguar.org/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="/#projects">Featured projects</a><a href="/#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://virtualjaguar.org/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
+        </div></details></li>
+        <li><a href="/#impact">Impact</a></li>
+        <li><a href="/consulting/">Hire</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/blog/">Writing</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#opensource">Open Source</a></li>
+        <li><a href="/#press">Recognition</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#beyond">Life</a></li>
+    </ul>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search <kbd>⌘K</kbd>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<!-- /site-shell -->
+<div id="page" data-page="small-business">
+<main class="business">
+    <div class="intro">
+        <header>
+            <p class="tag">AI setup for small businesses</p>
+            <h1>Answer repeat questions. <span>Keep the final say.</span></h1>
+            <p class="pitch">I help your staff turn customer emails into draft replies using your own policies and order records. They can check the source, correct a mistake or take over before anything goes out.</p>
+            <a class="cta" href="https://cal.com/joseph-mattiello/intro">Book a free 15-minute intro →</a>
+            <p class="note">Bring one recurring task. No customer data needed.</p>
+            <div class="byline">
+                <img src="/img/profile3.webp" width="46" height="46" alt="">
+                <p>Joe Mattiello · New York<br><a href="/ai/">See the AI tools I’ve built →</a></p>
+            </div>
+        </header>
+        <section id="printshop" aria-labelledby="shop-title" hidden>
+            <p class="tag">Interactive demo · Fictional inbox</p>
+            <h2 id="shop-title">Canal Street Print Shop</h2>
+            <p class="note">Pick a request, then change the order details. This simulation uses preset replies in your browser. No live AI or email.</p>
+            <div class="choices" role="group" aria-label="Customer request">
+                <button data-example>Fix a typo</button>
+                <button data-example>Pickup</button>
+                <button data-example>Rush order</button>
+            </div>
+            <blockquote id="question"></blockquote>
+            <label><span id="field"></span><select id="order"></select></label>
+            <div class="answer" aria-live="polite" aria-atomic="true">
+                <div class="row"><h3>Suggested reply</h3><span id="decision"></span></div>
+                <p id="draft"></p>
+            </div>
+            <details>
+                <summary>View policy · <span id="policy"></span></summary>
+                <p id="source"></p>
+            </details>
+            <div class="row">
+                <button id="review">Approve draft</button>
+                <p class="note" role="status" id="result"></p>
+            </div>
+        </section>
+        <noscript>Enable JavaScript to try the print shop example. A typo before printing gets a free correction. Once printing starts, a manager needs to confirm the cost.</noscript>
+    </div>
+    <section class="work">
+        <h2>What you get from a pilot</h2>
+        <div class="steps">
+            <div><p class="tag">01 / Scope</p><h3>One task worth testing</h3><p>We pick a task that eats up staff time, measure how long it takes and agree on which records the assistant can read.</p></div>
+            <div><p class="tag">02 / Build</p><h3>A working setup in your accounts</h3><p>I connect the tools you approve. We test past requests together, including cases where the assistant should stop and ask for help.</p></div>
+            <div><p class="tag">03 / Handoff</p><h3>A team that can run it</h3><p>We compare time and errors after review. I train your staff and leave a guide to update policies, check replies and turn the system off.</p></div>
+        </div>
+        <p>Need a plan first? A 90-minute working session costs $450 and includes a written plan within 48 hours. I quote implementation separately and credit the $450 if you book a larger project within 30 days.</p>
+        <a class="cta" href="mailto:mail@joemattiello.com?subject=Small%20business%20AI%20pilot&amp;body=Hi%20Joe%2C%0AOur%20team%20spends%20time%20on%20...%0AWe%20use%20...%0AA%20good%20result%20would%20be%20...">Ask Joe for a pilot quote →</a>
+        <p><a href="/consulting/">All consulting services</a> · <a href="/">Portfolio</a></p>
+    </section>
+</main>
+</div>
+<!-- site-search -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+        <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search skills, companies, projects..." autocomplete="off" spellcheck="false">
+            <span class="search-esc" id="searchClose">ESC</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> go to section</span>
+            <span><kbd>esc</kbd> close</span>
+        </div>
+    </div>
+</div>
+<!-- /site-search -->
+<!-- shell-tail -->
+<site-terminal config="/terminal.config.json"></site-terminal>
+<script type="module" src="/terminal/terminal.js?v=12"></script>
+<script defer src="/js/shell.js?v=2"></script>
+<!-- /shell-tail -->
+</body>
+</html>
