@@ -1,5 +1,5 @@
 #!/bin/sh
-# Emscripten 7.0.1, GNU make. Rebuild offline with the two adjacent source archives.
+# Emscripten 7.0.1, GNU make. Rebuild offline with the adjacent source archives.
 set -eu
 cd "$(dirname "$0")"
 out="$(pwd)/../cores"
@@ -26,3 +26,13 @@ for system in gb nes; do
             -sWASM="$wasm" -o "$out/$name.js"
     done
 done
+
+# Virtual Jaguar uses larger frame buffers and requires WebAssembly.
+mkdir "$tmp/j64"
+tar xzf j64.tar.gz -C "$tmp/j64"
+emmake make -C "$tmp/j64" -j6 platform=emscripten
+mv "$tmp/j64"/*.bc "$tmp/vj.a"
+em++ -O3 -DJAGUAR -I"$tmp/j64/libretro-common/include" bridge.cpp "$tmp/vj.a" \
+    --no-entry -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web -sDYNAMIC_EXECUTION=0 \
+    -sEXPORTED_FUNCTIONS=_malloc -sEXPORTED_RUNTIME_METHODS=HEAPU8,HEAP16 \
+    -sALLOW_MEMORY_GROWTH -sINITIAL_MEMORY=134217728 -sSTACK_SIZE=4194304 -o "$out/j64.js"

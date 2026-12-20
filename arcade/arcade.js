@@ -27,6 +27,27 @@ const games = [
         'PostBot.gb',
         'Press Start. Guide the little postal robot through each grid with the D-pad.',
     ],
+    [
+        '240p',
+        '240p Test Suite',
+        'Atari Jaguar',
+        '240p.j64',
+        'Choose Test Patterns with A, then try Color Bars. Turn CRT off for a clean view. Browser timing differs from real hardware.',
+    ],
+    [
+        'waves',
+        'Waves',
+        'Atari Jaguar',
+        'waves.cof',
+        'Press A to switch Gouraud shading on and off as the waves roll past.',
+    ],
+    [
+        'ball',
+        'Jag Ball',
+        'Atari Jaguar',
+        'ball.j64',
+        'Press up or down, then A, B or C to change the rotation of the sphere. Option resets the demo. Keyboard 0 stops rotation.',
+    ],
 ];
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
@@ -47,7 +68,7 @@ let audio,
 const pressed = new Map();
 // Some cartridges poll less often than once per frame. Latch brief button
 // taps independently so a quick Start or A press survives the polling gap.
-const taps = new Uint8Array(9);
+const taps = new Uint8Array(16);
 function press(source, key) {
     pressed.set(source, key);
     taps[key] = key >= 4 && key <= 7 ? 2 : 6;
@@ -60,10 +81,15 @@ const keymap = {
     ArrowRight: 7,
     KeyZ: 0,
     KeyX: 8,
+    KeyC: 1,
     Enter: 3,
     ShiftLeft: 2,
     ShiftRight: 2,
 };
+const jaguar = () => selected[2] === 'Atari Jaguar';
+const coreName = () => (jaguar() ? 'Virtual Jaguar' : selected[2] === 'NES' ? 'QuickNES' : 'Gambatte');
+const keys = document.querySelector('.keys');
+const defaultKeys = keys.innerHTML;
 const storageKey = () => 'jm.arcade.v1.' + selected[0];
 function status(text) {
     $('status').textContent = text;
@@ -140,6 +166,7 @@ function buttons() {
             [15, 7],
             [0, 8],
             [1, 0],
+            [2, 1],
             [8, 2],
             [9, 3],
         ]) {
@@ -156,6 +183,8 @@ function tick(now) {
     const mask = buttons();
     for (const button of pad) button.classList.toggle('active', !!(mask & (1 << button.dataset.key)));
     budget += (Math.min(80, now - previous) * core._fps()) / 1000;
+    // Drop missed Jaguar frames instead of blocking input on slower devices.
+    if (jaguar() && budget >= 2) budget = 1;
     previous = now;
     if (budget >= 1) {
         while (budget >= 1) {
@@ -194,9 +223,39 @@ function pause(stop) {
         animation = requestAnimationFrame(tick);
     }
 }
+// Jaguar snapshots are 2.5 MiB each. Store binary data outside the small
+// localStorage quota, preserving the original NES and Game Boy slots.
+async function snapshot(key, bytes) {
+    const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('jm.arcade', 1);
+        request.onupgradeneeded = () => request.result.createObjectStore('slots');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+    try {
+        return await new Promise((resolve, reject) => {
+            const tx = db.transaction('slots', bytes ? 'readwrite' : 'readonly');
+            const slots = tx.objectStore('slots');
+            const request = bytes ? slots.put(bytes, key) : slots.get(key);
+            tx.oncomplete = () => resolve(request.result);
+            tx.onabort = () => reject(tx.error);
+        });
+    } finally {
+        db.close();
+    }
+}
 function controls() {
     for (const id of ['pause', 'reset', 'save']) $(id).disabled = !core;
     $('load').disabled = true;
+    if (core && jaguar()) {
+        const active = core;
+        snapshot(storageKey())
+            .then((bytes) => {
+                if (active === core && bytes) $('load').disabled = false;
+            })
+            .catch(() => {});
+        return;
+    }
     try {
         $('load').disabled = !core || !localStorage.getItem(storageKey());
     } catch {}
@@ -208,7 +267,14 @@ function choose(game) {
     pause(true);
     controls();
     $('guide').textContent = game[4];
-    $('core').textContent = game[2] === 'NES' ? 'QuickNES' : 'Gambatte';
+    $('core').textContent = coreName();
+    document.body.classList.toggle('jaguar', jaguar());
+    document.querySelector('[data-key="1"]').hidden = !jaguar();
+    document.querySelector('[data-key="2"]').textContent = jaguar() ? 'Pause' : 'Select';
+    document.querySelector('[data-key="3"]').textContent = jaguar() ? 'Option' : 'Start';
+    keys.innerHTML = jaguar()
+        ? 'Arrows · Move &nbsp; X / Z / C · A / B / C<br>Enter · Option &nbsp; Shift · Pause &nbsp; P · Freeze'
+        : defaultKeys;
     for (const [i, b] of [...shelf.children].entries())
         b.setAttribute('aria-pressed', String(game === games[i]));
     const preview = new Image();
@@ -253,12 +319,16 @@ async function start() {
     for (const b of shelf.children) b.disabled = true;
     status('Loading');
     try {
-        const system = selected[3].split('.')[1];
+        const system = jaguar() ? 'j64' : selected[3].split('.')[1];
         let wasm = false;
         try {
             await WebAssembly.compile(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0));
             wasm = true;
         } catch {}
+        if (!wasm && jaguar()) {
+            status('Needs WASM');
+            return;
+        }
         const [m, res] = await Promise.all([
             import('./cores/' + system + (wasm ? '' : '-compat') + '.js').then((mod) => mod.default()),
             fetch('./roms/' + selected[3]),
@@ -270,8 +340,7 @@ async function start() {
         if (!m._boot(addr, data.length)) throw Error('Core rejected cartridge');
         slot = m._malloc(m._capacity());
         core = m;
-        $('core').textContent =
-            (system === 'gb' ? 'Gambatte' : 'QuickNES') + (wasm ? ' / WASM' : ' / JS');
+        $('core').textContent = coreName() + (wasm ? ' / WASM' : ' / JS');
         controls();
         pause(document.hidden);
     } catch (error) {
@@ -289,33 +358,41 @@ $('reset').onclick = () => {
     choose(selected);
     start();
 };
-$('save').onclick = () => {
+$('save').onclick = async () => {
+    const active = core;
     try {
         const n = core._capacity();
         if (!core._save(slot, n)) throw Error();
         const bytes = core.HEAPU8.subarray(slot, slot + n);
-        let binary = '';
-        for (const byte of bytes) binary += String.fromCharCode(byte);
-        localStorage.setItem(storageKey(), btoa(binary));
-        controls();
+        if (jaguar()) {
+            await snapshot(storageKey(), bytes.slice());
+            if (active !== core) return;
+            $('load').disabled = false;
+        } else {
+            let binary = '';
+            for (const byte of bytes) binary += String.fromCharCode(byte);
+            localStorage.setItem(storageKey(), btoa(binary));
+            controls();
+        }
         status('Saved');
     } catch {
-        status('Save failed');
+        if (active === core) status('Save failed');
     }
 };
-$('load').onclick = () => {
+$('load').onclick = async () => {
+    const active = core;
     try {
-        const bytes = atob(localStorage.getItem(storageKey()));
+        const bytes = jaguar()
+            ? await snapshot(storageKey())
+            : Uint8Array.from(atob(localStorage.getItem(storageKey())), (s) => s.charCodeAt(0));
+        if (active !== core) return;
         if (bytes.length !== core._capacity()) throw Error();
-        core.HEAPU8.set(
-            Uint8Array.from(bytes, (s) => s.charCodeAt(0)),
-            slot,
-        );
+        core.HEAPU8.set(bytes, slot);
         if (!core._restore(slot, bytes.length)) throw Error();
         pause(false);
         status('Restored');
     } catch {
-        status('Load failed');
+        if (active === core) status('Load failed');
     }
 };
 for (const b of pad) {
@@ -334,6 +411,10 @@ window.addEventListener('keydown', (e) => {
     }
     if (e.code === 'KeyP' && core && !e.repeat) {
         pause(!paused);
+        return;
+    }
+    if (jaguar() && !paused && /^Digit[0-6]$/.test(e.code)) {
+        if (!e.repeat) press(e.code, 9 + Number(e.code.at(-1)));
         return;
     }
     if (!(e.code in keymap) || paused) return;

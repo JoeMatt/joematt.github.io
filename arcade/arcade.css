@@ -278,20 +278,20 @@ h1 {
 }
 #shelf {
     display: grid;
-    gap: 10px;
+    gap: 6px;
 }
 #shelf button {
     display: flex;
     gap: 14px;
     align-items: center;
     text-align: left;
-    padding: 10px;
+    padding: 6px 10px;
     background: #1a1c2a;
     border-radius: 9px;
 }
 #shelf img {
-    width: 62px;
-    aspect-ratio: 1.12;
+    width: 56px;
+    aspect-ratio: 1.35;
     object-fit: cover;
     border-radius: 4px;
     image-rendering: pixelated;
@@ -454,5 +454,22 @@ body.big .cabinet {
     }
     .big .badge {
         height: 25px;
+    }
+}
+.jaguar .middle {
+    flex-direction: column;
+}
+@media (max-width: 440px) {
+    .jaguar .pad .round {
+        width: clamp(32px, 10vw, 44px);
+        height: clamp(32px, 10vw, 44px);
+        padding: 0;
+        flex-shrink: 0;
+    }
+    .jaguar .middle button {
+        padding: 7px 3px;
+    }
+    .jaguar .badge b {
+        display: none;
     }
 }
