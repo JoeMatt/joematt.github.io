@@ -1,8 +1,8 @@
 // <site-terminal>: a dim navigation log in the bottom-left corner that can
 // open into a real prompt. Passive layer only; the shell loads on first open.
 // It never sends anything anywhere: audio and configuration are served locally.
-import { shortcuts } from './launch.js?v=3';
-const VERSION = '8';
+import { shortcuts } from './launch.js?v=4';
+const VERSION = '9';
 const asset = (p) => new URL(`${p}?v=${VERSION}`, import.meta.url).href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');

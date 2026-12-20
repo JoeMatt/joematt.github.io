@@ -22,6 +22,7 @@ dialog.ah {
 .ah[open] {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
 }
 .ah::backdrop {
     background: #020507;
@@ -340,6 +341,10 @@ dialog.ah {
     .ah-mark {
         display: none;
     }
+    .ah-top select {
+        flex: 1 1 0;
+        width: 0;
+    }
     .ah-top {
         padding-inline: 6px;
         gap: 4px;
@@ -618,8 +623,7 @@ dialog.ah {
 .ah-stage[data-scene='manifesto'] {
     background: radial-gradient(ellipse, #412522, #100c10);
 }
-.ah-wallet,
-.ah-palace {
+.ah-wallet {
     margin: auto;
     width: min(92vw, 490px);
     padding: 24px;
@@ -655,26 +659,6 @@ dialog.ah {
         radial-gradient(#4e49bd 1px, transparent 2px) 12px 21px/43px 71px,
         #060126;
 }
-.ah-palace {
-    background: #130644;
-    border: 5px ridge #b2a1f7;
-    color: #fff;
-    --tone: #7cfff9;
-}
-.ah-palace h2 {
-    font:
-        italic bold clamp(30px, 6vw, 52px) Georgia,
-        serif;
-    color: #ffed57;
-    text-shadow: 3px 3px #c4007a;
-    margin: 8px auto;
-}
-.ah-palace p {
-    font:
-        16px/1.4 Georgia,
-        serif;
-    color: white;
-}
 .ah-editor {
     display: flex;
     align-items: center;
@@ -687,7 +671,7 @@ dialog.ah {
     color: #12121a;
 }
 .ah-editor canvas {
-    width: 40%;
+    width: 52%;
     image-rendering: pixelated;
     background: #24234d;
     border: 4px inset #ddd;
@@ -713,4 +697,235 @@ dialog.ah {
 .ah-palace .ah-actions {
     justify-content: center;
     margin-bottom: 12px;
+}
+.ah-top select {
+    max-width: 100%;
+    text-overflow: ellipsis;
+}
+.ah-paper h2 {
+    font:
+        bold clamp(24px, 5vw, 36px) / 1.05 'Courier New',
+        monospace;
+    margin: 26px 0 12px;
+}
+.ah-paper blockquote {
+    margin: 20px 0;
+    border-block: 1px dashed #766349;
+    padding-block: 18px;
+    font:
+        bold 18px/1.4 'Courier New',
+        monospace;
+}
+.ah-paper a {
+    background: #282229;
+    color: #fff6db;
+}
+.ah-issue,
+.ah-byline {
+    font:
+        13px 'Courier New',
+        monospace;
+}
+.ah-wallet p {
+    color: #ffe6be;
+}
+.ah-palace {
+    margin: auto;
+    width: min(96vw, 780px);
+    padding: 12px 12px 22px;
+    text-align: center;
+    color: white;
+    font:
+        17px 'Times New Roman',
+        serif;
+    --tone: aqua;
+}
+.geo-bar {
+    font:
+        bold 12px/1.4 Arial,
+        sans-serif;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(90deg, navy, #1365af);
+    padding: 5px 8px;
+    border: 3px outset #ddd;
+}
+.geo-banner {
+    background: radial-gradient(ellipse at bottom, #bc1e00, #410000 46%, #050000 74%);
+    padding: 14px 0;
+    border-inline: 3px ridge #898585;
+}
+.geo-kicker,
+.geo-sub {
+    color: #fff28b;
+    text-shadow: 1px 2px #000;
+    font:
+        bold italic 15px Arial,
+        sans-serif;
+    letter-spacing: 0.18em;
+}
+.geo-banner h2 {
+    margin: 4px 0;
+    font:
+        italic 1000 clamp(26px, 7.7vw, 72px) / 1 Impact,
+        'Arial Black',
+        sans-serif;
+    letter-spacing: -0.06em;
+    background: linear-gradient(white 6%, #ffdc49 39%, #fa6200 53%, #ffe55c 87%);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 3px #1f0000);
+}
+.geo-news {
+    color: yellow;
+    background: black;
+    padding: 8px;
+    border-block: 4px ridge #da412b;
+}
+.geo-news b {
+    color: #ff6c52;
+    font: italic 900 16px Arial;
+    margin-right: 10px;
+}
+.geo-desk {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 6px;
+    margin-top: 10px;
+}
+.geo-box {
+    min-width: 0;
+    background: #090637;
+    border: 4px ridge #8886dd;
+}
+.geo-heading {
+    background: #29258c;
+    padding: 5px;
+    color: #ffff65;
+    font-weight: bold;
+}
+.ah-editor {
+    margin: 10px;
+    gap: 8px;
+    padding: 6px;
+}
+.ah-editor small {
+    letter-spacing: 0;
+    font: bold 12px Arial;
+}
+.ah-editor strong {
+    font: bold 13px monospace;
+}
+.ah-swatches button {
+    min-height: 36px;
+    padding: 0;
+}
+.ah-palace .geo-story {
+    font:
+        bold italic 21px Georgia,
+        serif;
+    color: #ffabf5;
+    letter-spacing: 0;
+    margin: 12px 4px 6px;
+}
+.geo-box p {
+    margin: 8px 14px;
+    font:
+        16px/1.3 Georgia,
+        serif;
+}
+.ah-palace button:not(.ah-swatches button) {
+    color: #00ffff;
+    background: none;
+    border: 0;
+    font:
+        bold 16px 'Times New Roman',
+        serif;
+    text-decoration: underline;
+    padding: 6px;
+}
+.ah-palace button:hover,
+.ah-palace button:focus-visible {
+    outline: 2px dotted yellow;
+    outline-offset: -2px;
+}
+.geo-ring {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    color: #ffff85;
+}
+.geo-ring button {
+    flex-shrink: 0;
+}
+.geo-book {
+    background: #000;
+    padding: 8px;
+    border: 2px inset #aaa;
+    color: #c8acf8;
+    font-size: 14px;
+}
+.geo-book input {
+    font: 16px Arial;
+    color: black;
+    background: white;
+    padding: 4px;
+    width: min(90%, 180px);
+    border: 3px inset silver;
+}
+.geo-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+}
+.geo-footer span {
+    font: bold 11px Arial;
+    padding: 5px;
+    border: 2px outset #aaa;
+}
+.geo-footer .geo-construction {
+    color: #000;
+    background: #ffcc00;
+    border-block: 5px solid;
+    border-image: repeating-linear-gradient(120deg, black 0 5px, yellow 5px 10px) 5;
+}
+.geo-footer .geo-counter {
+    font: bold 15px monospace;
+    color: lime;
+    background: #000;
+    border-style: inset;
+}
+.geo-badge {
+    background: linear-gradient(#356a9a, navy);
+}
+.ah-palace .geo-note {
+    font:
+        14px/1.35 Georgia,
+        serif;
+    color: #d4caff;
+    margin: 12px auto 0;
+    max-width: 64ch;
+}
+@media (max-width: 640px) {
+    .geo-desk {
+        grid-template-columns: 1fr;
+    }
+    .ah-editor canvas {
+        width: 122px;
+    }
+    .geo-sub,
+    .geo-kicker {
+        font-size: 12px;
+    }
+    .ah-palace {
+        padding-inline: 6px;
+    }
+    .geo-ring {
+        gap: 3px;
+        font-size: 14px;
+    }
 }

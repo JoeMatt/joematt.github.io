@@ -3,26 +3,27 @@ import { stack } from './stack.js?v=1';
 import { landscape } from './landscape.js?v=2';
 import { arcade, strategy } from './games.js?v=1';
 
-const names = {
-    matrix: 'Dead letter',
-    red: 'Source rain',
-    blue: 'Quiet channel',
-    pi: 'The archive',
-    gibson: 'Silicon boroughs',
-    encom: 'Vector express',
-    wargames: 'Endgame',
-    konami: 'Cache dash',
-    stack: 'Stack Panic',
-    jurassic: 'Fence fault',
-    manifesto: 'Wallet copy',
-    geocities: 'Palette Palace',
-    hacf: 'Thermal limit',
-    base: 'Base exchange',
-    codec: 'Radio silence',
-    unix: 'Island UNIX',
-    hollywood: 'Build sequence',
-    sandwich: 'Lunch service',
-    enterprise: 'Enterprise edition',
+const groups = {
+    'Joe’s archives': { geocities: 'GeoCities · Mortal Kombat', manifesto: 'The Hacker’s Manifesto' },
+    Games: { stack: 'Stack Panic', konami: 'Cache Dash', wargames: 'WarGames · Tic-tac-toe' },
+    'Film & TV': {
+        gibson: 'Hackers · Chip City',
+        matrix: 'Matrix · Message',
+        red: 'Matrix · Rain',
+        blue: 'Matrix · Quiet channel',
+        pi: 'The Net · π',
+        encom: 'Vector Express',
+        jurassic: 'Jurassic Park · Fences',
+        unix: 'Jurassic Park · UNIX',
+        hacf: 'Halt and Catch Fire',
+    },
+    'Terminal jokes': {
+        base: 'All Your Base',
+        codec: 'Codec · Radio silence',
+        hollywood: 'Hollywood build',
+        sandwich: 'Sudo sandwich',
+        enterprise: 'Enterprise edition',
+    },
 };
 let current,
     immortal = false;
@@ -45,7 +46,7 @@ export async function show(first) {
     if (!document.querySelector('link[data-afterhours]')) {
         const css = node('link', '');
         css.rel = 'stylesheet';
-        css.href = new URL('./afterhours.css?v=3', import.meta.url).href;
+        css.href = new URL('./afterhours.css?v=4', import.meta.url).href;
         css.dataset.afterhours = '';
         await new Promise((resolve, reject) => {
             css.onload = resolve;
@@ -61,7 +62,12 @@ export async function show(first) {
     const top = node('header', 'ah-top');
     const menu = node('select', '');
     menu.setAttribute('aria-label', 'Choose a scene');
-    for (const [id, title] of Object.entries(names)) menu.add(new Option(title, id));
+    for (const [label, scenes] of Object.entries(groups)) {
+        const group = node('optgroup', '');
+        group.label = label;
+        for (const [id, title] of Object.entries(scenes)) group.append(new Option(title, id));
+        menu.append(group);
+    }
     const share = btn('Copy link', async () => {
         const url = new URL('/', location.origin);
         url.searchParams.set('egg', menu.value === 'konami' && immortal ? 'iddqd' : menu.value);
@@ -151,6 +157,11 @@ export async function show(first) {
             tick(performance.now());
         }
         menu.value = id;
+        const url = new URL(location.href);
+        if (url.searchParams.has('egg')) {
+            url.searchParams.set('egg', id === 'konami' && immortal ? 'iddqd' : id);
+            history.replaceState(history.state, '', url);
+        }
         share.textContent = 'Copy link';
         stage.replaceChildren();
         stage.dataset.scene = id;
@@ -607,30 +618,22 @@ function receiver({ id, stage, go, animate, reduced }) {
 function wallet({ stage, go }) {
     const pocket = node('div', 'ah-wallet');
     const slip = node('article', 'ah-paper');
-    const note = node('div', '');
-    const essay = node('a', '', 'Read the Phrack reprint ↗');
-    essay.href = 'https://phrack.org/issues/14/the-conscience-of-a-hacker-reprint';
+    const essay = node('a', '', 'Unfold the full manifesto at Phrack ↗');
+    essay.href = 'https://phrack.org/issues/7/hackers-manifesto';
     essay.target = '_blank';
     essay.rel = 'noopener noreferrer';
-    note.append(
-        node('p', '', 'I used to carry a copy of The Hacker’s Manifesto in my wallet. No joke.'),
-        essay,
-    );
-    note.hidden = true;
-    const fold = btn('Unfold', () => {
-        note.hidden = !note.hidden;
-        fold.textContent = note.hidden ? 'Unfold' : 'Fold';
-        fold.setAttribute('aria-expanded', String(!note.hidden));
-    });
-    fold.setAttribute('aria-expanded', 'false');
     slip.append(
-        node('small', '', 'THE MENTOR   /   PHRACK'),
+        node('small', '', '== PHRACK INC. =='),
+        node('div', 'ah-issue', 'Volume One, Issue 7, Phile 3 of 10'),
         node('h2', '', 'The Conscience of a Hacker'),
-        note,
-        fold,
+        node('div', 'ah-byline', '+++The Mentor+++'),
+        node('div', 'ah-byline', 'January 8, 1986'),
+        node('blockquote', '', '“Yes, I am a criminal. My crime is that of curiosity.”'),
+        essay,
     );
     pocket.append(
         slip,
+        node('p', '', 'I used to carry a copy of The Hacker’s Manifesto in my wallet. No joke.'),
         btn('JM / My first website →', () => go('geocities')),
     );
     stage.append(pocket);
@@ -678,13 +681,23 @@ function palace({ stage, go }) {
     const colors = node('div', 'ah-swatches');
     const script = node('p', '');
     const options = node('div', 'ah-actions');
+    const title = node('h3', 'geo-story');
+    const intros = [
+        'The last spot in the tournament is blank. Ember burns a name into the paper. The letters spell YOUR name. Sign the bracket or swap places with your reflection?',
+        'Glacier freezes the arena floor. Under the ice, your reflection is pounding on the glass. It holds a contract with your signature missing. Sign or swap?',
+        'Orchid has written two endings. In one you win. In the other, your reflection gets to go home. Sign the first ending or swap it for the second?',
+        'Phosphor fades into the green glow of the monitor. Your reflection stays on the screen after you pull the plug. Sign its challenge or swap places?',
+    ];
+    let chosen = 0;
     const branches = [
-        'The tournament bracket has a blank slot. SIGN enters your name. SWAP sends your reflection into the arena.',
+        '',
         'You sign. The ink runs up your arm and the arena dissolves into a grid of pixels. You’ve won the right to edit the rules.',
         'Your reflection wins. It steps through the glass, takes your place and leaves you in charge of the other side.',
     ];
     function story(index) {
-        script.textContent = branches[index];
+        title.textContent =
+            sets[chosen][0] + ' / ' + ['The Empty Slot', 'The Signature', 'Through the Glass'][index];
+        script.textContent = index ? branches[index] : intros[chosen];
         options.replaceChildren();
         if (index === 0)
             options.append(
@@ -694,6 +707,8 @@ function palace({ stage, go }) {
         else options.append(btn('Try another ending', () => story(0)));
     }
     function paint(i) {
+        chosen = i;
+        story(0);
         const palette = sets[i];
         label.textContent = palette[0] + '.pal';
         for (const [y, row] of art.entries())
@@ -712,23 +727,75 @@ function palace({ stage, go }) {
         b.style.backgroundColor = color;
         colors.append(b);
     });
-    tools.append(node('small', '', 'PALETTE EDITOR'), label, colors);
+    tools.append(node('small', '', 'Paint Shop Pro'), label, colors);
     editor.append(sprite, tools);
+    const banner = node('div', 'geo-banner');
+    banner.append(
+        node('div', 'geo-kicker', '★ ★ ★   JOE’S   ★ ★ ★'),
+        node('h2', '', 'MORTAL KOMBAT'),
+        node('div', 'geo-sub', 'F A N   F I C T I O N'),
+    );
+    const news = node('div', 'geo-news');
+    news.append(
+        node('b', '', 'NEW!'),
+        node('span', '', 'Four palette swaps!! Pick a color to change the story.'),
+    );
+    const desk = node('div', 'geo-desk');
+    const paintbox = node('div', 'geo-box');
+    paintbox.append(node('div', 'geo-heading', '★ My Kustom Fighters ★'), editor);
+    const fiction = node('div', 'geo-box');
+    fiction.append(node('div', 'geo-heading', '★ Alternate Endings ★'), title, script, options);
+    desk.append(paintbox, fiction);
+
+    const book = node('form', 'geo-book');
+    const handle = node('input', '');
+    handle.placeholder = 'Your screen name';
+    handle.maxLength = 24;
+    handle.required = true;
+    handle.setAttribute('aria-label', 'Screen name');
+    const sign = node('button', '', 'Sign my guestbook');
+    sign.type = 'submit';
+    const entry = node('div', '', 'Guestbook entries stay in this tab.');
+    entry.setAttribute('role', 'status');
+    book.append(handle, sign, entry);
+    book.onsubmit = (e) => {
+        e.preventDefault();
+        if (!handle.value.trim()) return;
+        entry.textContent =
+            'Thanks for stopping by, ' +
+            handle.value.trim() +
+            '! Your pick was ' +
+            sets[chosen][0] +
+            '.';
+        handle.value = '';
+    };
+    const ring = node('div', 'geo-ring');
+    ring.append(
+        btn('« Prev', () => paint((chosen + sets.length - 1) % sets.length)),
+        node('b', '', 'MK Fan Fiction WebRing'),
+        btn('Next »', () => paint((chosen + 1) % sets.length)),
+    );
+    const footer = node('div', 'geo-footer');
+    footer.append(
+        node('span', 'geo-construction', 'UNDER CONSTRUCTION'),
+        node('span', 'geo-counter', '0 0 0 0 6 4'),
+        node('span', 'geo-badge', 'BEST AT 800 × 600'),
+    );
     page.append(
-        node('small', '', '★  GEO CITIES  /  HOMEPAGE REMIX  ★'),
-        node('h2', '', 'Palette Palace'),
+        node('div', 'geo-bar', 'GeoCities  /  TimesSquare  /  Arcade  /  joe  /  index.html'),
+        banner,
+        news,
+        desk,
+        ring,
+        book,
+        footer,
         node(
             'p',
-            '',
-            'My first website was a Mortal Kombat fan fiction site on GeoCities. I used Paint Shop Pro to swap character palettes and dreamed up alternate plot lines.',
+            'geo-note',
+            'A recreation of my first site. I used Paint Shop Pro to swap fighter palettes and wrote my own Mortal Kombat endings. These stories and sprites are new.',
         ),
-        editor,
-        node('strong', '', 'NEW STORY / THE EMPTY SLOT'),
-        script,
-        options,
-        btn('← Wallet copy', () => go('manifesto')),
+        btn('← The Hacker’s Manifesto', () => go('manifesto')),
     );
     stage.append(page);
     paint(0);
-    story(0);
 }
