@@ -90,10 +90,17 @@ async function check(browser, width) {
         await page.waitForSelector('[data-scene="' + id + '"]');
     }
     await scene('manifesto');
-    await page.getByText('Unfold', { exact: true }).click();
-    await page.waitForSelector('.ah-paper a[href^="https://phrack.org"]');
+    assert.equal(await page.locator('.ah-top optgroup').count(), 4);
+    await page.waitForSelector('.ah-paper a[href="https://phrack.org/issues/7/hackers-manifesto"]');
     await page.getByText('JM / My first website →').click();
+    assert.ok(await page.locator('.ah-stage').evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await page.getByText('Next »').click();
+    await page.getByText('Glacier / The Empty Slot').waitFor();
+    await page.getByText('« Prev').click();
     await page.getByRole('button', { name: 'Glacier' }).click();
+    await page.getByLabel('Screen name').fill('joetest');
+    await page.getByText('Sign my guestbook').click();
+    await page.getByText(/Thanks for stopping by, joetest/).waitFor();
     await page.waitForSelector('canvas[aria-label="Glacier fighter"]');
     await page.getByText('Swap', { exact: true }).click();
     await page.getByText('Try another ending').click();

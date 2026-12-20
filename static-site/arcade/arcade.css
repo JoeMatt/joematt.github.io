@@ -517,3 +517,27 @@ body.dropping::before {
     border: 2px dashed var(--hot);
     font-size: clamp(20px, 4vw, 48px);
 }
+.reboot {
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--hot);
+    font: 13px/1.45 system-ui;
+    color: #b9bdcc;
+}
+.reboot strong {
+    color: var(--paper);
+}
+.reboot div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+.reboot a {
+    color: #ff916e;
+    padding: 9px 0;
+    font: bold 13px monospace;
+    text-underline-offset: 3px;
+}
+.reboot a:hover {
+    color: white;
+}
