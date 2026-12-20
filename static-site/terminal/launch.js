@@ -25,7 +25,7 @@ let pending;
 export function launch(name) {
     if (!routes.includes(name)) return;
     if (pending) return pending;
-    pending = import('./afterhours.js?v=3')
+    pending = import('./afterhours.js?v=4')
         .then((m) => m.show(name))
         .finally(() => {
             pending = null;

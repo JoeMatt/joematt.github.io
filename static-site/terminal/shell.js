@@ -1,6 +1,6 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=8';
+import { commands, findCommand } from './commands.js?v=9';
 import { createKarp } from './karp.js?v=1';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

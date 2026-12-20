@@ -1,4 +1,4 @@
-import { launch } from './launch.js?v=3';
+import { launch } from './launch.js?v=4';
 
 async function enter(t, name) {
     t.karp.stop();
@@ -159,7 +159,7 @@ export const commands = [
         ['wargames', 'play the prediction engine'],
         ['jurassic', 'restore perimeter power'],
         ['manifesto', 'unfold a wallet copy of The Hacker’s Manifesto', ['wallet','hacker']],
-        ['geocities', 'visit my first homepage, remixed', ['palette','psp','mk']],
+        ['geocities', 'visit my GeoCities fan site', ['palette','psp','mk']],
         ['hacf', 'halt and catch fire', ['halt']],
         ['base', 'convert a transmission', ['all','allyourbase','allurbase']],
         ['codec', 'tune the radio', ['snake','mgs']],
