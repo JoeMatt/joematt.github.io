@@ -32,6 +32,9 @@ jobs:
       - name: Copy the shared nav and shell into every page
         run: python3 scripts/sync-shell.py
 
+      - name: Export published Jaguar posts for virtualjaguar.org
+        run: python3 scripts/jaguar_feed.py
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
