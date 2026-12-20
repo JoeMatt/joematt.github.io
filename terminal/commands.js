@@ -1,4 +1,4 @@
-import { launch } from './launch.js?v=1';
+import { launch } from './launch.js?v=2';
 
 async function enter(t, name) {
     t.karp.stop();
@@ -159,6 +159,7 @@ export const commands = [
         ['jurassic', 'restore perimeter power'],
         ['encom', 'enter the vector grid'],
         ['iddqd', 'toggle invulnerability in the arcade'],
+        ['stack', 'Stack Panic · pack memory blocks and purge rows', ['tetris']],
         ['konami', 'boot the arcade'],
         ['hollywood', 'simulate a very expensive progress bar'],
     ].map(([name, summary, aliases]) => ({
