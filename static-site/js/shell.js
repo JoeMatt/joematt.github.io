@@ -194,6 +194,8 @@
 
     function routable(url) {
         if (url.origin !== location.origin) return false;
+        // A document navigation is needed to enter or leave the range-check CSP.
+        if ([location.pathname, url.pathname].some(path => path.startsWith('/security/'))) return false;
         const last = url.pathname.split('/').pop();
         // Folders and .html pages only; files (images, JSON, PDFs, video) load normally.
         return last === '' || last.endsWith('.html');

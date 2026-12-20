@@ -1,7 +1,7 @@
 // /security: a privacy self-check that runs in the browser.
 //
-// Uses the same probes as the home page trace (js/probes.js): one IP lookup to
-// ipwho.is, everything else computed here. The password check hashes with
+// Uses the same probes as the home page trace (js/probes.js): network requests to
+// Cloudflare on this origin, everything else computed here. The password check hashes with
 // SHA-1 in the browser and sends only the first 5 hex characters of the hash
 // to the Pwned Passwords range API; the password itself never leaves the page.
 // Nothing is stored, logged or sent anywhere else.
@@ -10,7 +10,7 @@
     const root = document.querySelector('[data-page="security"]');
     if (!root) return;
 
-    const PROBES = '/js/probes.js?v=5';
+    const PROBES = '/js/probes.js?v=6';
     const RANGE_URL = 'https://api.pwnedpasswords.com/range/';
 
     function loadProbes() {
@@ -83,12 +83,9 @@
         if (ip) {
             set('ip', ip.ip, 'warn', 'Every site you visit sees this address.');
             const place = [ip.city, ip.region, ip.country].filter(Boolean).join(', ');
-            set('loc', (place || 'unknown') + ' (approx)', 'warn', 'Worked out from the address alone, usually to the city.');
-            set('isp', [ip.isp, ip.asn].filter(Boolean).join(' · ') || 'unknown', 'info', 'A VPN or relay shows its provider here instead of yours.');
-            const match = b ? P.tzMatch(b.timezone, ip.timezone) : null;
-            if (match === null) set('tz', b ? b.timezone : 'unknown', 'info', 'Could not compare with the address.');
-            else if (match) set('tz', b.timezone + ' = address', 'info', 'Your clock and your address agree.');
-            else set('tz', b.timezone + ' ≠ ' + ip.timezone, 'warn', 'Your clock and your address disagree. Sites use this to spot a VPN.');
+            set('loc', (place || 'unknown') + ' (approx)', 'warn', 'An IP estimate can show your VPN exit location.');
+            set('isp', [ip.asn, ip.edge && 'Edge ' + ip.edge].filter(Boolean).join(' · ') || 'unknown', 'info', 'AS identifies the network. Edge names the Cloudflare data center.');
+            set('tz', b?.timezone || 'unknown', 'info', 'Reported by your browser, independent of the IP estimate.');
         } else {
             ['loc', 'isp'].forEach((k) => set(k, 'skipped', 'info', ''));
             if (b) set('tz', b.timezone, 'info', 'Could not compare without the address lookup.');
@@ -175,8 +172,13 @@
     }
 
     form.addEventListener('submit', checkPassword, { signal });
-    root.querySelector('#sc-rerun').addEventListener('click', run, { signal });
+    const rerun = root.querySelector('#sc-rerun');
+    async function refresh() {
+        rerun.disabled = true;
+        try { await run(); } finally { rerun.disabled = false; }
+    }
+    rerun.addEventListener('click', refresh, { signal });
     signal.addEventListener('abort', () => { input.value = ''; });
 
-    run();
+    refresh();
 };

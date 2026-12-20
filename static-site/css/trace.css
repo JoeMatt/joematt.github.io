@@ -1,136 +1,71 @@
-/* Visitor trace: the home page's right-gutter readout, mirroring the
-   terminal log in the left gutter. It sits behind the content (z -1) like a
-   watermark; only the small button in the corner takes clicks. Where the
-   gutter is too narrow (900-1679px) it shows as a card over the top right of
-   the hero instead and closes itself a few seconds after it finishes. */
-
 .vt {
+    --ink: #60f3bf;
+    --muted: #a1aead;
     position: fixed;
-    right: 16px;
-    top: 84px;
-    z-index: -1;
-    width: clamp(220px, calc((100vw - 1200px) / 2 - 24px), 340px);
-    max-height: calc(100vh - 140px);
-    overflow: hidden;
-    pointer-events: none;
-    user-select: none;
-    font: 11px/16.5px var(--font-mono, ui-monospace, monospace);
-    color: var(--accent-green, #00e599);
-    opacity: 0.85;
-    transition: opacity 1.2s ease;
+    z-index: 850;
+    inset: auto 16px calc(16px + env(safe-area-inset-bottom, 0px)) auto;
+    width: clamp(150px, calc((100vw - 1200px)/2 - 26px), 242px);
+    color: var(--ink);
+    font: 11px/1.5 var(--font-mono, ui-monospace, monospace);
+    background: rgba(6,12,16,.72);
+    opacity: .34;
+    border: 1px solid #63ebbd66;
+    border-radius: 4px;
+    transition: opacity .25s, background .25s;
 }
-.vt[data-state="done"] { opacity: 0.4; }
-.vt[data-state="closing"] { opacity: 0; }
-.vt[hidden] { display: none; }
-
-.vt-head {
-    display: flex;
-    justify-content: space-between;
-    color: var(--text-secondary, #8c919a);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 10px;
-    margin-bottom: 6px;
+.vt [hidden] { display: none; }
+.vt.is-open, .vt:focus-within { opacity: 1; }
+.vt.is-open {
+    width: min(316px, 100vw - 32px);
+    max-height: calc(100dvh - 94px - env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: rgba(6,12,16,.97);
+    box-shadow: 0 12px 42px #0006;
 }
-.vt-head b { color: var(--accent-green, #00e599); font-weight: 500; }
-.vt-status::before { content: '● '; }
-.vt[data-state="running"] .vt-status::before { animation: vt-blink 1s steps(2) infinite; }
-.vt[data-state="failed"] .vt-status { color: var(--accent-amber, #f0a030); }
-
+.vt button, .vt a { font: inherit; color: inherit; cursor: pointer; }
+.vt button { border: 0; background: transparent; }
+.vt :focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.vt-toggle {
+    display:grid; width:100%; grid-template-columns: 1fr auto; gap: 7px 4px;
+    text-align:left; align-items:center; padding: 10px;
+}
+.vt-title,.vt-mode,.vt-edge { font-size: 10px; text-transform: uppercase; letter-spacing:.1em; }
+.vt-title::before { content: '⌖ '; }
+.vt-mode { color: var(--muted); }
+.is-pinned .vt-mode { color: var(--ink); }
+.vt-place { color: #eef4f3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vt-map {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid rgba(0, 229, 153, 0.18);
-    margin-bottom: 8px;
+    grid-column:1/-1; display:block; position:relative; aspect-ratio:2;
+    background: url(/img/trace-land.svg) center / 100% 100% no-repeat,
+        linear-gradient(#55efb51a 1px,transparent 1px) 0 0 / 100% 16.6667%,
+        linear-gradient(90deg,#55efb51a 1px,transparent 1px) 0 0 / 8.3333% 100%, #061b19;
+    box-shadow: inset 0 0 0 1px #55efb536; overflow:hidden;
 }
-.vt-grid { stroke: rgba(0, 229, 153, 0.12); stroke-width: 0.5; fill: none; }
-.vt-grid-eq { stroke: rgba(0, 229, 153, 0.28); }
-.vt-hair { stroke: rgba(0, 229, 153, 0.45); stroke-width: 0.5; stroke-dasharray: 2 3; }
-.vt-ring { fill: none; stroke: rgba(0, 229, 153, 0.35); stroke-width: 0.6; }
-.vt-wedge { fill: rgba(0, 229, 153, 0.14); }
-.vt-edge { stroke: var(--accent-green, #00e599); stroke-width: 0.8; }
-.vt-pin { fill: var(--accent-green, #00e599); }
-.vt-pulse { fill: none; stroke: var(--accent-green, #00e599); stroke-width: 0.8; opacity: 0; }
-.vt-crosshair { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.vt[data-located] .vt-pulse { animation: vt-pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-
-.vt-body { position: relative; }
-.vt-line { white-space: pre; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
-.vt-line .k { color: var(--text-secondary, #8c919a); }
-.vt-line.dim { color: var(--text-secondary, #8c919a); }
-.vt-line.warn { color: var(--accent-amber, #f0a030); }
-.vt-line.note { color: var(--text-primary, #e4e6ea); }
-.vt-caret::after { content: '▌'; animation: vt-blink 1s steps(2) infinite; }
-
-.vt-callout {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
+.vt-point {
+    position:absolute; transform:translate(-50%,-50%); width:5px; height:5px;
+    background:#96ffda; border-radius:50%; box-shadow:0 0 0 5px #59ffc440,0 0 0 10px #59ffc41c;
 }
-.vt-callout polyline {
-    fill: none;
-    stroke: var(--accent-green, #00e599);
-    stroke-width: 1;
-    stroke-linejoin: miter;
-    transition: stroke-dashoffset 0.9s ease-out;
+.vt-point::before,.vt-point::after {content:'';position:absolute;background:#7affcc66}
+.vt-point::before {top:2px;left:-320px;width:640px;height:1px}
+.vt-point::after {left:2px;top:-160px;width:1px;height:320px}
+.vt-detail {padding:0 10px 10px}
+.vt-lines {margin:0; padding:8px 0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; border-block:1px solid #55efb533}
+.vt-lines dt,.vt-note {color:var(--muted)}
+.vt-lines dd {margin:0; overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt-lines dd:hover {white-space:normal;overflow-wrap:anywhere}
+.vt-note {font:inherit; margin:8px 0}
+.vt-more {text-decoration:underline; text-underline-offset:3px}
+.vt-retry {float:right}
+@media(min-width: 1500px) { .vt { top:84px;bottom:auto } }
+@media(max-width:1499px) {
+    .vt:not(.is-open) {width:auto; opacity:.55}
+    .vt:not(.is-open) .vt-toggle {min-height:42px}
+    .vt:not(.is-open) :is(.vt-map,.vt-place,.vt-edge) {display:none}
+    .vt:not(.is-open):focus-within {opacity:1}
+    .vt.is-open {display:flex;flex-direction:column-reverse;overflow:hidden}
+    .vt-detail {overflow:auto;padding-block:10px}
+    .vt-toggle {flex:none}
 }
-.vt-callout rect { fill: var(--accent-green, #00e599); }
-
-.vt-ctrl {
-    position: fixed;
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    z-index: 900;
-    height: 28px;
-    padding: 0 9px;
-    border-radius: 6px;
-    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
-    background: rgba(11, 13, 18, 0.75);
-    color: var(--accent-green, #00e599);
-    font: 700 11px/1 var(--font-mono, ui-monospace, monospace);
-    letter-spacing: 0.04em;
-    opacity: 0.7;
-    cursor: pointer;
-    transition: opacity 0.2s, border-color 0.2s;
-}
-.vt-more {
-    right: 112px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-}
-.vt-ctrl:hover, .vt-ctrl:focus-visible { opacity: 1; border-color: var(--accent-green, #00e599); }
-.vt-ctrl:focus-visible { outline: 2px solid var(--accent-green, #00e599); outline-offset: 2px; }
-
-@media (max-width: 1679px) {
-    .vt {
-        z-index: 850;
-        width: 300px;
-        padding: 10px 12px 12px;
-        background: rgba(6, 7, 11, 0.94);
-        border: 1px solid rgba(0, 229, 153, 0.25);
-        border-radius: 6px;
-        opacity: 1;
-    }
-    .vt[data-state="done"], .vt[data-state="failed"] { opacity: 1; }
-    .vt[data-state="closing"] { opacity: 0; }
-    .vt-line { padding-right: 20px; }
-}
-@media (max-width: 899px) {
-    .vt, .vt-ctrl { display: none; }
-}
-
-@keyframes vt-blink { 50% { opacity: 0; } }
-@keyframes vt-pulse {
-    0% { opacity: 0.9; transform: scale(1); }
-    100% { opacity: 0; transform: scale(5); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .vt, .vt-crosshair, .vt-callout polyline { transition: none; }
-    .vt-status::before, .vt-caret::after, .vt[data-located] .vt-pulse { animation: none; }
-}
+@media(max-height:600px) { .vt.is-open .vt-map {display:none} }
+@media(prefers-reduced-motion:reduce){.vt{transition:none}}
