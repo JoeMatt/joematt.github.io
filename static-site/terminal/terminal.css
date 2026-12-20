@@ -160,7 +160,8 @@
 }
 
 /* CRT easter egg: one fixed overlay, no backdrop-filter. */
-.st-crt {
+.st-crt, .ah.ah-crt::after, html:not(.st-crt-on) .st-panel.st-egg::after {
+    content: '';
     position: fixed; inset: 0; z-index: 9998; pointer-events: none;
     background:
         repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px),
@@ -170,7 +171,7 @@
 @keyframes st-flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.92; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .st-crt { animation: none; }
+    .st-crt, .ah.ah-crt::after, html:not(.st-crt-on) .st-panel.st-egg::after { animation: none; }
     .st-button, .st-peek, .st-panel { transition: none; }
 }
 
@@ -185,3 +186,5 @@
 @media(max-width:1499px){body:has(.vt) .st-pi{right:162px}}
 
 .st-panel > .st-chip:not([hidden]){align-self:flex-start;margin:6px 12px;padding:6px 12px;border:1px dashed #448766;background:none;color:#8ffecb;cursor:pointer;font:inherit}
+
+html:not(.st-crt-on) .st-panel.st-egg::after {position:absolute}

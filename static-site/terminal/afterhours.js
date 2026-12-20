@@ -1,4 +1,5 @@
 // Loaded on first discovery only. All scene state dies with the dialog.
+import { stack } from './stack.js?v=1';
 import { landscape } from './landscape.js?v=1';
 import { arcade, strategy } from './games.js?v=1';
 
@@ -11,6 +12,7 @@ const names = {
     encom: 'Vector express',
     wargames: 'Endgame',
     konami: 'Cache dash',
+    stack: 'Stack Panic',
     jurassic: 'Fence fault',
     hollywood: 'Build sequence',
     sandwich: 'Lunch service',
@@ -37,7 +39,7 @@ export async function show(first) {
     if (!document.querySelector('link[data-afterhours]')) {
         const css = node('link', '');
         css.rel = 'stylesheet';
-        css.href = new URL('./afterhours.css?v=1', import.meta.url).href;
+        css.href = new URL('./afterhours.css?v=2', import.meta.url).href;
         css.dataset.afterhours = '';
         await new Promise((resolve, reject) => {
             css.onload = resolve;
@@ -64,8 +66,21 @@ export async function show(first) {
             window.prompt('Copy this link', url.href);
         }
     });
+    const crt = btn('CRT', () => {
+        const enabled = dialog.classList.toggle('ah-crt');
+        crt.setAttribute('aria-pressed', String(enabled));
+    });
+    dialog.classList.add('ah-crt');
+    crt.setAttribute('aria-pressed', 'true');
+    crt.title = 'Toggle scanlines in After Hours';
     const quit = () => dialog.close();
-    top.append(node('span', 'ah-mark', 'JM / AFTER HOURS'), menu, share, btn('Exit ×', quit, 'ah-exit'));
+    top.append(
+        node('span', 'ah-mark', 'JM / AFTER HOURS'),
+        menu,
+        crt,
+        share,
+        btn('Exit ×', quit, 'ah-exit'),
+    );
     const stage = node('div', 'ah-stage');
     dialog.append(top, stage);
     document.body.append(dialog);
@@ -86,8 +101,15 @@ export async function show(first) {
         // Fragment links can stay in this document. Release both overlays
         // before the browser scrolls to the portfolio section.
         const link = e.target.closest('a[href]');
-        if (link && link.origin === location.origin && link.hash &&
-            !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        if (
+            link &&
+            link.origin === location.origin &&
+            link.hash &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.shiftKey &&
+            !e.altKey
+        ) {
             quit();
             document.querySelector('site-terminal')?.close();
         }
@@ -144,6 +166,7 @@ export async function show(first) {
             quit,
         };
         if (id === 'gibson') return landscape(ctx);
+        if (id === 'stack') return stack(ctx);
         if (id === 'konami') return arcade(ctx);
         if (id === 'wargames') return strategy(ctx);
         if (id === 'pi') return archive(ctx);
@@ -207,7 +230,8 @@ function signalScreen({ id, stage, go, quit, animate, reduced, on }) {
         );
     if (id === 'red') {
         card.remove();
-        const rabbit = jump('🐇  /  π', 'pi', 'ah-rabbit');
+        const rabbit = jump('', 'pi', 'ah-rabbit');
+        rabbit.append(node('span', '', '🐇'), '  /  π');
         rabbit.setAttribute('aria-label', 'Follow the white rabbit to the archive');
         stage.append(rabbit);
     }
