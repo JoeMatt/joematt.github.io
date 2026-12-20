@@ -31,6 +31,7 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                 if (
                     route.request().isNavigationRequest() &&
                     route.request().url().includes('/arcade/') &&
+                    !route.request().url().includes('?wasm') &&
                     !process.env.LIVE
                 ) {
                     const response = await route.fetch();
@@ -62,12 +63,20 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
             );
             assert.equal(await p.locator('#crt').getAttribute('aria-pressed'), 'true');
             assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-            for (let i = 0; i < 4; i++) {
+            assert.equal(await p.locator('#shelf button').count(), 7);
+            for (let i = 0; i < 7; i++) {
+                if (phone && i === 4 && !process.env.LIVE) {
+                    await p.locator('#shelf button').nth(i).click();
+                    await p.waitForFunction(
+                        () => document.querySelector('#status').textContent === 'Needs WASM',
+                    );
+                    await p.goto(url + '/arcade/?wasm#240p');
+                }
                 await p.locator('#shelf button').nth(i).click();
                 await p.waitForSelector('body.running');
                 assert.match(
                     await p.locator('#core').innerText(),
-                    phone && !process.env.LIVE ? /JS/ : /WASM/,
+                    phone && i < 4 && !process.env.LIVE ? /JS/ : /WASM/,
                 );
                 await p.waitForFunction(
                     () =>
@@ -78,7 +87,27 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                                 .getImageData(0, 0, 150, 140).data,
                         ).size > 3,
                 );
-                if (phone && i === 2) {
+                if (i >= 4) {
+                    assert.match(await p.locator('#core').innerText(), /Virtual Jaguar/i);
+                    assert.ok(await p.locator('[data-key="1"]').isVisible());
+                    assert.ok(
+                        await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                    );
+                    await p.waitForFunction(() => document.querySelector('canvas').width === 326);
+                    if (i === 4) {
+                        // Test Patterns adds red text near the top of the menu.
+                        await p.waitForTimeout(2300);
+                        if (phone) await p.locator('[data-key="8"]').tap();
+                        else await p.keyboard.press('x');
+                        await p.waitForFunction(() => {
+                            const pixels = document
+                                .querySelector('canvas')
+                                .getContext('2d')
+                                .getImageData(36, 56, 85, 14).data;
+                            return pixels.some((v, k) => k % 4 === 0 && v > 170 && pixels[k + 1] < 70);
+                        });
+                    }
+                } else if (phone && i === 2) {
                     // Flooder's title animates before accepting Start. The gameplay
                     // palette at the left edge only appears after a successful tap.
                     await p.waitForTimeout(4000);
@@ -95,10 +124,12 @@ const url = process.env.PREVIEW_URL || 'http://127.0.0.1:8000';
                 } else if (phone) await p.getByText('Start', { exact: true }).tap();
                 else await p.keyboard.press('Enter', { delay: 100 });
                 await p.locator('#save').click();
-                assert.equal(await p.locator('#status').textContent(), 'Saved');
+                await p.waitForFunction(() => document.querySelector('#status').textContent === 'Saved');
                 await p.locator('#pause').click();
                 await p.locator('#load').click();
-                assert.equal(await p.locator('#status').textContent(), 'Restored');
+                await p.waitForFunction(
+                    () => document.querySelector('#status').textContent === 'Restored',
+                );
                 console.log(width, i, 'passed');
             }
             await p.locator('#crt').click();
