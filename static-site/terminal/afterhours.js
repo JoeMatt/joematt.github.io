@@ -81,7 +81,17 @@ export async function show(first) {
         }
     };
     dialog.addEventListener('keydown', (e) => e.stopPropagation());
-    dialog.addEventListener('click', (e) => e.stopPropagation());
+    dialog.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Fragment links can stay in this document. Release both overlays
+        // before the browser scrolls to the portfolio section.
+        const link = e.target.closest('a[href]');
+        if (link && link.origin === location.origin && link.hash &&
+            !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            quit();
+            document.querySelector('site-terminal')?.close();
+        }
+    });
     dialog.showModal();
     menu.onchange = () => go(menu.value);
     function go(id) {
@@ -94,10 +104,6 @@ export async function show(first) {
         const { signal } = controller;
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
-        const later = (delay, fn) => {
-            const timer = setTimeout(fn, delay);
-            on(signal, 'abort', () => clearTimeout(timer));
-        };
         let frame,
             elapsed = 0;
         cleanup = () => {
@@ -131,7 +137,6 @@ export async function show(first) {
             on,
             signal,
             animate,
-            later,
             node,
             btn,
             reduced,

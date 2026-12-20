@@ -1,8 +1,8 @@
 // Run against make preview with Playwright and Chrome available:
-// PREVIEW_URL=http://127.0.0.1:8787 node tests/terminal/afterhours.test.cjs
+// PREVIEW_URL=http://127.0.0.1:8000 node tests/terminal/afterhours.test.cjs
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
-const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:8787').origin;
+const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:8000').origin;
 
 async function check(browser, width) {
     const phone = width === 390;
@@ -19,6 +19,15 @@ async function check(browser, width) {
         const url = new URL(route.request().url());
         if (url.origin !== origin) return route.abort();
         requested.push(url.pathname);
+        if (route.request().isNavigationRequest()) {
+            return route.fetch().then(response => route.fulfill({
+                response,
+                headers: {
+                    ...response.headers(),
+                    'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:",
+                },
+            }));
+        }
         return route.continue();
     });
     await page.goto(origin, { waitUntil: 'domcontentloaded' });
@@ -79,7 +88,12 @@ async function check(browser, width) {
         await page.waitForSelector('[data-scene="' + target + '"]');
         await exit();
     }
-    await page.keyboard.press('Escape');
+    await play('pi');
+    await page.locator('.ah-file a[href="/#experience"]').click();
+    await page.waitForSelector('.ah', { state: 'detached' });
+    await page.waitForSelector('.st-panel', { state: 'hidden' });
+    await page.waitForURL('**/#experience');
+    assert.equal(await page.locator('#drawer-experience').evaluate(el => el.open), true);
     await page.locator('.st-pi').press('Enter');
     await page.waitForSelector('.ah-file');
     await exit();
@@ -98,8 +112,18 @@ async function check(browser, width) {
         await page.keyboard.press(key);
     await page.waitForSelector('.ah-arcade');
     await exit();
+    // Simulate disabled hardware acceleration on the shared mobile link.
+    if (phone) await page.addInitScript(() => {
+        const get = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+            return kind === 'webgl' ? null : get.call(this, kind, ...args);
+        };
+    });
     await page.goto(origin + '/?egg=gibson', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.ah-marker');
+    if (!phone) await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.locator('.ah-marker').nth(3).click();
+    assert.match(await page.locator('.ah-info').innerText(), /Storage drivers/);
     await exit();
     assert.equal(new URL(page.url()).searchParams.has('egg'), false);
     assert.deepEqual(errors, []);

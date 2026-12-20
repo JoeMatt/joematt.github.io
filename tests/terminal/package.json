@@ -1,6 +1,9 @@
 {
   "private": true,
   "type": "module",
-  "scripts": { "test": "node terminal.test.mjs && REDUCE=1 node terminal.test.mjs" },
-  "devDependencies": { "jsdom": "^26.0.0" }
+  "scripts": {
+    "test": "node terminal.test.mjs && REDUCE=1 node terminal.test.mjs",
+    "test:browser": "node afterhours.test.cjs"
+  },
+  "devDependencies": { "jsdom": "^26.0.0", "playwright": "^1.56.1" }
 }
