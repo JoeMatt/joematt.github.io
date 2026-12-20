@@ -1,4 +1,4 @@
-import { launch } from './launch.js?v=2';
+import { launch } from './launch.js?v=3';
 
 async function enter(t, name) {
     t.karp.stop();
@@ -135,13 +135,14 @@ export const commands = [
     },
     {
         name: 'hire',
-        summary: 'consulting: strategy, audits, retainers',
+        summary: 'consulting · $450 working session or custom quote',
         run(args, t) {
             const l = t.config.links || {};
             t.print('Consulting offer: ', t.link('/consulting/', l.consulting || '/consulting/', false));
             if (l.email) t.print('Or write: ', t.link(l.email, `mailto:${l.email}`));
         },
     },
+    { name: 'arcade', hidden: true, summary: 'play homebrew cartridges', run() { location.assign('/arcade/'); } },
     { name: 'whoami', summary: 'who is this', run: (a, t) => (t.config.whoami || []).forEach((l) => t.print(l)) },
     {
         name: 'history',
@@ -157,6 +158,12 @@ export const commands = [
         ['gibson', 'fly through the project directory', ['zero']],
         ['wargames', 'play the prediction engine'],
         ['jurassic', 'restore perimeter power'],
+        ['manifesto', 'unfold a wallet copy of The Hacker’s Manifesto', ['wallet','hacker']],
+        ['geocities', 'visit my first homepage, remixed', ['palette','psp','mk']],
+        ['hacf', 'halt and catch fire', ['halt']],
+        ['base', 'convert a transmission', ['all','allyourbase','allurbase']],
+        ['codec', 'tune the radio', ['snake','mgs']],
+        ['unix', 'find the magic word', ['magic','ah','its',"it's"]],
         ['encom', 'enter the vector grid'],
         ['iddqd', 'toggle invulnerability in the arcade'],
         ['stack', 'Stack Panic · pack memory blocks and purge rows', ['tetris']],
@@ -166,6 +173,9 @@ export const commands = [
         name, summary, aliases, hidden: true,
         complete: () => name === 'matrix' ? ['--red', '--blue'] : [],
         run(args, t, line) {
+            if (/^hacker\b/i.test(line) && !/^hacker(?:'s)? manifesto$/i.test(line)) return t.print('Try hacker manifesto');
+            if (['all','its',"it's",'ah','halt'].includes(line.split(/\s/)[0].toLowerCase())
+                && !/^(all (ur|your) base( are belong to us)?|halt and catch fire|it'?s a unix system|ah ah ah)$/i.test(line)) return t.print('Signal lost. Try help --all.');
             if (name === 'matrix' && args.length) {
                 if (args.length !== 1 || !['--red', '--blue'].includes(args[0])) return t.print('matrix [--red | --blue]');
                 return enter(t, args[0].slice(2));

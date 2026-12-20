@@ -1,6 +1,6 @@
 // Loaded on first discovery only. All scene state dies with the dialog.
 import { stack } from './stack.js?v=1';
-import { landscape } from './landscape.js?v=1';
+import { landscape } from './landscape.js?v=2';
 import { arcade, strategy } from './games.js?v=1';
 
 const names = {
@@ -14,6 +14,12 @@ const names = {
     konami: 'Cache dash',
     stack: 'Stack Panic',
     jurassic: 'Fence fault',
+    manifesto: 'Wallet copy',
+    geocities: 'Palette Palace',
+    hacf: 'Thermal limit',
+    base: 'Base exchange',
+    codec: 'Radio silence',
+    unix: 'Island UNIX',
     hollywood: 'Build sequence',
     sandwich: 'Lunch service',
     enterprise: 'Enterprise edition',
@@ -39,7 +45,7 @@ export async function show(first) {
     if (!document.querySelector('link[data-afterhours]')) {
         const css = node('link', '');
         css.rel = 'stylesheet';
-        css.href = new URL('./afterhours.css?v=2', import.meta.url).href;
+        css.href = new URL('./afterhours.css?v=3', import.meta.url).href;
         css.dataset.afterhours = '';
         await new Promise((resolve, reject) => {
             css.onload = resolve;
@@ -165,11 +171,14 @@ export async function show(first) {
             immortal,
             quit,
         };
+        if (id === 'manifesto') return wallet(ctx);
+        if (id === 'geocities') return palace(ctx);
         if (id === 'gibson') return landscape(ctx);
         if (id === 'stack') return stack(ctx);
         if (id === 'konami') return arcade(ctx);
         if (id === 'wargames') return strategy(ctx);
         if (id === 'pi') return archive(ctx);
+        if (['hacf', 'base', 'codec', 'unix'].includes(id)) return receiver(ctx);
         if (id === 'jurassic') return fence(ctx);
         if (id === 'enterprise' || id === 'sandwich') return receipt(ctx);
         return signalScreen(ctx);
@@ -401,6 +410,7 @@ function fence({ stage, go }) {
         ),
         row,
         node('p', '', 'Light every relay. A switch flips its neighbors too.'),
+        btn('Island UNIX →', () => go('unix')),
         next,
     );
     stage.append(box);
@@ -450,4 +460,275 @@ function receipt({ id, stage, go }) {
         ),
     );
     stage.append(card);
+}
+
+// Fictional machines only. These controls never execute a shell command.
+function receiver({ id, stage, go, animate, reduced }) {
+    const box = node('div', 'ah-console ah-station');
+    const title = node('h2', '');
+    const display = node('pre', '');
+    const line = node('p', '');
+    line.setAttribute('role', 'status');
+    const row = node('div', 'ah-actions');
+    const channel = node('small', '', 'JM / SHORTWAVE     •     ' + id.toUpperCase());
+    box.append(channel, title, display, line, row);
+    stage.append(box);
+    function action(label, fn) {
+        row.append(btn(label, fn));
+    }
+    if (id === 'unix') {
+        title.textContent = 'It’s a UNIX system!';
+        display.textContent = '/island\n ├─ fences/\n ├─ kitchen/\n └─ visitors/raptors.log';
+        line.textContent = 'Mount the backup volume. Mind your manners.';
+        action('mount', () => {
+            line.textContent = 'Ah ah ah! You didn’t say the magic word.';
+        });
+        action('sudo mount', () => {
+            line.textContent = 'Even root has to ask nicely.';
+        });
+        action('please', () => {
+            line.textContent = 'Mounted /backup. One fence controller found.';
+            row.replaceChildren();
+            action('Restore power →', () => go('jurassic'));
+        });
+    } else if (id === 'base') {
+        title.textContent = 'ALL UR BASE';
+        const phrase = 'ALL YOUR BASE ARE BELONG TO US';
+        let step = 0;
+        function decode() {
+            const radix = [2, 8, 16][step];
+            display.textContent = radix
+                ? phrase
+                      .match(/.{1,5}/g)
+                      .map((s) =>
+                          [...s].map((c) => c.charCodeAt(0).toString(radix).toUpperCase()).join(' '),
+                      )
+                      .join('\n')
+                : phrase;
+            line.textContent = radix
+                ? 'Identify the number base to decode packet ' + (step + 1) + ' / 3.'
+                : 'Transmission complete. Someone set up us the build.';
+            if (!radix) {
+                row.replaceChildren();
+                action('Route to city →', () => go('gibson'));
+            }
+        }
+        for (const n of [8, 16, 2])
+            action('Base ' + n, () => {
+                if (n === [2, 8, 16][step]) {
+                    step++;
+                    decode();
+                } else line.textContent = 'Wrong channel. Count the distinct digits.';
+            });
+        decode();
+    } else if (id === 'codec') {
+        title.textContent = 'Signal lost';
+        const dial = node('input', '');
+        dial.type = 'range';
+        dial.min = 14080;
+        dial.max = 14100;
+        dial.value = 14080;
+        dial.setAttribute('aria-label', 'Radio frequency');
+        const messages = {
+            14085: 'HQ: The box is perfect camouflage. Stop committing it to Git.',
+            14096: 'OPS: Check the back of the cartridge. The build number is there.',
+        };
+        function tune() {
+            const n = Number(dial.value);
+            title.textContent = (n / 100).toFixed(2) + ' MHz';
+            display.textContent = Array.from({ length: 5 }, (_, y) =>
+                Array.from({ length: 29 }, (_, x) =>
+                    Math.round(2 + 2 * Math.sin(x * 0.55 + n)) === y
+                        ? '█'
+                        : messages[n]
+                          ? '·'
+                          : (x * y + n) % 3
+                            ? ' '
+                            : '░',
+                ).join(''),
+            ).join('\n');
+            line.textContent = messages[n] || 'Carrier lost. Try 140.85 or 140.96 MHz.';
+        }
+        dial.oninput = tune;
+        box.insertBefore(dial, line);
+        tune();
+        action('Call back', () => {
+            dial.value = 14085;
+            tune();
+        });
+        action('Emergency channel', () => {
+            dial.value = 14096;
+            tune();
+        });
+    } else {
+        box.style.setProperty('--tone', '#ffab66');
+        let level = 1;
+        const bars = ' .:-=+*#%@';
+        function draw(t) {
+            display.textContent = Array.from({ length: 8 }, (_, y) =>
+                Array.from({ length: 30 }, (_, x) => {
+                    const heat =
+                        ((y + 1) * level) / 4 + Math.sin(x * 0.5 + t * 4) + Math.sin(x * 2 - y + t * 6);
+                    return bars[Math.max(0, Math.min(9, Math.floor(heat)))];
+                }).join(''),
+            ).join('\n');
+        }
+        function update() {
+            title.textContent = level === 4 ? 'HALT AND CATCH FIRE' : level * 8 + ' MHz';
+            line.textContent =
+                level === 4
+                    ? 'CPU halted. Your warranty left the chat.'
+                    : 'Push the clock. The fan is on backorder.';
+            row.replaceChildren();
+            if (level < 4)
+                action('Overclock', () => {
+                    level++;
+                    update();
+                });
+            action('Cold boot', () => {
+                level = 1;
+                update();
+            });
+            draw(0);
+        }
+        update();
+        if (!reduced) {
+            let last = -1;
+            animate((t) => {
+                if (t - last > 0.1) {
+                    last = t;
+                    draw(t);
+                }
+            });
+        }
+    }
+}
+
+function wallet({ stage, go }) {
+    const pocket = node('div', 'ah-wallet');
+    const slip = node('article', 'ah-paper');
+    const note = node('div', '');
+    const essay = node('a', '', 'Read the Phrack reprint ↗');
+    essay.href = 'https://phrack.org/issues/14/the-conscience-of-a-hacker-reprint';
+    essay.target = '_blank';
+    essay.rel = 'noopener noreferrer';
+    note.append(
+        node('p', '', 'I used to carry a copy of The Hacker’s Manifesto in my wallet. No joke.'),
+        essay,
+    );
+    note.hidden = true;
+    const fold = btn('Unfold', () => {
+        note.hidden = !note.hidden;
+        fold.textContent = note.hidden ? 'Unfold' : 'Fold';
+        fold.setAttribute('aria-expanded', String(!note.hidden));
+    });
+    fold.setAttribute('aria-expanded', 'false');
+    slip.append(
+        node('small', '', 'THE MENTOR   /   PHRACK'),
+        node('h2', '', 'The Conscience of a Hacker'),
+        note,
+        fold,
+    );
+    pocket.append(
+        slip,
+        btn('JM / My first website →', () => go('geocities')),
+    );
+    stage.append(pocket);
+}
+
+function palace({ stage, go }) {
+    const page = node('article', 'ah-palace');
+    const editor = node('div', 'ah-editor');
+    const sprite = node('canvas', '');
+    // Original 21-column sprite, indexed like a palette editor.
+    const art = [
+        '         55555',
+        '        5444415',
+        '       544222215',
+        '      5541111115',
+        '      5114434315',
+        '       51122215',
+        '     5555122215',
+        '  55522221111555',
+        ' 52111554444222455',
+        ' 555 54442212224415',
+        '    544412111215415',
+        '    522515222515225',
+        '   5115511441515115',
+        '   5335512222155335',
+        '   555 52211225 555',
+        '      5421551225',
+        '     54215  51225',
+        '     5225    5125',
+        '     5115    5115',
+        '    51115    51115',
+        '   555555    555555',
+    ];
+    const sets = [
+        ['Ember', '#771b53', '#fc4545', '#ffef93', '#ff9662'],
+        ['Glacier', '#223366', '#2685ff', '#ccffff', '#37e8ff'],
+        ['Orchid', '#62127e', '#be5cf9', '#ffeeff', '#ff87de'],
+        ['Phosphor', '#166744', '#61d55c', '#faffc1', '#91ffba'],
+    ];
+    sprite.width = 21;
+    sprite.height = art.length;
+    const g = sprite.getContext('2d');
+    const tools = node('div', '');
+    const label = node('strong', '');
+    const colors = node('div', 'ah-swatches');
+    const script = node('p', '');
+    const options = node('div', 'ah-actions');
+    const branches = [
+        'The tournament bracket has a blank slot. SIGN enters your name. SWAP sends your reflection into the arena.',
+        'You sign. The ink runs up your arm and the arena dissolves into a grid of pixels. You’ve won the right to edit the rules.',
+        'Your reflection wins. It steps through the glass, takes your place and leaves you in charge of the other side.',
+    ];
+    function story(index) {
+        script.textContent = branches[index];
+        options.replaceChildren();
+        if (index === 0)
+            options.append(
+                btn('Sign', () => story(1)),
+                btn('Swap', () => story(2)),
+            );
+        else options.append(btn('Try another ending', () => story(0)));
+    }
+    function paint(i) {
+        const palette = sets[i];
+        label.textContent = palette[0] + '.pal';
+        for (const [y, row] of art.entries())
+            for (const [x, v] of [...row].entries()) {
+                if (v === ' ') continue;
+                g.fillStyle = v === '5' ? '#080320' : palette[Number(v)];
+                g.fillRect(x, y, 1, 1);
+            }
+        sprite.setAttribute('aria-label', palette[0] + ' fighter');
+        [...colors.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    }
+    sets.forEach(([name, , color], i) => {
+        const b = btn('', () => paint(i));
+        b.setAttribute('aria-label', name);
+        b.title = name;
+        b.style.backgroundColor = color;
+        colors.append(b);
+    });
+    tools.append(node('small', '', 'PALETTE EDITOR'), label, colors);
+    editor.append(sprite, tools);
+    page.append(
+        node('small', '', '★  GEO CITIES  /  HOMEPAGE REMIX  ★'),
+        node('h2', '', 'Palette Palace'),
+        node(
+            'p',
+            '',
+            'My first website was a Mortal Kombat fan fiction site on GeoCities. I used Paint Shop Pro to swap character palettes and dreamed up alternate plot lines.',
+        ),
+        editor,
+        node('strong', '', 'NEW STORY / THE EMPTY SLOT'),
+        script,
+        options,
+        btn('← Wallet copy', () => go('manifesto')),
+    );
+    stage.append(page);
+    paint(0);
+    story(0);
 }

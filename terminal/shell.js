@@ -1,6 +1,6 @@
 // The open terminal: a dialog with an output log, a prompt, history and tab
 // completion. Loaded only on first open.
-import { commands, findCommand } from './commands.js?v=7';
+import { commands, findCommand } from './commands.js?v=8';
 import { createKarp } from './karp.js?v=1';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -149,6 +149,7 @@ export function createShell(host, ctx) {
         }
         try {
             if (cmd.hidden && cmd.name !== 'crt') panel.classList.add('st-egg');
+            host.write('> ' + cmd.name);
             await cmd.run(args, t, line);
         } catch (err) {
             t.print(t.dim(`${name}: something went wrong`));
