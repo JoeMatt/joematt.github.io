@@ -102,6 +102,61 @@
             }
           }
         }
+      },
+      {
+        "description": "Same-origin visitor network estimate",
+        "expression": "(http.host eq \"joemattiello.dev\" and http.request.uri.path eq \"/trace.txt\")",
+        "action": "rewrite",
+        "enabled": true,
+        "action_parameters": {
+          "headers": {
+            "cache-control": {
+              "operation": "set",
+              "value": "private, no-store, max-age=0"
+            },
+            "access-control-allow-origin": {
+              "operation": "remove"
+            },
+            "cross-origin-resource-policy": {
+              "operation": "set",
+              "value": "same-origin"
+            },
+            "x-trace-city": {
+              "operation": "set",
+              "expression": "ip.src.city"
+            },
+            "x-trace-region": {
+              "operation": "set",
+              "expression": "ip.src.region"
+            },
+            "x-trace-lat": {
+              "operation": "set",
+              "expression": "ip.src.lat"
+            },
+            "x-trace-lon": {
+              "operation": "set",
+              "expression": "ip.src.lon"
+            },
+            "x-trace-asn": {
+              "operation": "set",
+              "expression": "to_string(ip.src.asnum)"
+            }
+          }
+        }
+      },
+      {
+        "description": "Allow private range check on security page",
+        "expression": "(http.host eq \"joemattiello.dev\" and http.request.uri.path in {\"/security/\" \"/security/index.html\"})",
+        "action": "rewrite",
+        "enabled": true,
+        "action_parameters": {
+          "headers": {
+            "content-security-policy": {
+              "operation": "set",
+              "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://api.pwnedpasswords.com/range/ https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+            }
+          }
+        }
       }
     ]
   },
@@ -161,6 +216,61 @@
               "Content-Security-Policy": {
                 "operation": "set",
                 "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com https://app.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-src https://app.cal.com https://cal.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+              }
+            }
+          }
+        },
+        {
+          "description": "Same-origin visitor network estimate",
+          "expression": "(http.host eq \"joemattiello.dev\" and http.request.uri.path eq \"/trace.txt\")",
+          "action": "rewrite",
+          "enabled": true,
+          "action_parameters": {
+            "headers": {
+              "cache-control": {
+                "operation": "set",
+                "value": "private, no-store, max-age=0"
+              },
+              "access-control-allow-origin": {
+                "operation": "remove"
+              },
+              "cross-origin-resource-policy": {
+                "operation": "set",
+                "value": "same-origin"
+              },
+              "x-trace-city": {
+                "operation": "set",
+                "expression": "ip.src.city"
+              },
+              "x-trace-region": {
+                "operation": "set",
+                "expression": "ip.src.region"
+              },
+              "x-trace-lat": {
+                "operation": "set",
+                "expression": "ip.src.lat"
+              },
+              "x-trace-lon": {
+                "operation": "set",
+                "expression": "ip.src.lon"
+              },
+              "x-trace-asn": {
+                "operation": "set",
+                "expression": "to_string(ip.src.asnum)"
+              }
+            }
+          }
+        },
+        {
+          "description": "Allow private range check on security page",
+          "expression": "(http.host eq \"joemattiello.dev\" and http.request.uri.path in {\"/security/\" \"/security/index.html\"})",
+          "action": "rewrite",
+          "enabled": true,
+          "action_parameters": {
+            "headers": {
+              "content-security-policy": {
+                "operation": "set",
+                "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://plausible.io https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://api.pwnedpasswords.com/range/ https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://plausible.io https://*.clarity.ms https://c.clarity.ms https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
               }
             }
           }
