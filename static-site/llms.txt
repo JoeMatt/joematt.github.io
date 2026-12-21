@@ -88,6 +88,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-18 — [Virtual Jaguar libretro: the gdb stub can now step, break and read registers](https://joemattiello.dev/blog/virtual-jaguar-pr-1330/) — PR #1330 merged on 2026-12-18: 16 commits across 17 files, +2,773 / −148. LLDB can now halt, step and set breakpoints on the 68K, and on the GPU and DSP through `monitor target`. Before this, the stub could only read memory.
 - 2026-12-18 — [A performance adviser for Jaguar homebrew in Virtual Jaguar libretro](https://joemattiello.dev/blog/virtual-jaguar-pr-1316/) — PR #1316 adds a Performance Adviser to the Virtual Jaguar libretro core. It reports per-processor costs and ranked hints for homebrew developers, in 19 commits across 30 files, with 3,388 lines added and 28 removed.
 - 2026-12-18 — [Virtual Jaguar libretro now flags bus-level hardware hazards](https://joemattiello.dev/blog/virtual-jaguar-pr-1318/) — PR #1318 adds five bus-level hazard checks under `virtualjaguar_hw_hazards` and a one-line deadlock report to the crash watchdog. 13 commits, 23 files, +2,087/−67.
 - 2026-12-15 — [Provenance's Gambatte core moves to gambatte-core and Core-Gambatte v0.2.0](https://joemattiello.dev/blog/provenance-pr-4012/) — PR #4012 drops Gambatte's vendored 2014-era engine for the gambatte-core fork. It touches 146 files across 3 commits, with 135 lines added and 29,222 deleted.
