@@ -88,6 +88,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-18 — [Virtual Jaguar libretro: per-access bus trace and DRAM page counters](https://joemattiello.dev/blog/virtual-jaguar-pr-1319/) — PR #1319 adds DRAM row-hit, page-miss, refresh and 68K handover counters to the bus profiler, plus a bounded per-access bus trace. 22 commits, 28 files, +3,337/−74.
 - 2026-12-18 — [Virtual Jaguar's CPU debugger now shows rmac source lines](https://joemattiello.dev/blog/virtual-jaguar-pr-1321/) — PR #1321 lets the CPU debugger in Virtual Jaguar libretro read rmac `-l` listings and print `file:line  source` beside the disassembly. It was merged on 2026-12-18 with 23 commits across 36 files, adding 3,392 lines and removing 45.
 - 2026-12-18 — [Virtual Jaguar libretro gets a per-processor hot-spot profiler](https://joemattiello.dev/blog/virtual-jaguar-pr-1322/) — PR #1322 adds a profiler that reports the top PCs for the 68K, GPU and DSP. 21 commits across 23 files, +2,864/−98 lines.
 - 2026-12-18 — [Virtual Jaguar libretro: a per-instruction GPU/DSP trace with a stall column](https://joemattiello.dev/blog/virtual-jaguar-pr-1327/) — PR #1327 adds an opt-in instruction trace for the Jaguar's GPU and DSP that shows the wait cycles and wait reason on every row. 24 commits, 20 files, +3762/−53.
