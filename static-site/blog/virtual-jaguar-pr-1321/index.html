@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Virtual Jaguar&#x27;s CPU debugger now shows rmac source lines · Joseph Mattiello</title>
 <meta name="description" content="PR #1321 lets the CPU debugger in Virtual Jaguar libretro read rmac `-l` listings and print `file:line  source` beside the disassembly. It was merged on 2026-12-18 with 23 commits across 36 files, adding 3,392 lines and removing 45.">
 <link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-pr-1321/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-pr-1321</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1321" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1321</a>, shipped 2026-12-18.</li>
-    <li>Numbers from the GitHub API on 2026-12-20: 23 commits, 36 files, +3,392 / -45.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 220 words, stddev 8.7, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/1321" target="_blank" rel="noopener">PR #1321</a> merged on 2026-12-18. The CPU debugger in Virtual Jaguar libretro can now load an rmac listing and show source lines next to the disassembly.</p>
 
 <p>Before this, the debugger showed symbol names only.</p>
@@ -568,7 +556,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>I built the fixture listing in the tests by hand to match the columns in rmac's <code>listing.c</code>. rmac didn't produce it. If you have a project that builds with rmac, please run <code>rmac -l</code> on it, load the output with <code>--listing</code>, and report whether the source lines land where they should.</p>
 
 <p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1321" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1321</a>. Merge commit <code>cd0f875</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
