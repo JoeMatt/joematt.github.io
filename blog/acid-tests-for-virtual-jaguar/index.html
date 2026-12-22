@@ -522,7 +522,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <h2>What landed</h2>
 
-<p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/130" target="_blank" rel="noopener">PR #130</a> against <code>libretro/virtualjaguar-libretro</code>: 142 strict hardware-conformance tests across 13 categories, all written in 68K assembly that runs inside the emulator. Each test writes a pass/fail signature to a known RAM address. A host-side runner reads the signature back. 122/142 pass on <code>develop</code> today.</p>
+<p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/130" target="_blank" rel="noopener">PR #130</a> against <code>libretro/virtualjaguar-libretro</code>: 142 strict hardware-conformance tests across 13 categories, all written in 68K assembly that runs inside <a href="https://virtualjaguar.org/">Virtual Jaguar</a>. Each test writes a pass/fail signature to a known RAM address. A host-side runner reads the signature back. 122/142 pass on <code>develop</code> today.</p>
 
 <p>The 19 failures are real emulator bugs (or unmodelled hardware behavior). Each FAILing test is a checked-in regression gate. When somebody fixes the underlying bug, the test goes GREEN automatically.</p>
 
