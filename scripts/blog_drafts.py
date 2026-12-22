@@ -823,6 +823,12 @@ def render_page(root: Path, *, slug: str, title_html: str, dek_html: str, date: 
     template = (root / TEMPLATE_PATH).read_text(encoding="utf-8")
     title_text = strip_tags(title_html)
     body = body_html.strip()
+    # A release or pull request on GitHub and the emulator site serve different purposes.
+    if (slug.startswith("virtual-jaguar-") or
+            ("Atari Jaguar" in tags and "github.com/libretro/virtualjaguar-libretro/" in body)):
+        if not re.search(r"""href\s*=\s*["']https://virtualjaguar\.org(?:/|["'])""", body, re.I):
+            body += ('\n\n<p>See the <a href="https://virtualjaguar.org/">Virtual Jaguar</a> '
+                     'site for current builds and setup instructions.</p>')
     if draft:
         banner = (
             '<div data-blog-draft="true" style="background:#b45309;color:#fff;'

@@ -185,6 +185,19 @@ class RootCase(unittest.TestCase):
 
 
 class HelperTests(unittest.TestCase):
+    def test_jaguar_project_link(self):
+        def article(slug, body):
+            page = bd.render_page(REPO, slug=slug, title_html="Release", dek_html="New build",
+                                  date="2026-12-21", tags=["Atari Jaguar"], body_html=body, draft=False)
+            return page.split('<article class="body">')[1].split('<div class="section-rule">')[0]
+
+        link = 'href="https://virtualjaguar.org/"'
+        self.assertIn(link, article("virtual-jaguar-pr-42", "<p>Debugging</p>"))
+        self.assertNotIn(link, article("jaguar-240p", "<p>Test suite</p>"))
+        self.assertEqual(article("virtual-jaguar-4", f'<p><a {link}>Site</a></p>').count(link), 1)
+        self.assertIn(link, article("gpu-traces", '<a href="https://github.com/libretro/virtualjaguar-libretro/pull/1">PR</a>'))
+
+
     def test_version_slug_matches_existing_post_slugs(self):
         self.assertEqual(bd.version_slug("v3.0.0"), "3-0-0")
         self.assertEqual(bd.version_slug("3.4.0"), "3-4-0")
