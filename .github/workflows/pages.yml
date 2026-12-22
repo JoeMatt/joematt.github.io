@@ -35,6 +35,15 @@ jobs:
       - name: Export published Jaguar posts for virtualjaguar.org
         run: python3 scripts/jaguar_feed.py
 
+      - name: Validate sitemap and prepare IndexNow
+        run: python3 .github/indexnow.py build static-site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-pages
+          path: indexnow-pages.json
+          retention-days: 2
+          overwrite: true
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -42,3 +51,25 @@ jobs:
           publish_dir: ./static-site
           publish_branch: gh-pages
           cname: joemattiello.dev
+
+  indexnow:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-pages
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - run: python3 .github/indexnow.py notify
