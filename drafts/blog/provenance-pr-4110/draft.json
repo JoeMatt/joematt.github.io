@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "provenance-pr-4110",
+  "title": "Provenance #4110: streaming resampler, live AUv3 effects, a mixer send and spatial audio",
+  "dek": "Merged 2026-12-22 as PR #4110: 3 commits across 33 files, +1,691 / −657. It covers the DSP resampler, live Audio Unit inserts, a mixer output, and 5.1 and spatial headphone modes.",
+  "date": "2026-12-22",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "iOS",
+    "tvOS"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/Provenance",
+    "kind": "pull_request",
+    "pull_request": 4110,
+    "url": "https://github.com/Provenance-Emu/Provenance/pull/4110"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 3,
+    "files": 33,
+    "additions": 1691,
+    "deletions": 657,
+    "merge_commit": "6d207d4e9701ca56d62836cb987603913100e52f"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "WARN",
+    "words": 429,
+    "em_dashes": 0,
+    "sentence_stddev": 6.0
+  },
+  "generated": "2026-12-22"
+}
