@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-pr-1328",
+  "title": "Virtual Jaguar libretro: one-shot hardware-state dump with `--dump-hw`",
+  "dek": "PR #1328 adds a single report covering TOM, JERRY, the blitter, the object list, GPU/DSP, 68K and interrupt state, as text or JSON. 12 commits across 27 files, +3010/-38, merged 2026-12-18.",
+  "date": "2026-12-18",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "pull_request",
+    "pull_request": 1328,
+    "url": "https://github.com/libretro/virtualjaguar-libretro/pull/1328"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 12,
+    "files": 27,
+    "additions": 3010,
+    "deletions": 38,
+    "merge_commit": "3ca6a08dcf3f76ff619054b93333be6106da9666"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 318,
+    "em_dashes": 0,
+    "sentence_stddev": 9.7
+  },
+  "generated": "2026-12-22"
+}
