@@ -88,6 +88,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-22 — [Provenance #4110: streaming resampler, live AUv3 effects, a mixer send and spatial audio](https://joemattiello.dev/blog/provenance-pr-4110/) — Merged 2026-12-22 as PR #4110: 3 commits across 33 files, +1,691 / −657. It covers the DSP resampler, live Audio Unit inserts, a mixer output, and 5.1 and spatial headphone modes.
 - 2026-12-18 — [Virtual Jaguar libretro: one-shot hardware-state dump with `--dump-hw`](https://joemattiello.dev/blog/virtual-jaguar-pr-1328/) — PR #1328 adds a single report covering TOM, JERRY, the blitter, the object list, GPU/DSP, 68K and interrupt state, as text or JSON. 12 commits across 27 files, +3010/-38, merged 2026-12-18.
 - 2026-12-17 — [Virtual Jaguar libretro v3.16.0: recording in the app, Super Burnout's right channel back](https://joemattiello.dev/blog/virtual-jaguar-pr-1301/) — v3.16.0 merged on 2026-12-17 with 205 commits across 344 files, +63,688/-853 lines. With default settings it makes one emulation change: Super Burnout's right audio channel is no longer silent.
 - 2026-12-18 — [Virtual Jaguar libretro: the gdb stub can now step, break and read registers](https://joemattiello.dev/blog/virtual-jaguar-pr-1330/) — PR #1330 merged on 2026-12-18: 16 commits across 17 files, +2,773 / −148. LLDB can now halt, step and set breakpoints on the 68K, and on the GPU and DSP through `monitor target`. Before this, the stub could only read memory.
