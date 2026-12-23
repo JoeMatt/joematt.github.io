@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>vjbench: a headless Virtual Jaguar benchmark that prints JSON for CI · Joseph Mattiello</title>
 <meta name="description" content="PR #1303 adds `test/tools/vjbench` to virtualjaguar-libretro. It boots a ROM, runs N frames with optional scripted button presses, and prints one JSON object. It merged on 2026-12-16 at 19 commits, 19 files, +2,427/−10.">
 <link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-pr-1303/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-pr-1303</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,18 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1303" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1303</a>, shipped 2026-12-16.</li>
-    <li>Numbers from the GitHub API on 2026-12-23: 19 commits, 19 files, +2,427 / -10.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: WARN: 0 em-dashes / 419 words, stddev 6.0, 1 violation. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-    <li>WARN sentence stddev: sentence-length stddev 6.0 (threshold 6.0)</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/1303" target="_blank" rel="noopener">PR #1303</a> merged on 2026-12-16 as <code>dc6cddc</code>. It adds <code>test/tools/vjbench</code>, a headless benchmark built on the existing test harness. You give it a ROM and a frame count. It boots the ROM, optionally presses buttons on a script, runs the frames, and prints one JSON object.</p>
 
 <p>Button presses use <code>--press FRAME:BUTTON[:HOLD]</code>.</p>
@@ -570,7 +557,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1303" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1303</a>. Merge commit <code>dc6cddc</code>.</p>
 
 <p>See the <a href="https://virtualjaguar.org/">Virtual Jaguar</a> site for current builds and setup instructions.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
@@ -587,7 +573,7 @@ footer.page a:hover { color: var(--accent-green); }
 </aside>
 
 <nav class="article-foot-nav">
-    <a href="/blog/provenance-pr-4110/">← Previous: Provenance #4110</a>
+    <a href="/blog/virtual-jaguar-pr-1286/">← Previous: Recording on macOS without ffmpeg in Virtual Jaguar libretro</a>
     <a href="/blog/">All posts →</a>
 </nav>
 
