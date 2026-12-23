@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Provenance #4118: a controller can drive the iOS library, sheets and Settings · Joseph Mattiello</title>
 <meta name="description" content="Merged 2026-12-23: 20 commits, 134 files, 2,106 lines added and 589 removed. The iOS library no longer stops answering a pad after a game, and the game menu, Settings and sheets now work without touch.">
 <link rel="canonical" href="https://joemattiello.dev/blog/provenance-pr-4118/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish provenance-pr-4118</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">Provenance-Emu/Provenance#4118</a>, shipped 2026-12-23.</li>
-    <li>Numbers from the GitHub API on 2026-12-23: 20 commits, 134 files, +2,106 / -589.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 840 words, stddev 6.3, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">PR #4118</a> adds controller navigation to the iOS library, to everything presented over it, and to Settings. Merge commit <code>69854db27dcf16fae17fed1d287af681a3af2f33</code>. I requested it as a Claude Code task, and the PR carries the <code>[Agent]</code> tag.</p>
 
 <p>Two things were broken before this. The library could stop answering a controller. And nothing presented on top of it (the hold-A game menu, Settings, sheets) could be used without touching the screen.</p>
@@ -606,7 +594,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>The library header buttons can't be reached from the pad yet.</p>
 
 <p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">Provenance-Emu/Provenance#4118</a>. Merge commit <code>69854db</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
@@ -623,7 +610,7 @@ footer.page a:hover { color: var(--accent-green); }
 </aside>
 
 <nav class="article-foot-nav">
-    <a href="/blog/provenance-pr-4110/">← Previous: Provenance #4110</a>
+    <a href="/blog/virtual-jaguar-pr-1303/">← Previous: vjbench</a>
     <a href="/blog/">All posts →</a>
 </nav>
 
