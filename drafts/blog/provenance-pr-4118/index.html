@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="blog-draft" content="true">
+<title>Provenance #4118: a controller can drive the iOS library, sheets and Settings · Joseph Mattiello</title>
+<meta name="description" content="Merged 2026-12-23: 20 commits, 134 files, 2,106 lines added and 589 removed. The iOS library no longer stops answering a pad after a game, and the game menu, Settings and sheets now work without touch.">
+<link rel="canonical" href="https://joemattiello.dev/blog/provenance-pr-4118/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Provenance #4118: a controller can drive the iOS library, sheets and Settings">
+<meta property="og:description" content="Merged 2026-12-23: 20 commits, 134 files, 2,106 lines added and 589 removed. The iOS library no longer stops answering a pad after a game, and the game menu, Settings and sheets now work without touch.">
+<meta property="og:url" content="https://joemattiello.dev/blog/provenance-pr-4118/">
+<meta property="og:image" content="https://joemattiello.dev/img/og-card.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:author" content="Joseph Mattiello">
+<meta property="article:tag" content="Open Source">
+<meta property="article:tag" content="Emulation">
+<meta property="article:tag" content="iOS">
+<meta property="article:tag" content="tvOS">
+
+<!-- JSON-LD: Article -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Provenance #4118: a controller can drive the iOS library, sheets and Settings",
+    "datePublished": "2026-12-23",
+    "author": { "@id": "https://joemattiello.dev/#person" },
+    "publisher": { "@id": "https://joemattiello.dev/#person" },
+    "url": "https://joemattiello.dev/blog/provenance-pr-4118/"
+}
+</script>
+
+<link rel="icon" href="/favicon.ico">
+<!-- shell-head -->
+<link rel="stylesheet" href="/css/shell.css?v=1">
+<link rel="stylesheet" href="/catalog/directory.css?v=2">
+<!-- /shell-head -->
+<style>
+/* Self-hosted fonts */
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/space-mono-v17-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-v15-latin-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-v24-latin-500.woff2') format('woff2');
+}
+
+:root {
+    --bg-deep: #06070b;
+    --bg-base: #0b0d12;
+    --bg-surface: #11141a;
+    --bg-card: #171b23;
+    --bg-card-hover: #1c2029;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-glow: rgba(0,229,153,0.15);
+    --accent-green: #00e599;
+    --accent-green-dim: #00b377;
+    --accent-cyan: #00c2ff;
+    --accent-amber: #f0a030;
+    --accent-pink: #ff4088;
+    --text-primary: #e4e6ea;
+    --text-secondary: #b3b6bc;
+    --text-muted: #555960;
+    --font-display: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    font-size: 17px;
+}
+a { color: var(--accent-green); text-decoration: none; transition: color 0.2s; border-bottom: 1px solid rgba(0,229,153,0.25); }
+a:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+/* Nav */
+.page-crumbs {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(6,7,11,0.85);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-brand { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); }
+.nav-brand a { color: var(--text-primary); border-bottom: none; }
+.nav-brand .at { color: var(--accent-green); }
+.nav-brand .crumb { color: var(--text-muted); margin: 0 0.4rem; }
+.nav-brand .here { color: var(--accent-green); }
+.nav-back {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav-back { border-bottom: 1px solid var(--border-subtle); }
+.nav-back:hover { border-color: var(--border-glow); color: var(--accent-green); }
+
+/* Article header */
+header.article-head {
+    padding: 4rem 0 2rem;
+}
+.byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.byline .author { color: var(--accent-green); }
+.byline .author a { color: var(--accent-green); border-bottom: none; }
+.byline .divider { color: var(--text-muted); }
+h1.headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+.dek {
+    font-size: 1.18rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+}
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.head-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 1rem 0 0;
+}
+
+/* Article body */
+article.body {
+    padding: 2rem 0 3rem;
+}
+article.body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+article.body h2 .num {
+    color: var(--accent-green);
+    font-size: 0.8em;
+    margin-right: 0.5rem;
+    font-weight: 400;
+}
+article.body h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 2rem 0 0.85rem;
+    color: var(--text-primary);
+}
+article.body p {
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+article.body p code, article.body li code, article.body td code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    color: var(--accent-green);
+}
+article.body ul, article.body ol {
+    margin: 0 0 1.5rem 1.5rem;
+    color: var(--text-primary);
+}
+article.body li { margin-bottom: 0.5rem; }
+article.body strong { color: var(--text-primary); font-weight: 600; }
+article.body em { color: var(--text-primary); font-style: italic; }
+article.body blockquote {
+    border-left: 3px solid var(--accent-green);
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+article.body pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+article.body pre code {
+    font-family: var(--font-mono);
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+article.body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+article.body th, article.body td {
+    padding: 0.55rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+article.body th {
+    background: var(--bg-card);
+    color: var(--accent-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+}
+article.body td.num, article.body th.num { text-align: right; font-variant-numeric: tabular-nums; }
+article.body tr.total td { background: var(--bg-card); color: var(--text-primary); font-weight: 700; border-top: 1px solid var(--border-glow); }
+.callout {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin: 1.75rem 0;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+}
+.callout strong { color: var(--accent-cyan); }
+.section-rule {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 3rem 0 0;
+}
+
+/* About author */
+.about-author {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.25rem 2.5rem;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.about-author::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+}
+.about-author h3 {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-green);
+    margin-bottom: 0.85rem;
+}
+.about-author .author-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+.about-author p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.about-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.about-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.about-cta:hover { border-color: var(--border-glow); color: var(--accent-green); }
+.about-cta.primary {
+    background: var(--accent-green);
+    color: var(--bg-deep);
+    border-color: var(--accent-green);
+    font-weight: 700;
+}
+.about-cta.primary:hover { background: #33edb3; color: var(--bg-deep); }
+
+/* Article footer nav */
+.article-foot-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.article-foot-nav a { color: var(--text-secondary); border-bottom: none; }
+.article-foot-nav a:hover { color: var(--accent-green); }
+
+/* Footer */
+footer.page {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+footer.page p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+footer.page a { color: var(--text-secondary); border-bottom: none; }
+footer.page a:hover { color: var(--accent-green); }
+
+@media (max-width: 700px) {
+    body { font-size: 16px; }
+    h1.headline { font-size: 1.7rem; }
+    .about-author { padding: 1.75rem 1.5rem; }
+    article.body pre { font-size: 0.78rem; padding: 1rem; }
+    article.body table { font-size: 0.78rem; }
+    article.body th, article.body td { padding: 0.45rem 0.55rem; }
+}
+</style>
+    <!-- Google Analytics 4 (G-M7RHED399Z) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHED399Z"></script>
+    <script src="/js/ga.js"></script>
+</head>
+<body>
+<!-- site-shell -->
+<div class="site-bg" id="siteBg" aria-hidden="true"><canvas id="siteCanvas"></canvas></div>
+<nav id="nav">
+    <a class="nav-logo" href="/" aria-label="joemattiello.dev home">joe<span>@</span>mattiello <span>~$</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#about">About</a></li>
+        <li><details id="project-menu"><summary>Projects</summary><div class="project-menu-panel">
+            <div class="project-menu-groups"><!-- catalog-menu --><div><strong>Emulators</strong><a href="https://provenance-emu.com">Provenance</a><a href="https://icube-emu.com">iCube</a><a href="https://ifly-emu.com">iFly</a><a href="https://virtualjaguar.org/app.html">Virtual Jaguar</a><a href="https://github.com/JoeMatt/atari_jaguar_240p_test_suite">Jaguar 240p Test Suite</a></div>
+<div><strong>Storage &amp; drivers</strong><a href="https://joemattiello.dev/drobo-driverkit/">Drobo DriverKit</a><a href="https://joemattiello.dev/usbsmart/">USBSmart</a><a href="https://joemattiello.dev/DriveManager/">DriveManager</a><a href="https://github.com/JoeMatt/drivelink">DriveLink</a></div>
+<div><strong>Apps &amp; servers</strong><a href="https://sidestore.io">SideStore</a><a href="https://provenance-emu.com/emulator-content-server/">Emulator Content Server</a></div>
+<div><strong>Swift libraries</strong><a href="https://github.com/RxSwiftCommunity/RxReachability">RxReachability</a><a href="https://github.com/RxSwiftCommunity/RxRealm">RxRealm</a><a href="https://github.com/HeroTransitions/Hero">Hero Transitions</a></div><!-- end-catalog-menu --></div>
+            <footer><a href="/#projects">Featured projects</a><a href="/#opensource">Search all repositories →</a><span class="menu-wikis">Wikis &amp; docs: <a href="https://wiki.provenance-emu.com">Provenance</a><a href="https://virtualjaguar.org/">Virtual Jaguar</a><a href="https://github.com/Provenance-Emu/emulator-content-server/wiki">Content Server</a></span></footer>
+        </div></details></li>
+        <li><a href="/#impact">Impact</a></li>
+        <li><a href="/consulting/">Hire</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/blog/">Writing</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#opensource">Open Source</a></li>
+        <li><a href="/#press">Recognition</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#beyond">Life</a></li>
+    </ul>
+    <button class="search-trigger" id="searchTrigger" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search <kbd>⌘K</kbd>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<!-- /site-shell -->
+
+<div id="page" data-page="blog-post">
+<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish provenance-pr-4118</code>.</div>
+<div class="page-crumbs">
+    <div class="container-wide nav-row">
+        <div class="nav-brand">
+            <a href="/">joe<span class="at">@</span>mattiello</a>
+            <span class="crumb">/</span>
+            <a href="/blog/" style="color:var(--text-secondary);border-bottom:none">blog</a>
+            <span class="crumb">/</span>
+            <span class="here">provenance-pr-4118</span>
+        </div>
+        <a href="/blog/" class="nav-back">← All posts</a>
+    </div>
+</div>
+
+<header class="article-head">
+    <div class="container">
+        <div class="byline">
+            <span class="author">By <a href="/">Joseph Mattiello</a></span>
+            <span class="divider">·</span>
+            <span>2026-12-23</span>
+            <span class="divider">·</span>
+            <span>4 min read</span>
+        </div>
+        <h1 class="headline">Provenance #4118: a controller can drive the iOS library, sheets and Settings</h1>
+        <p class="dek">Merged 2026-12-23: 20 commits, 134 files, 2,106 lines added and 589 removed. The iOS library no longer stops answering a pad after a game, and the game menu, Settings and sheets now work without touch.</p>
+        <div class="tags-row">
+            <span class="tag">Open Source</span>
+            <span class="tag">Emulation</span>
+            <span class="tag">iOS</span>
+            <span class="tag">tvOS</span>
+        </div>
+        <div class="head-rule"></div>
+    </div>
+</header>
+
+<main>
+<article class="body">
+<div class="container">
+
+<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
+<strong>Editor notes. Removed on publish.</strong>
+<ul>
+    <li>Source: <a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">Provenance-Emu/Provenance#4118</a>, shipped 2026-12-23.</li>
+    <li>Numbers from the GitHub API on 2026-12-23: 20 commits, 134 files, +2,106 / -589.</li>
+    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
+    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 840 words, stddev 6.3, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
+</ul>
+</aside>
+
+<!-- post-body:begin -->
+<p><a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">PR #4118</a> adds controller navigation to the iOS library, to everything presented over it, and to Settings. Merge commit <code>69854db27dcf16fae17fed1d287af681a3af2f33</code>. I requested it as a Claude Code task, and the PR carries the <code>[Agent]</code> tag.</p>
+
+<p>Two things were broken before this. The library could stop answering a controller. And nothing presented on top of it (the hold-A game menu, Settings, sheets) could be used without touching the screen.</p>
+
+<h2>Why the library went deaf</h2>
+
+<p>There were three causes.</p>
+
+<p><code>GamepadManager</code> attached <code>valueChangedHandler</code>s to one controller's buttons. An element holds one handler. Dolphin, PPSSPP, emuThree and <code>PVRemappedController</code> all replace it, so after a game on one of those cores the library heard nothing until the pad reconnected. A second pad never navigated at all.</p>
+
+<p>The paged library keeps Home alive next to the system pages. Home's subscription never checked whether Home was on screen. Pressing A on a system page also launched whatever Home's hidden cursor was sitting on.</p>
+
+<p>The UIKit settings and library screens removed in <code>d500606cb0</code> were the only ones <code>PVControllerManager</code>'s table navigation could drive. Their SwiftUI replacements had no controller navigation.</p>
+
+<h2>Sampling instead of handlers</h2>
+
+<p><code>GamepadManager</code> now samples every connected controller on a display link and installs no handlers. The sampling lives in <code>GamepadNavigationSampler</code>, which tracks edges, the first-repeat delay and the repeat rate. No core can take the input away because there's nothing to replace.</p>
+
+<p>Home, the Continue banner and the system pages now act only when they are the page on screen with nothing over them. <code>PVAlert</code> blocks the library behind it with counted <code>beginModalInput()</code> / <code>endModalInput()</code> calls.</p>
+
+<p>Sampled input is never taken away, so the library has to stand down on its own. It now does that while a game runs or while anything is presented over it. Without this, A in a game also pressed the tile behind it ("Cannot open new game"). Network Play opened from the game menu also left the library moving behind it.</p>
+
+<p>Hold A opens the game menu on Home now. Before, it only did that on the system pages.</p>
+
+<h2>A cursor for presented screens</h2>
+
+<p><code>ControllerFocusEngine</code> is a cursor for any presented screen that doesn't have its own. It moves a ring over list rows, toggles, text fields, bar buttons and menu items of the topmost presented view controller, and it scrolls the list. A presses. B ends text entry, goes back a level or closes the sheet.</p>
+
+<p>Screens with their own cursor are left alone: the pause menu, Network Play, Nearby Libraries, core options and the log.</p>
+
+<p>Most of the diff comes from one SwiftUI limitation. A SwiftUI button with a style, or a <code>NavigationLink</code>, has no UIKit view and takes touches inside SwiftUI. Nothing outside can find or press it. SwiftUI also builds no accessibility tree unless an assistive technology is running. So buttons and links now report themselves:</p>
+
+<ul>
+    <li><code>controllerButtonStyle(_:)</code> is <code>buttonStyle(_:)</code> plus a marker the cursor can find and trigger.</li>
+    <li><code>ControllerNavigationLink</code> is a link the cursor can open.</li>
+    <li>On tvOS both are plain SwiftUI.</li>
+</ul>
+
+<p>The switch was mechanical: 108 view files, 292 styles, 66 links.</p>
+
+<h2>Typing with a pad</h2>
+
+<p><code>ControllerKeyboard.swift</code> adds a keyboard for the controller. A on a text field opens a sheet of keys the cursor moves over. X deletes, Y types a space, B closes. On the library, Y opens it for the filter field.</p>
+
+<h2>Checked in the simulator</h2>
+
+<p>A debug endpoint presses navigation buttons, so this can be checked without a controller: <code>POST /api/debug/gamepad {"buttons":"down,confirm","duration_ms":100}</code>.</p>
+
+<p>With simulated presses in the iOS simulator:</p>
+
+<ul>
+    <li>Home and system pages: move, A launches, hold A opens the game menu, L1/R1 switch pages, Options opens the side menu.</li>
+    <li>Game menu sheet: the cursor moves and scrolls, skips headers and disabled rows, A opens Core Options, B closes.</li>
+    <li>Side menu: move, A opens Settings and library pages.</li>
+    <li>Settings: tabs, the search field and rows take the cursor, A opens Systems, B goes back.</li>
+    <li>An alert over a running game is answered with the pad.</li>
+    <li>Save choice prompt on launch: move, A starts the game.</li>
+    <li>Network Play from the game menu: it opens with the cursor on Host This Game, and B goes back and closes.</li>
+    <li>With a game running, presses no longer reach the library.</li>
+    <li>Library filter: Y opens the keyboard, typed characters filter the grid live, X deletes, B closes.</li>
+</ul>
+
+<h2>Not checked yet</h2>
+
+<ul>
+    <li>Nothing was tried with a physical controller.</li>
+    <li><code>GamepadNavigationSamplerTests</code> haven't been run locally. CI runs them.</li>
+    <li>tvOS wasn't built locally.</li>
+    <li>The core choice prompt wasn't checked, because the test build has one core per system. The pause menu and its sheets weren't checked either, because the debug presses can't open it.</li>
+    <li>Screens whose controls are neither buttons nor links still need <code>.controllerFocusable(action:)</code>. That covers tap gestures, disclosure rows such as the Cores rows on the Systems page, and custom sliders.</li>
+    <li>Files with other open work were left out of the mechanical switch: <code>PVLibraryRootView</code>, <code>ConsoleGamesView</code>, <code>HomeView</code>, <code>PauseTileMenuView</code>, <code>RetroDebugView</code>, <code>SmartCoreSelectionView</code>, <code>RetroAchievementsView</code>, <code>AudioEngineSettingsView</code>.</li>
+</ul>
+
+<p>The library header buttons can't be reached from the pad yet.</p>
+
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4118" target="_blank" rel="noopener">Provenance-Emu/Provenance#4118</a>. Merge commit <code>69854db</code>.</p>
+<!-- post-body:end -->
+
+<div class="section-rule"></div>
+
+<aside class="about-author">
+    <h3>About the author</h3>
+    <div class="author-name">Joseph Mattiello</div>
+    <p>L4 Mobile Engineer on Wayfair&rsquo;s App Infrastructure team. Maintainer of <a href="https://github.com/libretro/virtualjaguar-libretro" target="_blank" rel="noopener">virtualjaguar-libretro</a> and creator of <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance EMU</a> &mdash; 6,300 stars, 79 contributors, on the App Store since January 2025. 17+ years iOS, three US patents (Sense Networks, acquired twice), former Director of iOS Platform at NewsCorp. Based in NYC. Booking consulting projects for 2027.</p>
+    <div class="about-cta-row">
+        <a href="/consulting/" class="about-cta primary">Consulting →</a>
+        <a href="/" class="about-cta">About</a>
+        <a href="https://github.com/JoeMatt" target="_blank" rel="noopener" class="about-cta">GitHub</a>
+        <a href="https://www.linkedin.com/in/joemattiello/" target="_blank" rel="noopener" class="about-cta">LinkedIn</a>
+    </div>
+</aside>
+
+<nav class="article-foot-nav">
+    <a href="/blog/provenance-pr-4110/">← Previous: Provenance #4110</a>
+    <a href="/blog/">All posts →</a>
+</nav>
+
+</div>
+</article>
+</main>
+
+<footer class="page">
+    <div class="container-wide">
+        <p>← <a href="/">Back to joemattiello.dev</a> · <a href="/blog/">Blog index</a> · <a href="/status/">Site status</a> · <a href="/consulting/">Consulting</a></p>
+    </div>
+</footer>
+
+</div><!-- /page -->
+
+<!-- site-search -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+        <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search skills, companies, projects..." autocomplete="off" spellcheck="false">
+            <span class="search-esc" id="searchClose">ESC</span>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> go to section</span>
+            <span><kbd>esc</kbd> close</span>
+        </div>
+    </div>
+</div>
+<!-- /site-search -->
+
+<!-- shell-tail -->
+<site-terminal config="/terminal.config.json"></site-terminal>
+<script type="module" src="/terminal/terminal.js?v=12"></script>
+<script defer src="/js/shell.js?v=2"></script>
+<!-- /shell-tail -->
+</body>
+</html>
