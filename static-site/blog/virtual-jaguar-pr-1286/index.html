@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Recording on macOS without ffmpeg in Virtual Jaguar libretro · Joseph Mattiello</title>
 <meta name="description" content="PR #1286 adds an AVFoundation/VideoToolbox recording backend for macOS and backend-neutral presets: 8 commits, 38 files, +3,322/−198. On 3600 frames at 1600x1200, hardware H.264 took 23.6 s wall against 52–66 s for software x264.">
 <link rel="canonical" href="https://joemattiello.dev/blog/virtual-jaguar-pr-1286/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish virtual-jaguar-pr-1286</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,17 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1286" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1286</a>, shipped 2026-12-10.</li>
-    <li>Numbers from the GitHub API on 2026-12-23: 8 commits, 38 files, +3,322 / -198.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: CLEAN: 0 em-dashes / 640 words, stddev 14.0, 0 violations. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/1286" target="_blank" rel="noopener">PR #1286</a> landed on <code>develop</code> on 2026-12-10. It is part 1 of <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1271" target="_blank" rel="noopener">#1271</a>, OS encoder backends. The app can now record on macOS without a separately installed ffmpeg, going through AVFoundation and VideoToolbox. The same change turns on recording in the Mac App Store edition.</p>
 
 <p>Eight commits, 38 files, 3,322 lines added and 198 removed. Merge commit <code>9840a15</code>.</p>
@@ -607,7 +595,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1286" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1286</a>. Merge commit <code>9840a15</code>.</p>
 
 <p>See the <a href="https://virtualjaguar.org/">Virtual Jaguar</a> site for current builds and setup instructions.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
