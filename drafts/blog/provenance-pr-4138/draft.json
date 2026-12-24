@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "provenance-pr-4138",
+  "title": "Provenance pulls PVJIT, PVControllerDSU and PVNetplay out into their own repos",
+  "dek": "PR #4138 merged on 2026-12-24 with 3 commits across 111 files: 210 lines added, 11,358 deleted. The three local packages now live in independent SwiftPM repositories, and Provenance consumes tagged releases.",
+  "date": "2026-12-24",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "iOS",
+    "tvOS"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/Provenance",
+    "kind": "pull_request",
+    "pull_request": 4138,
+    "url": "https://github.com/Provenance-Emu/Provenance/pull/4138"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 3,
+    "files": 111,
+    "additions": 210,
+    "deletions": 11358,
+    "merge_commit": "aba2dfd73f3be74d8b493f6c00ca2c46b69e08f8"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 153,
+    "em_dashes": 0,
+    "sentence_stddev": 7.7
+  },
+  "generated": "2026-12-24"
+}
