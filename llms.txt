@@ -36,7 +36,7 @@ Joseph Mattiello consolidates his AI engineering work at https://joemattiello.de
 - [Jaguar 240p Test Suite](https://github.com/JoeMatt/atari_jaguar_240p_test_suite): Port of Artemio Urbina's 240p Test Suite to Atari Jaguar — bare-metal m68k+RISC platform with effectively no LLM training data. Built end-to-end with Claude Code as primary author + Copilot and Qodo as adversarial reviewers. 31 PRs merged in 9 days. Shipped 12 tagged releases (v0.6.4 → v1.3.1) including full PAL/NTSC region switching, 7 hardware probes (93C46 EEPROM read/write, Jaguar CD/Butch, JagLink, TOM registers), and a libretro-based smoke-test CI that boots every PR's ROM and uploads the framebuffer as an artifact.
 - [Emulator Content Server](https://provenance-emu.com/emulator-content-server/): Headless library server that shares ROMs, saves, screenshots, artwork and BIOS files between Provenance, iCube and iFly. macOS, Linux and Windows.
 - [Drobo DriverKit](https://joemattiello.dev/drobo-driverkit/): DriverKit driver and dashboard for the Drobo 8D Thunderbolt array on Apple silicon. No kext, SIP stays on.
-- [USBSmart](https://joemattiello.dev/usbsmart/): SMART data for SATA drives in USB docks on Apple silicon, via a read-only DriverKit extension.
+- [USBSmart](https://joemattiello.dev/usbsmart/): SMART data for SATA drives in USB docks on Apple silicon and Intel Macs, via a read-only DriverKit extension.
 - [Drive Manager](https://joemattiello.dev/DriveManager/): macOS dashboard for external drives: port and hub layout, volumes, speed tests, verified copies.
 - [DriveLink](https://github.com/JoeMatt/drivelink): Swift package the storage apps share for Bonjour discovery, pairing and an encrypted request/event channel between Macs.
 
