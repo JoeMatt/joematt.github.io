@@ -258,6 +258,7 @@ h1.title .accent { color: var(--accent-green); }
     line-height: 1.65;
     margin-bottom: 1rem;
 }
+.post-title code, .post-dek code { font-family: var(--font-mono); font-size: 0.92em; }
 .post-tags {
     display: flex;
     flex-wrap: wrap;
@@ -472,7 +473,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Provenance moves its shared core code into PVCoreSDK</h2>
-            <p class="post-dek">[PR #4147](https://github.com/Provenance-Emu/Provenance/pull/4147) merged on 2026-12-25 with 10 commits touching 898 files: 2,666 additions and 106,647 deletions. Most of those deletions are source that now lives in three separate repositories.</p>
+            <p class="post-dek">PR #4147 merged on 2026-12-25 with 10 commits touching 898 files: 2,666 additions and 106,647 deletions. Most of those deletions are source that now lives in three separate repositories.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -506,7 +507,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">vjbench: a headless Virtual Jaguar benchmark that prints JSON for CI</h2>
-            <p class="post-dek">PR #1303 adds `test/tools/vjbench` to virtualjaguar-libretro. It boots a ROM, runs N frames with optional scripted button presses, and prints one JSON object. It merged on 2026-12-16 at 19 commits, 19 files, +2,427/−10.</p>
+            <p class="post-dek">PR #1303 adds <code>test/tools/vjbench</code> to virtualjaguar-libretro. It boots a ROM, runs N frames with optional scripted button presses, and prints one JSON object. It merged on 2026-12-16 at 19 commits, 19 files, +2,427/−10.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -556,7 +557,7 @@ footer.page a { color: var(--text-secondary); }
                 <span class="divider">·</span>
                 <span>Open Source</span>
             </div>
-            <h2 class="post-title">Virtual Jaguar libretro: one-shot hardware-state dump with `--dump-hw`</h2>
+            <h2 class="post-title">Virtual Jaguar libretro: one-shot hardware-state dump with <code>--dump-hw</code></h2>
             <p class="post-dek">PR #1328 adds a single report covering TOM, JERRY, the blitter, the object list, GPU/DSP, 68K and interrupt state, as text or JSON. 12 commits across 27 files, +3010/-38, merged 2026-12-18.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
@@ -591,7 +592,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Virtual Jaguar libretro: the gdb stub can now step, break and read registers</h2>
-            <p class="post-dek">PR #1330 merged on 2026-12-18: 16 commits across 17 files, +2,773 / −148. LLDB can now halt, step and set breakpoints on the 68K, and on the GPU and DSP through `monitor target`. Before this, the stub could only read memory.</p>
+            <p class="post-dek">PR #1330 merged on 2026-12-18: 16 commits across 17 files, +2,773 / −148. LLDB can now halt, step and set breakpoints on the 68K, and on the GPU and DSP through <code>monitor target</code>. Before this, the stub could only read memory.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -625,7 +626,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Virtual Jaguar libretro now flags bus-level hardware hazards</h2>
-            <p class="post-dek">PR #1318 adds five bus-level hazard checks under `virtualjaguar_hw_hazards` and a one-line deadlock report to the crash watchdog. 13 commits, 23 files, +2,087/−67.</p>
+            <p class="post-dek">PR #1318 adds five bus-level hazard checks under <code>virtualjaguar_hw_hazards</code> and a one-line deadlock report to the crash watchdog. 13 commits, 23 files, +2,087/−67.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -659,7 +660,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">vjagent: a JSON-lines debug session for Virtual Jaguar libretro</h2>
-            <p class="post-dek">PR #1320 adds `test/tools/vjagent`, a debugger that takes one command per line and answers with one JSON object per line. 17 commits across 30 files, +3846/−35, merged 2026-12-18, with a core fix for debugger reads of blitter registers.</p>
+            <p class="post-dek">PR #1320 adds <code>test/tools/vjagent</code>, a debugger that takes one command per line and answers with one JSON object per line. 17 commits across 30 files, +3846/−35, merged 2026-12-18, with a core fix for debugger reads of blitter registers.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -693,7 +694,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Virtual Jaguar's CPU debugger now shows rmac source lines</h2>
-            <p class="post-dek">PR #1321 lets the CPU debugger in Virtual Jaguar libretro read rmac `-l` listings and print `file:line  source` beside the disassembly. It was merged on 2026-12-18 with 23 commits across 36 files, adding 3,392 lines and removing 45.</p>
+            <p class="post-dek">PR #1321 lets the CPU debugger in Virtual Jaguar libretro read rmac <code>-l</code> listings and print <code>file:line  source</code> beside the disassembly. It was merged on 2026-12-18 with 23 commits across 36 files, adding 3,392 lines and removing 45.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -744,7 +745,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Virtual Jaguar libretro: a bus ownership timeline for the debugger</h2>
-            <p class="post-dek">PR #1329 records which master owns the Jaguar bus and when, exports a frame of it as CSV or JSON from `vjbench`, and adds a Bus timeline window to the app. 22 commits, 43 files, +4,416/−39.</p>
+            <p class="post-dek">PR #1329 records which master owns the Jaguar bus and when, exports a frame of it as CSV or JSON from <code>vjbench</code>, and adds a Bus timeline window to the app. 22 commits, 43 files, +4,416/−39.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -812,7 +813,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Provenance moves library sharing to ContinuityKit 2.0</h2>
-            <p class="post-dek">PR #3968 replaces three sharing listeners with one TLS listener and one `_pvcontinuity._tcp` advert. 4 commits, 74 files, 1,752 lines added and 6,909 deleted.</p>
+            <p class="post-dek">PR #3968 replaces three sharing listeners with one TLS listener and one <code>_pvcontinuity._tcp</code> advert. 4 commits, 74 files, 1,752 lines added and 6,909 deleted.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
@@ -846,7 +847,7 @@ footer.page a { color: var(--text-secondary); }
                 <span>Open Source</span>
             </div>
             <h2 class="post-title">Provenance moves logging, hashing, handoff and lookup out of the tree</h2>
-            <p class="post-dek">[PR #3952](https://github.com/Provenance-Emu/Provenance/pull/3952) swaps in-tree code for published PVLogging, PVHashing, PVLibrarySnapshot and PVLookup packages. 35 commits, 225 files, 1,689 lines added and 16,129 deleted.</p>
+            <p class="post-dek">PR #3952 swaps in-tree code for published PVLogging, PVHashing, PVLibrarySnapshot and PVLookup packages. 35 commits, 225 files, 1,689 lines added and 16,129 deleted.</p>
             <div class="post-tags">
                 <span class="post-tag">Open Source</span>
                 <span class="post-tag">Emulation</span>
