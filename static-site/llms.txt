@@ -88,6 +88,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-25 — [Provenance moves core discovery, archives, themes and pause styles into shared packages](https://joemattiello.dev/blog/provenance-pr-4155/) — PR #4155 merged on 2026-12-25: 2 commits, 1,884 files touched, 398 additions and 37,509 deletions. Four packages are now pinned by source revision.
 - 2026-12-25 — [Provenance moves its shared core code into PVCoreSDK](https://joemattiello.dev/blog/provenance-pr-4147/) — [PR #4147](https://github.com/Provenance-Emu/Provenance/pull/4147) merged on 2026-12-25 with 10 commits touching 898 files: 2,666 additions and 106,647 deletions. Most of those deletions are source that now lives in three separate repositories.
 - 2026-12-23 — [Provenance #4118: a controller can drive the iOS library, sheets and Settings](https://joemattiello.dev/blog/provenance-pr-4118/) — Merged 2026-12-23: 20 commits, 134 files, 2,106 lines added and 589 removed. The iOS library no longer stops answering a pad after a game, and the game menu, Settings and sheets now work without touch.
 - 2026-12-16 — [vjbench: a headless Virtual Jaguar benchmark that prints JSON for CI](https://joemattiello.dev/blog/virtual-jaguar-pr-1303/) — PR #1303 adds `test/tools/vjbench` to virtualjaguar-libretro. It boots a ROM, runs N frames with optional scripted button presses, and prints one JSON object. It merged on 2026-12-16 at 19 commits, 19 files, +2,427/−10.
