@@ -49,6 +49,30 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://joemattiello.dev/blog/provenance-pr-4138/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://joemattiello.dev/blog/virtual-jaguar-pr-1373/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://joemattiello.dev/blog/virtual-jaguar-pr-1287/</loc>
+        <lastmod>2026-12-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://joemattiello.dev/blog/provenance-pr-4157/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://joemattiello.dev/blog/provenance-pr-4155/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>monthly</changefreq>
