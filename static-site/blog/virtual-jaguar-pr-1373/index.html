@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -522,7 +523,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p><a href="https://github.com/libretro/virtualjaguar-libretro/pull/1373" target="_blank" rel="noopener">PR #1373</a> merged on 2026-12-24. It recovers the GPU and DSP benchmark schedules plus the particle and audio demos from commit <code>052594d0</code>. It refs <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1367" target="_blank" rel="noopener">#1367</a>.</p>
 
-<p>Five commits. 40 files, 6,150 additions, 47 deletions. Merge commit <code>214c90e37a0fc3a01458c36a9cd86ef54432e5e0</code>.</p>
+<p>Five commits. 40 files, 6,150 additions, 47 deletions. Merge commit <a href="https://github.com/libretro/virtualjaguar-libretro/commit/214c90e37a0fc3a01458c36a9cd86ef54432e5e0" target="_blank" rel="noopener"><code>214c90e37a0fc3a01458c36a9cd86ef54432e5e0</code></a>.</p>
 
 <h2>What came over</h2>
 
@@ -532,7 +533,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <h2>Validation on macOS</h2>
 
-<p>I rebuilt all 15 ROMs byte for byte with pinned <code>rmac</code> and <code>lyxass</code>. <code>42Bastian/rln</code> at <code>5a34d3a</code> served as a fallback for <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1248" target="_blank" rel="noopener">#1248</a>.</p>
+<p>I rebuilt all 15 ROMs byte for byte with pinned <code>rmac</code> and <a href="https://github.com/42Bastian/lyxass" target="_blank" rel="noopener"><code>lyxass</code></a>. <a href="https://codeberg.org/42Bastian/rln" target="_blank" rel="noopener"><code>42Bastian/rln</code></a> at <code>5a34d3a</code> served as a fallback for <a href="https://github.com/libretro/virtualjaguar-libretro/issues/1248" target="_blank" rel="noopener">#1248</a>.</p>
 
 <p>All 15 harness runs passed. A passing harness only counts if it also fails when something is broken, so I checked that too:</p>
 
@@ -544,13 +545,13 @@ footer.page a:hover { color: var(--accent-green); }
 
 <h2>In RetroArch</h2>
 
-<p>I ran standalone RetroArch 1.22.2 with an x86_64 SSE2 build. The particle patterns were distinct and moving at frames 90 and 240.</p>
+<p>I ran standalone <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener">RetroArch</a> 1.22.2 with an x86_64 SSE2 build. The particle patterns were distinct and moving at frames 90 and 240.</p>
 
 <p>For the sine demo I took a 240-frame WAV capture. The file had a nonstandard RIFF header. Over the middle two seconds, the stereo PCM payload measured 649 Hz on each channel.</p>
 
 <p>The native arm64 harness fitted 648.6 Hz on its own.</p>
 
-<p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1373" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1373</a>. Merge commit <code>214c90e</code>.</p>
+<p>Pull request: <a href="https://github.com/libretro/virtualjaguar-libretro/pull/1373" target="_blank" rel="noopener">libretro/virtualjaguar-libretro#1373</a>. Merge commit <a href="https://github.com/libretro/virtualjaguar-libretro/commit/214c90e" target="_blank" rel="noopener"><code>214c90e</code></a>.</p>
 
 <p>See the <a href="https://virtualjaguar.org/">Virtual Jaguar</a> site for current builds and setup instructions.</p>
 
@@ -603,6 +604,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

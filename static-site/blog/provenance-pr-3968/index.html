@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -521,13 +522,13 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p>Provenance's library sharing now runs on Continuity v2. <a href="https://github.com/Provenance-Emu/Provenance/pull/3968" target="_blank" rel="noopener">PR #3968</a> pins ContinuityKit 2.0.0 and replaces the old host and browse code. It merged on 2026-12-07 as <code>331ac903</code>.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a>'s library sharing now runs on Continuity v2. <a href="https://github.com/Provenance-Emu/Provenance/pull/3968" target="_blank" rel="noopener">PR #3968</a> pins <a href="https://github.com/Provenance-Emu/ContinuityKit" target="_blank" rel="noopener">ContinuityKit</a> 2.0.0 and replaces the old host and browse code. It merged on 2026-12-07 as <a href="https://github.com/Provenance-Emu/Provenance/commit/331ac903" target="_blank" rel="noopener"><code>331ac903</code></a>.</p>
 
 <p>This is spec step 4 of <code>docs/superpowers/specs/2026-11-25-one-continuity-package-design.md</code>. It's part of the 3.4.0 release work.</p>
 
 <h2>One listener instead of three</h2>
 
-<p>Provenance used to run three listeners: iFly, iCube and pvlibrary. <code>ContinuityLibraryHost</code> replaces all of them. Now there is one TLS listener and one <code>_pvcontinuity._tcp</code> advert that lists the shared systems.</p>
+<p>Provenance used to run three listeners: <a href="https://github.com/JoeMatt/iFly-releases" target="_blank" rel="noopener">iFly</a>, <a href="https://github.com/Provenance-Emu/iCube" target="_blank" rel="noopener">iCube</a> and pvlibrary. <code>ContinuityLibraryHost</code> replaces all of them. Now there is one TLS listener and one <code>_pvcontinuity._tcp</code> advert that lists the shared systems.</p>
 
 <p>Access works like this:</p>
 
@@ -576,7 +577,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>That last one depends on the other apps. iFly and iCube are adopting 2.0 in separate threads, and cross-app copies resume once they do.</p>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/3968" target="_blank" rel="noopener">Provenance-Emu/Provenance#3968</a>. Merge commit <code>331ac90</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/3968" target="_blank" rel="noopener">Provenance-Emu/Provenance#3968</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/331ac90" target="_blank" rel="noopener"><code>331ac90</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -627,6 +628,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

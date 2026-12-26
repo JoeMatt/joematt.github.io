@@ -35,6 +35,11 @@ jobs:
       - name: Export published Jaguar posts for virtualjaguar.org
         run: python3 scripts/jaguar_feed.py
 
+      - name: Write the hover card data for GitHub links in posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/github_links.py cards
+
       - name: Validate sitemap and prepare IndexNow
         run: python3 .github/indexnow.py build static-site
       - uses: actions/upload-artifact@v4

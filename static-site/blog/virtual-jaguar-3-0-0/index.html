@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -528,7 +529,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <ul>
     <li><strong><a href="https://virtualjaguar.org/jaguar-cd.html">Jaguar CD support</a></strong>: all 10 locally-available titles boot to game code, in both HLE and real-BIOS mode</li>
-    <li><strong>Jaguar Link networking</strong>: real link-cable multiplayer over TCP and RetroArch netplay, up to multi-console hubs</li>
+    <li><strong>Jaguar Link networking</strong>: real link-cable multiplayer over TCP and <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener">RetroArch</a> netplay, up to multi-console hubs</li>
     <li><strong>Memory Track saves</strong>: CD games save settings, progress, and high scores like real hardware</li>
     <li><strong>100+ compatibility fixes</strong>: Wolfenstein 3D music, Pitfall, Tempest 2000, Alien vs Predator, Brutal Sports Football, and a full CD-title cluster</li>
     <li><strong>Reorganized options menu</strong>: 9 categories, content-aware, translation pipeline wired</li>
@@ -575,7 +576,7 @@ footer.page a:hover { color: var(--accent-green); }
     <li><strong>Battle Sphere Gold</strong> menu text renders too dark to read. The glyphs arrive already dark from the game&rsquo;s own pre-shading path, so the blitter is exonerated and the writer routine is next.</li>
     <li><strong>Iron Soldier</strong> (cart) is still missing its wireframe tank under the fast blitter. The accurate blitter is unaffected.</li>
     <li><strong>CDI images with a damaged boot header are refused</strong> (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/269" target="_blank" rel="noopener">#269</a>). 10 of 14 in the local CDI corpus pass.</li>
-    <li><strong>Alien vs Predator</strong> has a green-dot artifact (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/266" target="_blank" rel="noopener">#266</a>) and a red-background report (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/267" target="_blank" rel="noopener">#267</a>) open, split out of the otherwise-resolved #178.</li>
+    <li><strong>Alien vs Predator</strong> has a green-dot artifact (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/266" target="_blank" rel="noopener">#266</a>) and a red-background report (<a href="https://github.com/libretro/virtualjaguar-libretro/issues/267" target="_blank" rel="noopener">#267</a>) open, split out of the otherwise-resolved <a href="https://github.com/libretro/virtualjaguar-libretro/issues/178" target="_blank" rel="noopener">#178</a>.</li>
     <li><strong>Tempest 2000</strong> and the AvP fixes are not independently device-verified this cycle. Believed fixed.</li>
 </ul>
 
@@ -640,6 +641,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

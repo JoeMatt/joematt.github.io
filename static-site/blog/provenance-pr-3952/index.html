@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -521,19 +522,19 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p><a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">PR #3952</a> merged on 2026-12-03 as <code>73e0dadfd7735da5fca7b4be48f1941aed5111f8</code>. Provenance and its core wrappers now pull four shared pieces from public packages instead of carrying their own copies. The diff is 1,689 lines in and 16,129 lines out across 225 files.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">PR #3952</a> merged on 2026-12-03 as <a href="https://github.com/Provenance-Emu/Provenance/commit/73e0dadfd7735da5fca7b4be48f1941aed5111f8" target="_blank" rel="noopener"><code>73e0dadfd7735da5fca7b4be48f1941aed5111f8</code></a>. <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a> and its core wrappers now pull four shared pieces from public packages instead of carrying their own copies. The diff is 1,689 lines in and 16,129 lines out across 225 files.</p>
 
 <h2>What moved</h2>
 
 <ul>
-    <li><strong>PVLogging 1.0.1</strong> and <strong>PVHashing 1.0.0</strong> now resolve from published XCFrameworks. The two in-tree implementations are gone. SwiftPM, Xcode and Tuist configs are updated, along with the pinned 4DO, Bliss and CrabEMU wrappers. The existing Swift and Objective-C logging products keep their names.</li>
-    <li><strong>PVLibrarySnapshot 1.2.0</strong> handles handoff staging and inbox discovery for <code>PVLibrary</code>. <code>PVLibrary</code> keeps its own acceptance and file placement rules.</li>
-    <li><strong>PVLookup 1.2.1</strong> is now consumed by <code>PVLibrary</code> and <code>PVUI</code>. It removes the duplicate Objective-C classes that appeared when OpenVGDB and ShiraGame were loaded together.</li>
+    <li><strong><a href="https://github.com/Provenance-Emu/PVLogging" target="_blank" rel="noopener">PVLogging</a> 1.0.1</strong> and <strong><a href="https://github.com/Provenance-Emu/PVHashing" target="_blank" rel="noopener">PVHashing</a> 1.0.0</strong> now resolve from published XCFrameworks. The two in-tree implementations are gone. SwiftPM, Xcode and Tuist configs are updated, along with the pinned 4DO, Bliss and CrabEMU wrappers. The existing Swift and Objective-C logging products keep their names.</li>
+    <li><strong><a href="https://github.com/Provenance-Emu/PVLibrarySnapshot" target="_blank" rel="noopener">PVLibrarySnapshot</a> 1.2.0</strong> handles handoff staging and inbox discovery for <code>PVLibrary</code>. <code>PVLibrary</code> keeps its own acceptance and file placement rules.</li>
+    <li><strong><a href="https://github.com/Provenance-Emu/PVLookup" target="_blank" rel="noopener">PVLookup</a> 1.2.1</strong> is now consumed by <code>PVLibrary</code> and <code>PVUI</code>. It removes the duplicate Objective-C classes that appeared when OpenVGDB and ShiraGame were loaded together.</li>
 </ul>
 
 <h2>The missing version string</h2>
 
-<p>The signed iFly upload caught a real problem. PVLogging 1.0.0 shipped without <code>CFBundleShortVersionString</code>.</p>
+<p>The signed <a href="https://github.com/JoeMatt/iFly-releases" target="_blank" rel="noopener">iFly</a> upload caught a real problem. PVLogging 1.0.0 shipped without <code>CFBundleShortVersionString</code>.</p>
 
 <p>PVLogging 1.0.1 sets version 1.0.1 and build 2 in every shipping framework plist. Both Provenance archive paths now check the version fields of embedded frameworks before export. I ran the guard against 219 framework plists from a previous tvOS IPA and it passed all of them. It also rejected the actual faulty 1.0.0 plist.</p>
 
@@ -562,7 +563,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>A temporary CrabEMU CI variable still points to a Provenance checkout with the new package layout. Next step is to clear it and verify the default <code>develop</code> path.</p>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">Provenance-Emu/Provenance#3952</a>. Merge commit <code>73e0dad</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/3952" target="_blank" rel="noopener">Provenance-Emu/Provenance#3952</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/73e0dad" target="_blank" rel="noopener"><code>73e0dad</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -613,6 +614,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

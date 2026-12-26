@@ -45,6 +45,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
+import github_links
+
 ROOT = Path(__file__).resolve().parent.parent
 
 SITE_URL = "https://joemattiello.dev"
@@ -962,6 +964,7 @@ def build_draft(root: Path, event: Event, *, prose: str = "facts", today: str,
                 log.warn(f"{event.label}: {note}")
 
     notes_html = editor_notes(event, used, note, lint, today)
+    body = github_links.linkify(body, event.source["repo"], github_links.load_names(root))
     page = render_page(root, title_html=title_markup(esc(title)), dek_html=dek_markup(esc(dek)), body_html=body,
                        draft=True, notes_html=notes_html, **common)
     sidecar = {
@@ -1198,7 +1201,8 @@ def read_draft(root: Path, slug: str) -> dict:
         "title_html": title_markup(_one(r'<h1 class="headline">(.*?)</h1>', page, "the headline")),
         "dek_html": dek_markup(_one(r'<p class="dek">(.*?)</p>', page, "the dek")),
         "tags": [tag.strip() for tag in re.findall(r'<span class="tag">(.*?)</span>', tags_row, re.S)],
-        "body_html": body,
+        "body_html": github_links.linkify(body, sidecar.get("source", {}).get("repo", ""),
+                                          github_links.load_names(root)),
         "date": date,
     }
 

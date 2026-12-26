@@ -55,6 +55,14 @@ The post uses the generic `og-card.png`. For a custom card, add `og.png` to the 
 
 To reject a draft, close its pull request. The event is not drafted again while a pull request for its branch exists, open or closed.
 
+## GitHub links and hover cards
+
+`scan` and `publish` link GitHub mentions in the post body: the first mention of each repo in `data/github-links.json`, every `#123` in the post's own repo, and the hash after "merge commit" or "merged as". To add a repo, add its name to that file. List public repos only.
+
+For a post edited by hand after publishing, run `python3 scripts/github_links.py link`. The GitHub Links workflow fails a pull request that has unlinked mentions, or that links to a repo, pull request, issue or commit that isn't public.
+
+Links to repos, pull requests and issues get a hover card. The Pages workflow writes the data to `static-site/blog/github.json` (not committed), and the page refreshes it from the GitHub API. For cards in a local preview, run `GH_TOKEN=$(gh auth token) python3 scripts/github_links.py cards` first. The refresh needs `https://api.github.com` in the Cloudflare rule's `connect-src` (`strict_rule` in `cloudflare-transform-rules.json`); without it, cards show the deploy-time data.
+
 ## Setup
 
 One repo setting is required. Until it is on, the run pushes the branch and then fails with a message naming the setting:

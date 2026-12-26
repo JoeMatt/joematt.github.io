@@ -1,0 +1,42 @@
+name: GitHub Links
+
+on:
+  pull_request:
+    paths:
+      - 'static-site/blog/**/*.html'
+      - 'data/github-links.json'
+      - 'scripts/github_links.py'
+      - 'scripts/blog_drafts.py'
+      - 'tests/test_github_links.py'
+      - '.github/workflows/github-links.yml'
+
+concurrency:
+  group: github-links-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  github-links:
+    name: GitHub Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Tests
+        run: python3 -m unittest tests.test_github_links
+
+      - name: Every mention is linked
+        run: python3 scripts/github_links.py link --check
+
+      - name: Every link target is public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/github_links.py verify
