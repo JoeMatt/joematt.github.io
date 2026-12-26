@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -520,9 +521,9 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p><a href="https://github.com/Provenance-Emu/Provenance/pull/4138" target="_blank" rel="noopener">PR #4138</a> landed on 2026-12-24. Provenance no longer carries PVJIT, PVControllerDSU and PVNetplay as local packages. Each one has its own SwiftPM repository now, and the app pulls in tagged versions.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance/pull/4138" target="_blank" rel="noopener">PR #4138</a> landed on 2026-12-24. <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a> no longer carries <a href="https://github.com/Provenance-Emu/PVJIT" target="_blank" rel="noopener">PVJIT</a>, <a href="https://github.com/Provenance-Emu/PVControllerDSU" target="_blank" rel="noopener">PVControllerDSU</a> and <a href="https://github.com/Provenance-Emu/PVNetplay" target="_blank" rel="noopener">PVNetplay</a> as local packages. Each one has its own SwiftPM repository now, and the app pulls in tagged versions.</p>
 
-<p>The diff touches 111 files over 3 commits: 210 lines in, 11,358 out. Merge commit is <code>aba2dfd73f3be74d8b493f6c00ca2c46b69e08f8</code>.</p>
+<p>The diff touches 111 files over 3 commits: 210 lines in, 11,358 out. Merge commit is <a href="https://github.com/Provenance-Emu/Provenance/commit/aba2dfd73f3be74d8b493f6c00ca2c46b69e08f8" target="_blank" rel="noopener"><code>aba2dfd73f3be74d8b493f6c00ca2c46b69e08f8</code></a>.</p>
 
 <p>That deletion count looks dramatic, but the code still exists. Source and tests moved with the packages, and the external repositories keep that coverage.</p>
 
@@ -548,7 +549,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>Apple app checks run separately.</p>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4138" target="_blank" rel="noopener">Provenance-Emu/Provenance#4138</a>. Merge commit <code>aba2dfd</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4138" target="_blank" rel="noopener">Provenance-Emu/Provenance#4138</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/aba2dfd" target="_blank" rel="noopener"><code>aba2dfd</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -599,6 +600,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

@@ -6,3 +6,4 @@
 .superpowers/
 __pycache__/
 tests/terminal/node_modules/
+static-site/blog/github.json

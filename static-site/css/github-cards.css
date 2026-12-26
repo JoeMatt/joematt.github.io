@@ -1,0 +1,51 @@
+/* Hover cards for GitHub links in blog posts. See /js/github-cards.js. */
+.gh-card {
+    position: absolute;
+    z-index: 900;
+    width: max-content;
+    max-width: min(380px, calc(100vw - 24px));
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid rgba(0,229,153,0.3);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    color: var(--text-secondary);
+    font: 400 12px/1.5 var(--font-mono);
+    animation: gh-card-in 0.16s var(--ease-out-expo);
+}
+.gh-card[hidden] { display: none; }
+@keyframes gh-card-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .gh-card { animation: none; } }
+
+.gh-card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gh-card-repo { overflow-wrap: anywhere; }
+.gh-card-repo strong { color: var(--accent-green); font-weight: 500; }
+.gh-card-state {
+    flex: none;
+    padding: 1px 8px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+.gh-card-state[data-state="open"] { color: var(--accent-green); }
+.gh-card-state[data-state="merged"] { color: var(--accent-cyan); }
+.gh-card-state[data-state="draft"] { color: var(--accent-amber); }
+.gh-card-state[data-state="closed"] { color: var(--accent-pink); }
+.gh-card-title,
+.gh-card-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-top: 8px;
+    color: var(--text-primary);
+    font: 400 15px/1.45 var(--font-body);
+}
+.gh-card-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 10px; }
+.gh-card-lang { color: var(--accent-cyan); }
+.gh-card-add { color: var(--accent-green); }
+.gh-card-del { color: var(--accent-pink); }
+
+/* Linked commit hashes would push narrow screens sideways. */
+article.body a code { overflow-wrap: anywhere; }

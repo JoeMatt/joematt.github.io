@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -506,7 +507,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>I maintain <a href="https://provenance-emu.com" target="_blank" rel="noopener">Provenance EMU</a>: 6,300 stars, 79 contributors, App Store since January 2025. Day job at Wayfair on App Infrastructure. The project hit the usual solo-maintainer wall around year five. PRs piled up. Localization rotted between sprints. Wiki spell-check broke and stayed broken. Code review gated everything else.</p>
 
-<p>The fix wasn&rsquo;t one more agent. It was a routing layer in front of three agents: Claude Code, Cursor, and Kimi. Nine workflow files in <code>.github/workflows</code>. One shared <code>workflow_dispatch</code> vocabulary. A reviewer model picked by <code>grep</code> over the diff, and a cron poller that gets around GitHub&rsquo;s bot-actor approval gate. All of it public on the Provenance org.</p>
+<p>The fix wasn&rsquo;t one more agent. It was a routing layer in front of three agents: Claude Code, Cursor, and Kimi. Nine workflow files in <code>.github/workflows</code>. One shared <code>workflow_dispatch</code> vocabulary. A reviewer model picked by <code>grep</code> over the diff, and a cron poller that gets around GitHub&rsquo;s bot-actor approval gate. All of it public on the <a href="https://github.com/Provenance-Emu" target="_blank" rel="noopener">Provenance org</a>.</p>
 
 <p>Total Anthropic spend, including the wiki self-heal and the localization runs, is in the low-double-digits per month. The routing is what makes that possible. The model choice is downstream of the router.</p>
 
@@ -683,7 +684,7 @@ jobs:
 
 <h2>Self-healing wiki CI</h2>
 
-<p>The Provenance wiki lives in a separate repo. Spell check, link check, structural validation. It used to break every couple of weeks because someone (often me) merged a doc edit with a typo or a dead link, and the failure would sit there until I noticed.</p>
+<p>The <a href="https://github.com/Provenance-Emu/wiki" target="_blank" rel="noopener">Provenance wiki</a> lives in a separate repo. Spell check, link check, structural validation. It used to break every couple of weeks because someone (often me) merged a doc edit with a typo or a dead link, and the failure would sit there until I noticed.</p>
 
 <p>It now self-heals. <code>auto-fix-ci.yml</code> on the wiki repo fires on CI failure, calls Claude via <a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener"><code>anthropics/claude-code-action</code></a>, Claude opens a PR with the fix, and (the part that delights me) requests Copilot review on its own PR. The poller from the previous section picks that review up. If Copilot approves, the PR auto-merges via a branch-protection bypass token. Loop closes without me.</p>
 
@@ -691,7 +692,7 @@ jobs:
 
 <h2>Diff-aware Haiku localization</h2>
 
-<p>Provenance ships strings localized into eleven target languages. The naive approach (the one I had for years) is to re-translate the entire file every time <code>en.lproj/Localizable.strings</code> changes. Slow, wasteful, and it stomps on any human edits the localizers made downstream.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a> ships strings localized into eleven target languages. The naive approach (the one I had for years) is to re-translate the entire file every time <code>en.lproj/Localizable.strings</code> changes. Slow, wasteful, and it stomps on any human edits the localizers made downstream.</p>
 
 <p>Diff-aware is better. <code>auto-translate.yml</code> runs on every push that touches the English strings file:</p>
 
@@ -774,6 +775,7 @@ jobs:
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>
