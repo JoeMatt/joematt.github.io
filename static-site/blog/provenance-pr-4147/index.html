@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Provenance moves its shared core code into PVCoreSDK · Joseph Mattiello</title>
 <meta name="description" content="[PR #4147](https://github.com/Provenance-Emu/Provenance/pull/4147) merged on 2026-12-25 with 10 commits touching 898 files: 2,666 additions and 106,647 deletions. Most of those deletions are source that now lives in three separate repositories.">
 <link rel="canonical" href="https://joemattiello.dev/blog/provenance-pr-4147/">
@@ -480,7 +479,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish provenance-pr-4147</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -519,18 +518,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">Provenance-Emu/Provenance#4147</a>, shipped 2026-12-25.</li>
-    <li>Numbers from the GitHub API on 2026-12-25: 10 commits, 898 files, +2,666 / -106,647.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: WARN: 0 em-dashes / 542 words, stddev 8.1, 1 violation. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-    <li>WARN closing callback: closing-callback summary: "That's the extent of it."</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p>Provenance's cores and apps now pull shared code from <a href="https://github.com/Provenance-Emu/PVCoreSDK/tree/9248e05e2560f88a521ad55a3f672a73ca655459" target="_blank" rel="noopener">PVCoreSDK</a>, <a href="https://github.com/Provenance-Emu/PVAppExtensions/tree/1f482e34eb3b6795602268bad207f6b8eeaf0f88" target="_blank" rel="noopener">PVAppExtensions</a> and <a href="https://github.com/Provenance-Emu/PVLibraryServices/tree/5e96a9890ab3cf75a7aee957e6312b8c147e742e" target="_blank" rel="noopener">PVLibraryServices</a> instead of carrying it in-tree. That's <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">#4147</a>, merge commit <code>d8d37789</code>.</p>
 
 <p>The deletion count looks alarming. It isn't. That code moved to the new repositories, and I checked the transfer against Git object IDs.</p>
@@ -599,7 +586,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Builds, binary packaging and regression checks are deferred to the combined pass. This change does no app signing or distribution.</p>
 
 <p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">Provenance-Emu/Provenance#4147</a>. Merge commit <code>d8d3778</code>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
