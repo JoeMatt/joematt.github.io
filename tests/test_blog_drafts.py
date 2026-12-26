@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -426,6 +427,35 @@ class MarkdownTests(unittest.TestCase):
         self.assertEqual(bd.md_to_html("<!-- only a comment -->\n\n"), "")
 
 
+class DekMarkupTests(unittest.TestCase):
+    def test_renders_links_code_and_emphasis(self):
+        self.assertEqual(
+            bd.dek_markup("[PR #7](https://example.com/7?a=1&amp;b=2) adds `a&lt;b` and **more**"),
+            '<a href="https://example.com/7?a=1&amp;b=2" target="_blank" rel="noopener">PR #7</a>'
+            " adds <code>a&lt;b</code> and <strong>more</strong>")
+
+    def test_keeps_existing_html_and_is_stable(self):
+        once = bd.dek_markup('Uses <code>`x`</code> in <a href="https://e.com/">`y`</a>, then `z`.')
+        self.assertEqual(once, 'Uses <code>`x`</code> in <a href="https://e.com/">`y`</a>, then <code>z</code>.')
+        self.assertEqual(bd.dek_markup(once), once)
+
+    def test_escaped_markup_stays_escaped(self):
+        self.assertEqual(bd.dek_markup("&lt;script&gt; `x`"), "&lt;script&gt; <code>x</code>")
+
+    def test_titles_and_cards_have_no_links(self):
+        self.assertEqual(bd.title_markup("[PR #7](https://example.com/7) `x`"), "PR #7 <code>x</code>")
+
+    def test_published_previews_have_no_raw_markdown(self):
+        raw = re.compile(r"`|\]\(https?://")
+        index = (REPO / bd.BLOG_INDEX).read_text(encoding="utf-8")
+        previews = re.findall(r'<(?:h2 class="post-title"|p class="post-dek")>(.*?)</(?:h2|p)>', index, re.S)
+        self.assertTrue(previews)
+        for page in (REPO / bd.POSTS_DIR).glob("*/index.html"):
+            text = page.read_text(encoding="utf-8")
+            previews += re.findall(r'<meta (?:name|property)="[^"]*(?:title|description)" content="([^"]*)"', text)
+        self.assertEqual([text for text in previews if raw.search(text)], [])
+
+
 class DraftTests(RootCase):
     def event(self):
         gh = FakeGitHub(standard_routes())
@@ -697,6 +727,20 @@ class PublishTests(RootCase):
         self.assertFalse((self.root / bd.DRAFTS_DIR / self.SLUG).exists(), "the draft is removed")
         self.assertEqual(bd.run_guard(self.root), 0)
 
+    def test_markdown_in_an_open_draft_is_rendered_on_publish(self):
+        self.edit('<h1 class="headline">Example Core v2.0.0</h1>',
+                  '<h1 class="headline">Example Core v2.0.0 adds `--dump`</h1>')
+        self.edit('<p class="dek">', '<p class="dek">[PR #40](https://github.com/example/core/pull/40) adds `x`. ')
+        self.assertEqual(bd.run_publish(self.root, self.SLUG, log=quiet()), 0)
+
+        page = (self.root / "static-site/blog" / self.SLUG / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="description" content="PR #40 adds x. ', page)
+        self.assertIn('<meta property="og:title" content="Example Core v2.0.0 adds --dump">', page)
+        self.assertIn('<p class="dek"><a href="https://github.com/example/core/pull/40"', page)
+        index = (self.root / bd.BLOG_INDEX).read_text(encoding="utf-8")
+        self.assertIn('<h2 class="post-title">Example Core v2.0.0 adds <code>--dump</code></h2>', index)
+        self.assertIn('<p class="post-dek">PR #40 adds <code>x</code>. ', index)
+
     def test_publish_under_another_slug_and_date(self):
         status = bd.run_publish(self.root, self.SLUG, new_slug="core-two", date="2026-12-20", log=quiet())
         self.assertEqual(status, 0)
@@ -778,6 +822,15 @@ class ProseTests(RootCase):
         draft = bd.build_draft(self.root, events[0], prose="claude", today="2026-12-16",
                                prose_client=client, log=log)
         return draft, client, log
+
+    def test_markdown_in_claude_title_and_dek_is_rendered(self):
+        reply = GOOD_REPLY.replace("without a BIOS\nDEK: 42", "with `hle`\nDEK: "
+                                   "[PR #40](https://github.com/example/core/pull/40): 42", 1)
+        draft, _, _ = self.build([reply])
+        page = draft.files[self.PAGE]
+        self.assertEqual(draft.prose, "claude")
+        self.assertIn("boots CDs with <code>hle</code></h1>", page)
+        self.assertIn('<meta name="description" content="PR #40: 42 commits', page)
 
     def test_claude_prose_is_used_and_labelled(self):
         draft, client, _ = self.build([GOOD_REPLY])

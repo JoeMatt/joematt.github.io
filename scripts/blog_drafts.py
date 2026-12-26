@@ -497,6 +497,34 @@ def inline(text: str, repo: str = "", links: bool = True) -> str:
     return re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], rendered).strip()
 
 
+_TAGGED_RE = re.compile(r"(<(a|code)\b[^>]*>.*?</\2>|<[^>]+>)", re.S)
+
+
+def dek_markup(fragment: str) -> str:
+    """Render Markdown left in a one-line HTML fragment. Existing tags are kept as they are."""
+    parts, last = [], 0
+    for match in [*_TAGGED_RE.finditer(fragment), None]:
+        text = fragment[last:match.start() if match else len(fragment)]
+        body = text.strip()
+        if body:
+            start = text.index(body)
+            text = text[:start] + inline(html.unescape(body)) + text[start + len(body):]
+        parts.append(text)
+        if match:
+            parts.append(match.group(0))
+            last = match.end()
+    return "".join(parts)
+
+
+def unlinked(fragment: str) -> str:
+    """Drop links but keep their text, for headlines and for cards that are links themselves."""
+    return re.sub(r"</?a\b[^>]*>", "", fragment)
+
+
+def title_markup(fragment: str) -> str:
+    return unlinked(dek_markup(fragment))
+
+
 def md_to_html(markdown: str, repo: str = "") -> str:
     """Convert the Markdown subset GitHub release notes use into post body HTML."""
     text = re.sub(r"<!--.*?-->", "", markdown, flags=re.S).replace("\r\n", "\n").replace("\r", "\n")
@@ -770,7 +798,7 @@ def lint_article(root: Path, title: str, dek: str, body_html: str) -> dict:
     density rule. `publish` lints the whole page, as the Voice Lint workflow does.
     """
     return lint_page(root, "<!DOCTYPE html>\n<html><body><article>\n"
-                           f"<h1>{esc(title)}</h1>\n<p>{esc(dek)}</p>\n{body_html}\n"
+                           f"<h1>{title_markup(esc(title))}</h1>\n<p>{dek_markup(esc(dek))}</p>\n{body_html}\n"
                            "</article></body></html>\n")
 
 
@@ -934,7 +962,7 @@ def build_draft(root: Path, event: Event, *, prose: str = "facts", today: str,
                 log.warn(f"{event.label}: {note}")
 
     notes_html = editor_notes(event, used, note, lint, today)
-    page = render_page(root, title_html=esc(title), dek_html=esc(dek), body_html=body,
+    page = render_page(root, title_html=title_markup(esc(title)), dek_html=dek_markup(esc(dek)), body_html=body,
                        draft=True, notes_html=notes_html, **common)
     sidecar = {
         "draft": True,
@@ -1167,8 +1195,8 @@ def read_draft(root: Path, slug: str) -> dict:
     date = sidecar.get("date") or _one(
         r'<meta property="article:published_time" content="([^"]+)">', page, "the date")
     return {
-        "title_html": _one(r'<h1 class="headline">(.*?)</h1>', page, "the headline"),
-        "dek_html": _one(r'<p class="dek">(.*?)</p>', page, "the dek"),
+        "title_html": title_markup(_one(r'<h1 class="headline">(.*?)</h1>', page, "the headline")),
+        "dek_html": dek_markup(_one(r'<p class="dek">(.*?)</p>', page, "the dek")),
         "tags": [tag.strip() for tag in re.findall(r'<span class="tag">(.*?)</span>', tags_row, re.S)],
         "body_html": body,
         "date": date,
@@ -1188,8 +1216,8 @@ def index_card(slug: str, post: dict, minutes: int) -> str:
         '                <span class="divider">·</span>\n'
         f"                <span>{category}</span>\n"
         "            </div>\n"
-        f'            <h2 class="post-title">{post["title_html"]}</h2>\n'
-        f'            <p class="post-dek">{post["dek_html"]}</p>\n'
+        f'            <h2 class="post-title">{unlinked(post["title_html"])}</h2>\n'
+        f'            <p class="post-dek">{unlinked(post["dek_html"])}</p>\n'
         '            <div class="post-tags">\n'
         f"{tag_lines}\n"
         "            </div>\n"
