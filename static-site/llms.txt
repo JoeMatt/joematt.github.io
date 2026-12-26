@@ -88,6 +88,7 @@ BS Computer Science, University at Buffalo (2004–2008)
 ## Writing
 
 Long-form writing at https://joemattiello.dev/blog/. Recent:
+- 2026-12-24 — [Recovering the GPU and DSP microbench ROMs in Virtual Jaguar libretro](https://joemattiello.dev/blog/virtual-jaguar-pr-1373/) — PR #1373 brings back five benchmark ROMs and five checked demos for Virtual Jaguar libretro: 5 commits, 40 files, 6,150 lines added and 47 removed. All 15 ROMs rebuild byte for byte.
 - 2026-12-10 — [Virtual Jaguar libretro gets recording and streaming overlays](https://joemattiello.dev/blog/virtual-jaguar-pr-1287/) — PR #1287 draws text, images, clocks and live values onto recordings and streams, never onto the window. 33 commits across 116 files, +27,444/−56, landed on develop on 2026-12-10.
 - 2026-12-25 — [Provenance #4157: the last six native core wrappers are pinned](https://joemattiello.dev/blog/provenance-pr-4157/) — PR #4157 moves Azahar, Dolphin, PPSSPP, Mednafen, emuThree and ep128emu to pinned Provenance-Emu wrapper repositories. 4 commits, 2,311 files, 129 additions, 999,416 deletions.
 - 2026-12-25 — [Provenance moves core discovery, archives, themes and pause styles into shared packages](https://joemattiello.dev/blog/provenance-pr-4155/) — PR #4155 merged on 2026-12-25: 2 commits, 1,884 files touched, 398 additions and 37,509 deletions. Four packages are now pinned by source revision.
