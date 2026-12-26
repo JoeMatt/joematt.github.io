@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -520,7 +521,7 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p><a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">iCube PR #255</a> merged on 2026-12-07 as <code>b5c2b22</code>. Nearby library sharing now runs on ContinuityKit 2.0.0 and its new <code>ContinuityRemoteLibrary</code> product. This is step 6 of Provenance's design spec, <code>docs/superpowers/specs/2026-11-25-one-continuity-package-design.md</code>.</p>
+<p><a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">iCube PR #255</a> merged on 2026-12-07 as <a href="https://github.com/Provenance-Emu/iCube/commit/b5c2b22" target="_blank" rel="noopener"><code>b5c2b22</code></a>. Nearby library sharing now runs on <a href="https://github.com/Provenance-Emu/ContinuityKit" target="_blank" rel="noopener">ContinuityKit</a> 2.0.0 and its new <code>ContinuityRemoteLibrary</code> product. This is step 6 of <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a>'s design spec, <code>docs/superpowers/specs/2026-11-25-one-continuity-package-design.md</code>.</p>
 
 <p>The diff is net negative. More code came out than went in.</p>
 
@@ -536,7 +537,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <h2>Client side</h2>
 
-<p>iCube browses and copies from nearby devices through ContinuityKit's <code>ContinuityPeerLibrarySource</code>, in <code>ICubeNearbyLibrary</code>. Nearby devices include other iCube installs, and Provenance when it's sharing GameCube or Wii games.</p>
+<p><a href="https://github.com/Provenance-Emu/iCube" target="_blank" rel="noopener">iCube</a> browses and copies from nearby devices through ContinuityKit's <code>ContinuityPeerLibrarySource</code>, in <code>ICubeNearbyLibrary</code>. Nearby devices include other iCube installs, and Provenance when it's sharing GameCube or Wii games.</p>
 
 <ul>
     <li>PIN pairing starts only when the user opens a device.</li>
@@ -548,7 +549,7 @@ footer.page a:hover { color: var(--accent-green); }
 <h2>What came out</h2>
 
 <ul>
-    <li>PVContinuity's pairing server and library server</li>
+    <li><a href="https://github.com/Provenance-Emu/PVContinuity" target="_blank" rel="noopener">PVContinuity</a>'s pairing server and library server</li>
     <li>the Bonjour advertiser and browser</li>
     <li>the web-server advert sync</li>
     <li><code>_icube-continuity._tcp</code>, from both Info.plists</li>
@@ -577,7 +578,7 @@ footer.page a:hover { color: var(--accent-green); }
     <li>The Bonjour test now asserts <code>_icube-continuity._tcp</code> is gone.</li>
 </ul>
 
-<p>The manual macOS controller harness, <code>test_continuity_controllers.py</code>, drops the old-wire tests. It now takes PVRemoteLibrary and PVSystems from their packages, the same way ContinuityKit 2 does. I haven't run it.</p>
+<p>The manual macOS controller harness, <code>test_continuity_controllers.py</code>, drops the old-wire tests. It now takes <a href="https://github.com/Provenance-Emu/PVRemoteLibrary" target="_blank" rel="noopener">PVRemoteLibrary</a> and <a href="https://github.com/Provenance-Emu/PVSystems" target="_blank" rel="noopener">PVSystems</a> from their packages, the same way ContinuityKit 2 does. I haven't run it.</p>
 
 <p>I still owe a device pass:</p>
 
@@ -588,7 +589,7 @@ footer.page a:hover { color: var(--accent-green); }
     <li>automatic copying</li>
 </ul>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">Provenance-Emu/iCube#255</a>. Merge commit <code>b5c2b22</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/iCube/pull/255" target="_blank" rel="noopener">Provenance-Emu/iCube#255</a>. Merge commit <a href="https://github.com/Provenance-Emu/iCube/commit/b5c2b22" target="_blank" rel="noopener"><code>b5c2b22</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -639,6 +640,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

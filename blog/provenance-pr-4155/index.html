@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -520,7 +521,7 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p><a href="https://github.com/Provenance-Emu/Provenance/pull/4155" target="_blank" rel="noopener">PR #4155</a> merged into Provenance on 2026-12-25. It moves core discovery, archives, themes and pause styles out of the main project and into shared packages. The merge commit is <code>e7d6f1eafe5cf99f36f67bc1919f580b4f1eb1c4</code>.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance/pull/4155" target="_blank" rel="noopener">PR #4155</a> merged into <a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a> on 2026-12-25. It moves core discovery, archives, themes and pause styles out of the main project and into shared packages. The merge commit is <a href="https://github.com/Provenance-Emu/Provenance/commit/e7d6f1eafe5cf99f36f67bc1919f580b4f1eb1c4" target="_blank" rel="noopener"><code>e7d6f1eafe5cf99f36f67bc1919f580b4f1eb1c4</code></a>.</p>
 
 <p>Two commits. 1,884 files. 398 additions against 37,509 deletions.</p>
 
@@ -529,10 +530,10 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Provenance now pins these packages by source revision:</p>
 
 <ul>
-    <li><code>PVCoreDiscovery</code></li>
-    <li><code>PVArchiveKit</code></li>
-    <li><code>PVThemes</code></li>
-    <li><code>PVPresentation</code></li>
+    <li><a href="https://github.com/Provenance-Emu/PVCoreDiscovery" target="_blank" rel="noopener"><code>PVCoreDiscovery</code></a></li>
+    <li><a href="https://github.com/Provenance-Emu/PVArchiveKit" target="_blank" rel="noopener"><code>PVArchiveKit</code></a></li>
+    <li><a href="https://github.com/Provenance-Emu/PVThemes" target="_blank" rel="noopener"><code>PVThemes</code></a></li>
+    <li><a href="https://github.com/Provenance-Emu/PVPresentation" target="_blank" rel="noopener"><code>PVPresentation</code></a></li>
 </ul>
 
 <p>The standalone discovery tests moved alongside the loader. Both suites now run from agent validation.</p>
@@ -544,7 +545,7 @@ footer.page a:hover { color: var(--accent-green); }
 <h2>Other changes</h2>
 
 <ul>
-    <li>The packaged RetroArch catalog and SDK pins are verified.</li>
+    <li>The packaged <a href="https://github.com/libretro/RetroArch" target="_blank" rel="noopener">RetroArch</a> catalog and SDK pins are verified.</li>
     <li>The unused <code>PVPatreon</code> manifest dependency is gone.</li>
     <li>The maintainer push includes workflow changes.</li>
 </ul>
@@ -553,7 +554,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>The checks before merge covered source and test inventory, manifest dumps, Swift parsing, the project plist and workflow syntax. Combined regression testing is deferred to CI, so the next CI run is where that coverage lands.</p>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4155" target="_blank" rel="noopener">Provenance-Emu/Provenance#4155</a>. Merge commit <code>e7d6f1e</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4155" target="_blank" rel="noopener">Provenance-Emu/Provenance#4155</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/e7d6f1e" target="_blank" rel="noopener"><code>e7d6f1e</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -604,6 +605,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>

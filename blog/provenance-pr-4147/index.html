@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="/css/shell.css?v=1">
 <link rel="stylesheet" href="/catalog/directory.css?v=2">
 <!-- /shell-head -->
+<link rel="stylesheet" href="/css/github-cards.css?v=1">
 <style>
 /* Self-hosted fonts */
 @font-face {
@@ -521,7 +522,7 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<p>Provenance's cores and apps now pull shared code from <a href="https://github.com/Provenance-Emu/PVCoreSDK/tree/9248e05e2560f88a521ad55a3f672a73ca655459" target="_blank" rel="noopener">PVCoreSDK</a>, <a href="https://github.com/Provenance-Emu/PVAppExtensions/tree/1f482e34eb3b6795602268bad207f6b8eeaf0f88" target="_blank" rel="noopener">PVAppExtensions</a> and <a href="https://github.com/Provenance-Emu/PVLibraryServices/tree/5e96a9890ab3cf75a7aee957e6312b8c147e742e" target="_blank" rel="noopener">PVLibraryServices</a> instead of carrying it in-tree. That's <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">#4147</a>, merge commit <code>d8d37789</code>.</p>
+<p><a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a>'s cores and apps now pull shared code from <a href="https://github.com/Provenance-Emu/PVCoreSDK/tree/9248e05e2560f88a521ad55a3f672a73ca655459" target="_blank" rel="noopener">PVCoreSDK</a>, <a href="https://github.com/Provenance-Emu/PVAppExtensions/tree/1f482e34eb3b6795602268bad207f6b8eeaf0f88" target="_blank" rel="noopener">PVAppExtensions</a> and <a href="https://github.com/Provenance-Emu/PVLibraryServices/tree/5e96a9890ab3cf75a7aee957e6312b8c147e742e" target="_blank" rel="noopener">PVLibraryServices</a> instead of carrying it in-tree. That's <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">#4147</a>, merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/d8d37789" target="_blank" rel="noopener"><code>d8d37789</code></a>.</p>
 
 <p>The deletion count looks alarming. It isn't. That code moved to the new repositories, and I checked the transfer against Git object IDs.</p>
 
@@ -565,7 +566,7 @@ footer.page a:hover { color: var(--accent-green); }
 <ul>
     <li><a href="https://github.com/Provenance-Emu/Core-4DO/issues/15" target="_blank" rel="noopener">Provenance-Emu/Core-4DO#15</a></li>
     <li><a href="https://github.com/Provenance-Emu/Core-Bliss/issues/12" target="_blank" rel="noopener">Provenance-Emu/Core-Bliss#12</a></li>
-    <li><a href="https://github.com/Provenance-Emu/Core-CrabEmu/issues/13" target="_blank" rel="noopener">Provenance-Emu/Core-CrabEmu#13</a>, which includes <a href="https://github.com/Provenance-Emu/Provenance/issues/12" target="_blank" rel="noopener">#12</a> and engine 1.0.2</li>
+    <li><a href="https://github.com/Provenance-Emu/Core-CrabEmu/issues/13" target="_blank" rel="noopener">Provenance-Emu/Core-CrabEmu#13</a>, which includes <a href="https://github.com/Provenance-Emu/Core-CrabEmu/issues/12" target="_blank" rel="noopener">#12</a> and engine 1.0.2</li>
 </ul>
 
 <p>The integration also folds in <a href="https://github.com/Provenance-Emu/Provenance/issues/4140" target="_blank" rel="noopener">#4140</a>, <a href="https://github.com/Provenance-Emu/Provenance/issues/4141" target="_blank" rel="noopener">#4141</a> and <a href="https://github.com/Provenance-Emu/Provenance/issues/4146" target="_blank" rel="noopener">#4146</a>.</p>
@@ -588,7 +589,7 @@ footer.page a:hover { color: var(--accent-green); }
 
 <p>Builds, binary packaging and regression checks are deferred to the combined pass. This change does no app signing or distribution.</p>
 
-<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">Provenance-Emu/Provenance#4147</a>. Merge commit <code>d8d3778</code>.</p>
+<p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4147" target="_blank" rel="noopener">Provenance-Emu/Provenance#4147</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/d8d3778" target="_blank" rel="noopener"><code>d8d3778</code></a>.</p>
 
 <div class="section-rule"></div>
 
@@ -639,6 +640,7 @@ footer.page a:hover { color: var(--accent-green); }
 </div>
 <!-- /site-search -->
 
+<script defer src="/js/github-cards.js?v=1" data-mount="github-cards"></script>
 <!-- shell-tail -->
 <site-terminal config="/terminal.config.json"></site-terminal>
 <script type="module" src="/terminal/terminal.js?v=12"></script>
