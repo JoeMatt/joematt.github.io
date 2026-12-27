@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="blog-draft" content="true">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <title>Provenance swaps seven local packages for prebuilt releases · Joseph Mattiello</title>
 <meta name="description" content="PR #4142 moves Provenance and its cores onto seven prebuilt shared packages from Provenance-Emu. Five commits, 179 files, 858 lines added and 12,753 deleted.">
 <link rel="canonical" href="https://joemattiello.dev/blog/provenance-pr-4142/">
@@ -484,7 +483,7 @@ footer.page a:hover { color: var(--accent-green); }
 <!-- /site-shell -->
 
 <div id="page" data-page="blog-post">
-<div data-blog-draft="true" style="background:#b45309;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:10px 16px;text-align:center">DRAFT. Not published. Edit this file, then run <code>python3 scripts/blog_drafts.py publish provenance-pr-4142</code>.</div>
+
 <div class="page-crumbs">
     <div class="container-wide nav-row">
         <div class="nav-brand">
@@ -523,18 +522,6 @@ footer.page a:hover { color: var(--accent-green); }
 <article class="body">
 <div class="container">
 
-<aside data-blog-draft="true" style="border:1px dashed #b45309;border-radius:6px;padding:14px 20px;margin:0 0 2.5rem;font:14px/1.6 system-ui,sans-serif">
-<strong>Editor notes. Removed on publish.</strong>
-<ul>
-    <li>Source: <a href="https://github.com/Provenance-Emu/Provenance/pull/4142" target="_blank" rel="noopener">Provenance-Emu/Provenance#4142</a>, shipped 2026-12-24.</li>
-    <li>Numbers from the GitHub API on 2026-12-26: 5 commits, 179 files, +858 / -12,753.</li>
-    <li>Body drafted by Claude from the notes on GitHub. Check every claim and number against the source.</li>
-    <li>Voice lint on the post text: WARN: 0 em-dashes / 500 words, stddev 4.7, 1 violation. Publish lints the whole page, and the author box has an em-dash of its own, so a post under 250 words blocks on density.</li>
-    <li>WARN sentence stddev: sentence-length stddev 4.7 (threshold 6.0)</li>
-</ul>
-</aside>
-
-<!-- post-body:begin -->
 <p><a href="https://github.com/Provenance-Emu/Provenance" target="_blank" rel="noopener">Provenance</a> now pulls seven shared packages as prebuilt releases from Provenance-Emu instead of building them from local source. <a href="https://github.com/Provenance-Emu/Provenance/pull/4142" target="_blank" rel="noopener">PR #4142</a> merged on 2026-12-24 as <a href="https://github.com/Provenance-Emu/Provenance/commit/fb93145" target="_blank" rel="noopener"><code>fb93145</code></a>. It touched 179 files over five commits, adding 858 lines and deleting 12,753.</p>
 
 <p>The seven packages:</p>
@@ -598,7 +585,6 @@ footer.page a:hover { color: var(--accent-green); }
 <p>Both workflow edits are already on the PR branch. If the merge tool doesn't have workflow permissions, a maintainer has to apply them by hand.</p>
 
 <p>Pull request: <a href="https://github.com/Provenance-Emu/Provenance/pull/4142" target="_blank" rel="noopener">Provenance-Emu/Provenance#4142</a>. Merge commit <a href="https://github.com/Provenance-Emu/Provenance/commit/fb93145" target="_blank" rel="noopener"><code>fb93145</code></a>.</p>
-<!-- post-body:end -->
 
 <div class="section-rule"></div>
 
