@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "provenance-pr-4142",
+  "title": "Provenance swaps seven local packages for prebuilt releases",
+  "dek": "[PR #4142](https://github.com/Provenance-Emu/Provenance/pull/4142) moves Provenance and its cores onto seven prebuilt shared packages from Provenance-Emu. Five commits, 179 files, 858 lines added and 12,753 deleted.",
+  "date": "2026-12-24",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "iOS",
+    "tvOS"
+  ],
+  "source": {
+    "repo": "Provenance-Emu/Provenance",
+    "kind": "pull_request",
+    "pull_request": 4142,
+    "url": "https://github.com/Provenance-Emu/Provenance/pull/4142"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 5,
+    "files": 179,
+    "additions": 858,
+    "deletions": 12753,
+    "merge_commit": "fb931450cfd9c2b7a3085747aee775a2d4636812"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "WARN",
+    "words": 500,
+    "em_dashes": 0,
+    "sentence_stddev": 4.7
+  },
+  "generated": "2026-12-26"
+}
