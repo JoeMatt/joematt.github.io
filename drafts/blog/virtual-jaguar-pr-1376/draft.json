@@ -1,0 +1,35 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-pr-1376",
+  "title": "Virtual Jaguar libretro v3.17.0: release PR merged, qualification next",
+  "dek": "[PR #1376](https://github.com/libretro/virtualjaguar-libretro/pull/1376) brings v3.17.0 over from `develop`: 61 commits across 313 files, with 46,355 lines added and 1,298 removed. It isn't tagged yet.",
+  "date": "2026-12-28",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "pull_request",
+    "pull_request": 1376,
+    "url": "https://github.com/libretro/virtualjaguar-libretro/pull/1376"
+  },
+  "facts": {
+    "author": "JoeMatt",
+    "commits": 61,
+    "files": 313,
+    "additions": 46355,
+    "deletions": 1298,
+    "merge_commit": "96f7edcc74292e37dbda6d57e19dc9057eaf7573"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 110,
+    "em_dashes": 0,
+    "sentence_stddev": 8.9
+  },
+  "generated": "2026-12-28"
+}
