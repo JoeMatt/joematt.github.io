@@ -1,0 +1,32 @@
+{
+  "draft": true,
+  "slug": "virtual-jaguar-3-17-0",
+  "title": "Virtual Jaguar v3.17.0: homebrew debugging tools, Measured-mode music fixes, signed updates",
+  "dek": "v3.17.0 is 66 commits on top of v3.16.0. All 155 cartridge rows and 28 CD boot cases were regenerated with zero backward moves, and all 70 release assets meet their expected signing state.",
+  "date": "2026-12-29",
+  "tags": [
+    "Open Source",
+    "Emulation",
+    "Atari Jaguar",
+    "libretro"
+  ],
+  "source": {
+    "repo": "libretro/virtualjaguar-libretro",
+    "kind": "release",
+    "tag": "v3.17.0",
+    "url": "https://github.com/libretro/virtualjaguar-libretro/releases/tag/v3.17.0"
+  },
+  "facts": {
+    "previous_tag": "v3.16.0",
+    "commits": 66,
+    "compare_url": "https://github.com/libretro/virtualjaguar-libretro/compare/v3.16.0...v3.17.0"
+  },
+  "prose": "claude",
+  "voice_lint": {
+    "status": "CLEAN",
+    "words": 539,
+    "em_dashes": 0,
+    "sentence_stddev": 6.2
+  },
+  "generated": "2026-12-29"
+}
